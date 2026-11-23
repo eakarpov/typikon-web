@@ -65,7 +65,7 @@ export function morphemePublication(version?:string):MorphemePublication {
    cached?.pub.db.close();cached={path:active,pub};db=undefined;
   }
   if(!version||cached.pub.version===version)return cached.pub;
-  const path=join(dirname(resolve(active)),`morphemes-${version}.sqlite`);
+  const path=join(process.env.CS_MORPHEME_ARCHIVE_DIR??dirname(resolve(active)),`morphemes-${version}.sqlite`);
   db=new Database(path,{readonly:true,fileMustExist:true});
   const pub=new MorphemePublication(db);
   if(pub.version!==version)throw new MorphemeError(409,'version_expired','Версия базы недоступна. Откройте разбор заново.');

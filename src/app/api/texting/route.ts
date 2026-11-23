@@ -1,3 +1,6 @@
+import {aliasMatcher} from "@/lib/contentAliases";
+import clientPromise from "@/lib/mongodb";
+import {isTextingPaused, TEXTING_PAUSED_MESSAGE} from "@/utils/texting";
 import {NextRequest, NextResponse} from "next/server";
 import {getSession} from "@/lib/authorize/sessions";
 import {createProposal} from "@/app/api/texting/service";
@@ -24,9 +27,16 @@ export async function POST(request: NextRequest) {
         });
     }
 
+    const textId = body.textId;
+    const texts = (await clientPromise).db("typikon").collection("texts");
+    const text = await texts.findOne(aliasMatcher(textId), { projection: { bookId: 1 } });
+    if (isTextingPaused(text?.bookId)) {
+        return NextResponse.json({ error: TEXTING_PAUSED_MESSAGE }, { status: 409 });
+    }
+
     const [, error] = await createProposal({
         userId: sessionDb.id,
-        textId: body.textId,
+        textId,
         content: body.content,
         comment: body.comment,
     });

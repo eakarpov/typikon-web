@@ -1,6 +1,5 @@
 'use client';
-import Works from "./Works";
-import type { SaintWork } from "@/lib/saintWorks";
+import Works, { type LinkedSaintWork } from "./Works";
 import React, {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {DneslovKind} from "@/utils/texts";
 import Link from "next/link";
@@ -183,7 +182,7 @@ enum COLLECTION_TYPE {
 
 const SaintPage = ({ id, card, item, items, mentions, linkedNoble, akathists = [], memories = [], dedications = [], places = [], relics = [], works = [] }: {
     id: string,
-    works?: SaintWork[],
+    works?: LinkedSaintWork[],
     card?: SaintCard,
     item: any,
     items: any[],

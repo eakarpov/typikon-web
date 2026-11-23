@@ -5,6 +5,7 @@ import {ReadinessButton} from "@/app/components/DayPart";
 import {cookies} from "next/headers";
 import {readSessionPayload} from "@/lib/authorize/sessions";
 import {getOwnPendingProposal} from "@/app/texting/[id]/api";
+import {isTextingPaused, TEXTING_PAUSED_MESSAGE} from "@/utils/texting";
 import SubmitForm from "@/app/texting/[id]/SubmitForm";
 
 const Content = async ({ itemPromise, id }: { itemPromise: Promise<[any, any]>, id: string }) => {
@@ -27,6 +28,7 @@ const Content = async ({ itemPromise, id }: { itemPromise: Promise<[any, any]>, 
         );
     }
 
+    const paused = isTextingPaused(item.bookId);
     const cookie = (await cookies()).get('session')?.value;
     const session = await readSessionPayload(cookie);
     const userId = session?.userId as string | undefined;
@@ -67,7 +69,10 @@ const Content = async ({ itemPromise, id }: { itemPromise: Promise<[any, any]>, 
                     </span>
                 )}
             </div>
-            <SubmitForm textId={id} pendingProposal={pendingProposal} />
+            {paused && <p className="mt-4 font-serif">{TEXTING_PAUSED_MESSAGE}</p>}
+            {(!paused || pendingProposal) && (
+                <SubmitForm textId={id} pendingProposal={pendingProposal} />
+            )}
         </div>
     );
 };

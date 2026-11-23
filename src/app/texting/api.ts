@@ -1,3 +1,5 @@
+import {ObjectId} from "mongodb";
+import {PAUSED_TEXTING_BOOK_IDS} from "@/utils/texting";
 import clientPromise from "@/lib/mongodb";
 import {TextReadiness} from "@/utils/texts";
 import {reportError} from "@/lib/reportError";
@@ -13,6 +15,7 @@ export const getItems = async (): Promise<[any, any]> => {
                 {
                     $match: {
                         textingPriority: { $ne: null },
+                        bookId: { $nin: [...PAUSED_TEXTING_BOOK_IDS, ...PAUSED_TEXTING_BOOK_IDS.map(id => new ObjectId(id))] },
                         readiness: { $in: [TextReadiness.PRESENCE, TextReadiness.ABSENCE] },
                     },
                 },

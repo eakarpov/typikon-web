@@ -21,6 +21,7 @@ import EditButton from "@/app/reading/[id]/EditButton";
 import TextSaveLocal from "@/app/components/save/TextSaveLocal";
 import OfflineSave from "@/app/components/save/OfflineSave";
 import {myFont} from "@/utils/font";
+import {isTextingPaused} from "@/utils/texting";
 import {TextReadiness} from "@/utils/texts";
 
 import AccentedSwitch from "@/app/reading/[id]/AccentedSwitch";
@@ -102,7 +103,7 @@ const Content = async ({ itemPromise, showAccents = false, statia }: { itemPromi
                         ? new Date(item.updatedAt).toLocaleDateString("ru-RU")
                         : "Не задано"}
                     </span>
-                    {item.readiness === TextReadiness.PRESENCE && (
+                    {item.readiness === TextReadiness.PRESENCE && !isTextingPaused(item.bookId) && (
                         <Link href={`/texting/${item.id}`} className="pl-2 text-amber-800 no-pdf">
                             Помочь с отекстовкой
                         </Link>

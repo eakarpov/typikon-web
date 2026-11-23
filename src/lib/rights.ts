@@ -26,6 +26,8 @@ export const CAPABILITIES = {
     "commemoration.grant": "назначать иереев без заявки",
     /** Править разделы админки: тексты, книги, дни, новости. */
     "content": "править содержимое сайта",
+    "dictionary.review": "рассматривать заявки и принимать словарные правки",
+    "dictionary.release": "готовить проверенные словарные выпуски",
     /** Разбирать заявки на ведение приходского расписания. */
     "parish.claims": "разбирать заявки приходов",
     /** Назначить ответственного за расписание руками, по разговору. */
@@ -52,6 +54,18 @@ export const ROLES: Record<string, Role> = {
         label: "Администратор",
         note: "Может всё, включая то, что появится завтра.",
         caps: "*",
+    },
+    "dictionary-editor": {
+        key: "dictionary-editor",
+        label: "Редактор словаря",
+        note: "Рассматривает заявки, проверяет свидетельства и принимает редакторские решения.",
+        caps: ["dictionary.review"],
+    },
+    "dictionary-publisher": {
+        key: "dictionary-publisher",
+        label: "Выпускающий словаря",
+        note: "Просматривает принятые решения и готовит кандидата публикации.",
+        caps: ["dictionary.release"],
     },
     "parish-moderator": {
         key: "parish-moderator",

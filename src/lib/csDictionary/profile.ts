@@ -11,6 +11,18 @@ export function dictionarySchema(url:URL):1|2 {
  if(value!=='1'&&value!=='2')throw new DictionaryProfileError(400,'unsupported_schema','Неизвестная схема словаря');
  return Number(value) as 1|2;
 }
+export function configuredSensesPair(): { dictionaryVersion: string; morphemeVersion: string } | undefined {
+ const dictionaryVersion=process.env.CS_SENSES_DICTIONARY_VERSION;
+ const morphemeVersion=process.env.CS_SENSES_MORPHEME_VERSION;
+ if(dictionaryVersion===undefined&&morphemeVersion===undefined)return;
+ if(!dictionaryVersion||!morphemeVersion||![dictionaryVersion,morphemeVersion].every(v=>/^[a-f0-9]{64}$/.test(v))) {
+  throw new DictionaryProfileError(503,'unavailable','Профиль значений временно недоступен.');
+ }
+ return {dictionaryVersion,morphemeVersion};
+}
+export function sensesDictionaryVersion(explicit: string | null): string | null {
+ return explicit??configuredSensesPair()?.dictionaryVersion??null;
+}
 /** @deprecated Implicit/schema=1 remains supported until old clients retire. */
 export function dictionaryCompatibility(url:URL):Record<string,string>{
  if((url.searchParams.get('schema')??'1')!=='1')return {};
@@ -42,11 +54,21 @@ function form(v:unknown):Row{
  const {origin,...rest}=f;
  return {...rest,...(kind==='dictionary'?{origin:'stored'}:kind==='generated'?{origin:'generated'}:{}),formOrigin:kind,reviewStatus:f.reviewStatus??'unknown',provenance:list(f.provenance),evidence:list(f.evidence)};
 }
+function formWithReviewedEvidence(value: unknown, witnesses: Row[], slotId: string): Row {
+ const projected = form(value);
+ const evidence = witnesses.filter((w) => w.value === projected.value && w.slotId === slotId)
+    .map((w) => w.evidence);
+ if (!evidence.length) return projected;
+ return {...projected, reviewStatus:'verified', evidence:[...list(projected.evidence),...evidence]};
+}
 export function articleV2(p:DictionaryPublication,a:Article):Row{
+ const table = p.db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='senseFormEvidence'").get();
+ const stored = table ? p.db.prepare('SELECT payload FROM senseFormEvidence WHERE lexemeId=?').get(a.id) as {payload:string}|undefined : undefined;
+ const witnesses = stored ? list(JSON.parse(stored.payload)).map(row) : [];
  const sources=(v:unknown)=>list(v).map(value=>{const s=row(value);return {...s,mappingStatus:s.mappingStatus??'unknown',sourceVersion:p.source(String(s.id))?.version??null};});
  return {...a,schemaVersion:2,version:p.version,dictionaryVersion:p.version,
   sources:sources(a.sources),relatedSources:sources(a.relatedSources),examples:a.examples??[],
-  paradigms:a.paradigms.map(p=>({...p,slots:p.slots.map(s=>({...s,forms:s.forms.map(form)}))})),extra:a.extra.map(form)};
+  paradigms:a.paradigms.map(p=>({...p,slots:p.slots.map(s=>({...s,forms:s.forms.map((v)=>formWithReviewedEvidence(v,witnesses,s.id))}))})),extra:a.extra.map(form)};
 }
 /** @deprecated Compatibility projection; never label attested/unknown forms generated. */
 export function legacyArticle(a:Article):Article {

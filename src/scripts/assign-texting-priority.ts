@@ -1,4 +1,4 @@
-// Страница /texting показывает только тексты с readiness IN [presence, absence] И textingPriority != null
+// Страница /texting показывает тексты открытых для отекстовки книг с readiness IN [presence, absence] И textingPriority != null
 // (см. src/app/texting/api.ts) — то есть readiness сам по себе на попадание в очередь не влияет,
 // нужен ещё явно выставленный приоритет. Этот скрипт проставляет textingPriority всем текстам
 // readiness=presence, у которых он ещё не задан, чтобы они появились на /texting.
@@ -11,7 +11,9 @@
 // Запуск: npx tsx src/scripts/assign-texting-priority.ts
 //         DRY_RUN=1 npx tsx src/scripts/assign-texting-priority.ts
 import "@/scripts/lib/env";
+import { ObjectId } from "mongodb";
 import clientPromise from "@/lib/mongodb";
+import { isTextingPaused, PAUSED_TEXTING_BOOK_IDS } from "@/utils/texting";
 import { TextReadiness } from "@/utils/texts";
 
 const DRY_RUN = process.env.DRY_RUN === "1";
@@ -29,6 +31,7 @@ const main = async () => {
     const bulkOps: any[] = [];
 
     for (const book of books) {
+        if (isTextingPaused(book._id)) continue;
         const texts = await textsCol
             .find({ bookId: book._id, readiness: TextReadiness.PRESENCE, textingPriority: null })
             .toArray();
@@ -52,8 +55,13 @@ const main = async () => {
 
     // Тексты readiness=presence без привязки к найденной книге (на случай осиротевших записей) —
     // не должно встречаться, но на всякий случай подчищаем и их, в конец очереди.
+    const excludedIds = [
+        ...books.map(book => book._id),
+        ...PAUSED_TEXTING_BOOK_IDS,
+        ...PAUSED_TEXTING_BOOK_IDS.map(id => new ObjectId(id)),
+    ];
     const orphan = await textsCol
-        .find({ readiness: TextReadiness.PRESENCE, textingPriority: null, bookId: { $nin: books.map(b => b._id) } })
+        .find({ readiness: TextReadiness.PRESENCE, textingPriority: null, bookId: { $nin: excludedIds } })
         .toArray();
     for (const t of orphan) {
         bulkOps.push({ updateOne: { filter: { _id: t._id }, update: { $set: { textingPriority: priority } } } });

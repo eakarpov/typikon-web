@@ -35,6 +35,7 @@ export const getItem = async (id: string): Promise<[any, any]> => {
                         link: 1,
                         readiness: 1,
                         bookName: 1,
+                        bookId: 1,
                     },
                 },
             ])

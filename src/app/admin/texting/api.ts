@@ -1,6 +1,6 @@
 import clientPromise from "@/lib/mongodb";
 import {ObjectId} from "mongodb";
-import {TextingProposalStatus} from "@/utils/texting";
+import {isTextingPaused, TextingProposalStatus} from "@/utils/texting";
 import {reportError} from "@/lib/reportError";
 
 export const getItems = async (): Promise<[any, any]> => {
@@ -40,7 +40,7 @@ export const getItems = async (): Promise<[any, any]> => {
                         id: { $toString: "$_id" },
                     },
                 },
-                { $project: { _id: 0, id: 1, name: 1, link: 1 } },
+                { $project: { _id: 0, id: 1, name: 1, link: 1, bookId: 1 } },
             ])
             .toArray();
 
@@ -49,10 +49,12 @@ export const getItems = async (): Promise<[any, any]> => {
             textsById[t.id] = t;
         });
 
-        const items = proposals.map((p: any) => ({
-            ...p,
-            text: textsById[p.textId] || null,
-        }));
+        const items = proposals
+            .filter(p => !isTextingPaused(textsById[p.textId]?.bookId))
+            .map(p => ({
+                ...p,
+                text: textsById[p.textId] || null,
+            }));
 
         return [items, null];
     } catch (e) {

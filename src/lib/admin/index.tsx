@@ -1,3 +1,4 @@
+import { unstable_noStore as noStore } from "next/cache";
 import {FunctionComponent} from "react";
 import {type Capability} from "@/lib/rights";
 import {viewer} from "@/lib/rights-server";
@@ -17,6 +18,7 @@ export const requires = <P extends object>(
     if (process.env.NODE_ENV === "development") {
         return <Component  {...props} />;
     }
+    noStore();
     if (!process.env.SHOW_ADMIN) {
         return null;
     }

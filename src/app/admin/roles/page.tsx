@@ -1,7 +1,15 @@
-import { requires } from "@/lib/admin";
-import { getGranted } from "./api";
+import { defaultFilters, directoryAccess, getUsersPage } from "./api";
 import Content from "./Content";
 
-const Roles = async () => <Content rows={await getGranted()} />;
+export const dynamic = "force-dynamic";
 
-export default requires("roles.grant", Roles);
+const Roles = async () => {
+    const access = await directoryAccess();
+    if (access === "disabled") return null;
+    if (access === "anonymous") return <p>Войдите</p>;
+    if (access === "forbidden") return <p>Нет доступа</p>;
+
+    return <Content initialResult={await getUsersPage(defaultFilters, 1)} />;
+};
+
+export default Roles;

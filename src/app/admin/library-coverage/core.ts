@@ -3,7 +3,7 @@ export type Stage = "done" | "partial" | "pending" | "not_required";
 export interface Entry {
     book: string; language: string; status: State; stages: Stage[];
     quality: { percent: number | null; label: string; basis?: string };
-    tags: string[]; evidence: string[]; updated_at: string;
+    tags?: string[]; evidence: string[]; updated_at: string;
     alias?: string; edition?: string; search_note?: string;
 }
 export interface Registry {

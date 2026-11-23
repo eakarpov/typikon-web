@@ -8,5 +8,17 @@
         "06:4C:C2:B5:65:A8:57:4C:28:92:9F:EA:39:39:1B:3D:CE:FE:CD:FC:10:9D:F0:D8:DC:9F:E6:D4:DA:3D:CC:DB"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "info.typikon.cs",
+      "sha256_cert_fingerprints": [
+        "EF:BD:54:03:C1:BF:73:C6:3E:8F:EA:C9:F9:5B:71:B2:23:1C:96:E7:D3:9C:8F:2B:E6:A1:53:08:9A:83:98:F8"
+      ]
+    }
   }
 ]

@@ -55,7 +55,7 @@ export default function Coverage({ data }: { data: Registry }) {
                                 {list.length > 1 && <span className={styles.edition}>{e.edition ?? `Источник ${i + 1}`} · {labels[e.status]}</span>}
                                 <span className={styles.quality}>{e.quality.percent === null ? e.quality.label : `${e.quality.percent}% · ${e.quality.label}`}</span>
                                 <span className={styles.steps}>{e.stages.map((s, j) => <span key={j} data-stage={s} title={`${j + 1}. ${data.stages[j].label}: ${stageLabels[s]}`} aria-label={`${data.stages[j].label}: ${stageLabels[s]}`}>{j + 1}{symbols[s]}</span>)}</span>
-                                {!!e.tags.length && <span className={styles.tags}>{e.tags.map(t => <span key={t}>{t}</span>)}</span>}
+                                {!!e.tags?.length && <span className={styles.tags}>{e.tags.map(t => <span key={t}>{t}</span>)}</span>}
                             </div>) : <span className={styles.quality}>Данных о полноте нет</span>}
                             {!!list.length && <small className={styles.cellDate}>Обновлено: <time dateTime={list.map(e => e.updated_at).sort().at(-1)}>{list.map(e => e.updated_at).sort().at(-1)?.split("-").reverse().join(".")}</time></small>}
                         </button>
@@ -66,7 +66,7 @@ export default function Coverage({ data }: { data: Registry }) {
         <dialog ref={dialog} className={styles.dialog} onClose={() => setSelected(null)}>
             {selected && <><button className={styles.close} onClick={() => dialog.current?.close()} autoFocus>Закрыть ×</button><h2>{data.books.find(b => b.id === selected.book)?.label} · {data.languages.find(l => l.id === selected.language)?.label}</h2>
                 {entries(selected.book, selected.language).length ? entries(selected.book, selected.language).map((e, i) => <section key={i}>
-                    <h3>{e.edition ?? "Источник"} · {labels[e.status]}</h3><p>{e.quality.label}</p><p>{e.tags.join(" · ")}</p>
+                    <h3>{e.edition ?? "Источник"} · {labels[e.status]}</h3><p>{e.quality.label}</p>{!!e.tags?.length && <p>{e.tags.join(" · ")}</p>}
                     <ol>{e.stages.map((s, j) => <li key={j}>{symbols[s]} {data.stages[j].label} — {stageLabels[s]}</li>)}</ol>
                     {e.alias && <p><a href={`/library/${e.alias}`} target="_blank" rel="noreferrer">Открыть полную книгу ↗</a></p>}
                     <p>Обновлено: {e.updated_at}</p><strong>Основания</strong><ul>{e.evidence.map(v => <li key={v}><code>{v}</code></li>)}</ul>{e.search_note && <p>{e.search_note}</p>}

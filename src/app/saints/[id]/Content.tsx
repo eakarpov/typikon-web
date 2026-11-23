@@ -1,5 +1,7 @@
 import { rulesDb } from "@/lib/rulesDb";
 import { saintWorks } from "@/lib/saintWorks";
+import { nativeChantHref } from "@/lib/reader/legacyLink";
+import { saintWorkHref } from "@/lib/saintWorkLinks";
 import React from "react";
 import SaintPage from "@/app/saints/[id]/SaintPage";
 import { akathistsOfSaint } from "@/lib/akathists";
@@ -53,7 +55,13 @@ const Content = async ({ id, itemPromise, facts, dneslovIds = [], memoryIds = []
     // Акафисты этому святому — из корпуса песнопений, синхронно: он лежит в
     // файле SQLite рядом с приложением, и ждать его нечего.
     const corpus = rulesDb();
-    const works = corpus ? saintWorks(corpus, [...memoryIds, ...saintMemories.map(m => m.memoryId)], dneslovIds.length ? dneslovIds : [id], { includeText: true }).items : [];
+    const works = corpus
+        ? saintWorks(corpus, [...memoryIds, ...saintMemories.map(m => m.memoryId)], dneslovIds.length ? dneslovIds : [id], { includeText: true })
+            .items.map(work => ({
+                ...work,
+                href: work.reader === "chant" ? nativeChantHref(Number(work.id)) : saintWorkHref(work),
+            }))
+        : [];
     const akathists = akathistsOfSaint(dneslovIds.length ? dneslovIds : [id], memoryIds);
 
     // Подписи и даты считаются здесь, на сервере: ниже клиентский компонент, и

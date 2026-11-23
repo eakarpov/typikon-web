@@ -14,6 +14,8 @@ import type { Capability } from "@/lib/rights";
 interface Section { cap: Capability; title: string; links: [string, string][] }
 
 const SECTIONS: Section[] = [
+    { cap: "dictionary.review", title: "Словарь", links: [["/admin/cs-dictionary", "Редакторская очередь"]] },
+    { cap: "dictionary.release", title: "Публикации словаря", links: [["/admin/cs-dictionary", "Принятые правки"]] },
     { cap: "commemoration.claims", title: "Поминовения", links: [["/admin/commemorators", "Священники и заявки на приём записок"], ["/admin/note-limits", "Лимит подачи имён"]] },
     {
         cap: "parish.claims",
@@ -77,9 +79,11 @@ const SECTIONS: Section[] = [
     {
         cap: "roles.grant",
         title: "Права",
-        links: [["/admin/roles", "Кому что можно"]],
+        links: [["/admin/roles", "Пользователи и роли"]],
     },
 ];
+
+export const dynamic = "force-dynamic";
 
 const Admin = async () => {
     if (!process.env.SHOW_ADMIN) return null;
