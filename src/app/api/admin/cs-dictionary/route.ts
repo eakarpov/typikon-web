@@ -5,6 +5,8 @@ import { DictionaryVersionError } from '@/lib/csDictionary/database';
 import { acceptedEditorialChanges, EditorialError, editorialQueue, intakeEditorialReport, updateEditorialCase } from '@/lib/csDictionary/editorial';
 import { currentDictionaryVersion, editorialArticleSources, getEditorialSource, possibleLexemes } from '@/lib/csDictionary/editorialDraft';
 
+import { corpusDetail, corpusQueue, mergeCorpusCases, splitCorpusCase, exportCorpusSource, updateCorpusCase } from '@/lib/csDictionary/corpusLexicon';
+
 export const dynamic = 'force-dynamic';
 const response = (body: unknown, status = 200) => NextResponse.json(body, {
     status, headers: { 'Cache-Control': 'private, no-store' },
@@ -22,11 +24,13 @@ export async function GET(request: Request) {
     const query = new URL(request.url).searchParams;
     const view = query.get('view');
     const { userId, caps } = await viewer();
-    if (!userId || !caps.has(view === 'release' ? 'dictionary.release' : 'dictionary.review')) {
+    if (!userId || !caps.has((view === 'release' || view === 'corpus-release') ? 'dictionary.release' : 'dictionary.review')) {
         return failure(userId ? 403 : 401, 'forbidden', 'Нужен доступ к словарному кабинету.');
     }
     try {
         const version = query.get('version') ?? currentDictionaryVersion();
+        if (view === 'corpus-release') return response(await exportCorpusSource(await database(), version));
+        if (view === 'corpus-case') return response(await corpusDetail(await database(), query.get('id') ?? ''));
         if (view === 'source') return response({ source: getEditorialSource(version, query.get('id') ?? '') });
         if (view === 'article-sources') return response({ sources: editorialArticleSources(version, query.get('id') ?? '') });
         if (view === 'identity') return response({ items: possibleLexemes(version, query.get('q') ?? '') });
@@ -35,9 +39,10 @@ export async function GET(request: Request) {
             changes: await acceptedEditorialChanges(await database(), version),
         });
         const offset = Number(query.get('offset') ?? 0);
-        if (!Number.isInteger(offset) || offset < 0 || offset > 10_000) {
+        if (!Number.isInteger(offset) || offset < 0 || offset > 1_000_000) {
             return failure(400, 'bad_offset', 'Проверьте номер страницы.');
         }
+        if (view === 'corpus') return response({ items: await corpusQueue(await database(), offset), dictionaryVersion: version });
         return response({ items: await editorialQueue(await database(), offset), dictionaryVersion: version });
     } catch (error) { return onError(error); }
 }
@@ -80,7 +85,14 @@ export async function POST(request: Request) {
         if (!value || typeof value !== 'object' || Array.isArray(value)) {
             return failure(400, 'bad_case', 'Проверьте данные дела.');
         }
-        const { reportId, action = 'intake', revision, ...data } = value as Record<string, unknown>;
+        const { reportId, action = 'intake', revision, caseId, ...data } = value as Record<string, unknown>;
+        if (typeof action === 'string' && action.startsWith('corpus-')) {
+            const operation = action.slice(7);
+            if (operation === 'split' && typeof caseId === 'string' && Array.isArray(data.witnessIds) && typeof data.label === 'string') return response({ item: await splitCorpusCase(await database(), caseId, data.witnessIds as string[], data.label, userId) });
+            if (operation === 'merge' && typeof caseId === 'string' && typeof revision === 'number' && Array.isArray(data.sourceIds) && typeof data.reason === 'string') return response({ item: await mergeCorpusCases(await database(), caseId, revision, data.sourceIds as string[], data.reason, userId) });
+            if (typeof caseId !== 'string' || typeof revision !== 'number' || !['draft', 'accept', 'defer', 'reject'].includes(operation)) return failure(400, 'bad_case', 'Проверьте действие и ревизию.');
+            return response({ item: await updateCorpusCase(await database(), caseId, revision, userId, operation as 'draft' | 'accept' | 'defer' | 'reject', data) });
+        }
         if (typeof reportId !== 'string') return failure(400, 'bad_report', 'Проверьте ID заявки.');
         if (action === 'intake') return response({ item: await intakeEditorialReport(await database(), reportId, userId) });
         if ((action !== 'draft' && action !== 'accept' && action !== 'reject' && action !== 'defer') ||
