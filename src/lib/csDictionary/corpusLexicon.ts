@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { ObjectId, type Db } from 'mongodb';
 import { EditorialError, currentDictionaryVersion, possibleLexemes } from './editorialDraft';
 import { withDictionaryPublication } from './database';
+import { hypothesisKinds, type HypothesisOutput, type CorpusHypothesisSummary, type HypothesisKind, type CorpusHypothesis } from './corpusHypotheses';
 import { loadNative } from '@/lib/reader/native';
 import { readerDb } from '@/lib/reader/registry';
 
@@ -161,8 +162,23 @@ export async function ensureCorpusIndexes(db: Db) {
     await db.collection('dictionaryCorpusAnalyses').createIndex({ caseId: 1, createdAt: -1 }, { name: 'corpus_case_analyses_v1' });
 }
 export async function corpusQueue(db: Db, offset = 0) {
-    return db.collection<CorpusCase>('dictionaryEditorialCases').find({ origin: 'corpus' },
+    const rows = await db.collection<CorpusCase>('dictionaryEditorialCases').find({ origin: 'corpus' },
         { projection: { _id: 1, origin: 1, entryId: 1, revision: 1, state: 1, 'observation.surface': 1, 'observation.language': 1, 'observation.frequency': 1, 'observation.qualityRequiresReview': 1 } }).sort({ 'observation.qualityRequiresReview': 1, 'observation.frequency': 1, _id: 1 }).skip(offset).limit(100).toArray();
+    const analyses = rows.length ? await db.collection('dictionaryCorpusAnalyses').aggregate<{
+        _id: string; output: HypothesisOutput;
+    }>([
+        { $match: { caseId: { $in: rows.map(r => r._id) }, state: 'complete', reviewStatus: 'proposed' } },
+        { $sort: { createdAt: -1, _id: -1 } },
+        { $group: { _id: '$caseId', output: { $first: '$output' } } },
+    ]).toArray() : [];
+    const summaries = new Map(analyses.map(a => {
+        const candidate = a.output.candidates[0];
+        const summary: CorpusHypothesisSummary = { lemma: candidate?.lemma ?? null, definition: candidate?.definition ?? null,
+            candidateCount: a.output.candidates.length, ...(candidate?.confidence && { confidence: candidate.confidence }),
+            ...(candidate?.classification && { classification: candidate.classification }) };
+        return [a._id, summary];
+    }));
+    return rows.map(row => ({ ...row, hypothesis: summaries.get(row._id) ?? null }));
 }
 export async function corpusDetail(db: Db, id: string) {
     if (!/^DQ-CORPUS-[a-f0-9]{64}$/.test(id)) error('invalid_corpus', 'Неверный ID дела.');
@@ -268,13 +284,25 @@ export function validateAnalysis(v: unknown, witnesses: CorpusWitness[]) {
     const candidates = row.candidates.map(c => {
         const nullable = (k: string, n: number) => c[k] === null ? null : text(c[k], n);
         if (!Array.isArray(c.evidenceWitnessIds) || !c.evidenceWitnessIds.length || !c.evidenceWitnessIds.every(id => witnesses.some(w => w.id === id))) error('invalid_analysis', 'Нет проверяемой ссылки на чтение.');
-        return { lemma: nullable('lemma', 120), pos: nullable('pos', 40), grammar: nullable('grammar', 150), definition: nullable('definition', 1200),
+        const confidence = c.confidence as CorpusHypothesis['confidence'];
+        const classification = c.classification as HypothesisKind | undefined;
+        if (confidence !== undefined && !['high', 'medium', 'low'].includes(confidence)) error('invalid_analysis', 'Неверная оценка уверенности.');
+        if (classification !== undefined && !Object.hasOwn(hypothesisKinds, classification)) error('invalid_analysis', 'Неверная группа гипотезы.');
+        return { ...(confidence && { confidence }), ...(classification && { classification }), lemma: nullable('lemma', 120), pos: nullable('pos', 40), grammar: nullable('grammar', 150), definition: nullable('definition', 1200),
             evidenceWitnessIds: c.evidenceWitnessIds as string[], uncertainty: text(c.uncertainty, 2000) };
     });
-    return { candidates, note: text(row.note, 2000) };
+    const refs = (v as { references?: unknown }).references;
+    if (refs !== undefined && (!Array.isArray(refs) || refs.length > 5)) error('invalid_analysis', 'Допустимо до пяти внешних справок.');
+    const references = refs === undefined ? undefined : (refs as { title: unknown; url: unknown }[]).map(ref => {
+        const title = text(ref.title, 300), url = text(ref.url, 1000);
+        let parsed: URL; try { parsed = new URL(url); } catch { error('invalid_analysis', 'Неверный адрес внешней справки.'); }
+        if (parsed.protocol !== 'https:' || parsed.username || parsed.password) error('invalid_analysis', 'Для внешней справки нужен HTTPS без учётных данных.');
+        return { title, url };
+    });
+    return { candidates, note: text(row.note, 2000), ...(references && { references }) };
 }
 export async function analyzeCorpusBatch(db: Db, caseIds: string[], actor: string,
-    provider: { model: string; complete: (prompt: string) => Promise<unknown> }, nativeDb?: Db) {
+    provider: { model: string; method?: 'provider-call' | 'prepared-assistant-hypotheses'; artifactSha256?: string; complete: (prompt: string) => Promise<unknown> }, nativeDb?: Db) {
     if (!caseIds.length || caseIds.length > 200 || new Set(caseIds).size !== caseIds.length) error('batch_limit', 'Пакет должен содержать от 1 до 200 дел.');
     const result = [];
     for (const caseId of caseIds) {
@@ -286,11 +314,12 @@ export async function analyzeCorpusBatch(db: Db, caseIds: string[], actor: strin
             dictionaryVersion: version, historicalRuleAlternatives: JSON.stringify(item.observation.alternatives ?? null).slice(0, 12000),
             historicalRuleAlternativesTruncated: JSON.stringify(item.observation.alternatives ?? null).length > 12000, dictionaryCandidates: possibleLexemes(version, item.observation.surface) };
         const prompt = ANALYSIS_PROMPT + '\n' + JSON.stringify(input), inputHash = digest(JSON.stringify(input));
-        const _id = digest(JSON.stringify([caseId, inputHash, provider.model, digest(ANALYSIS_PROMPT)]));
+        const _id = digest(JSON.stringify([caseId, inputHash, provider.model, digest(ANALYSIS_PROMPT), ...(provider.artifactSha256 ? [provider.artifactSha256] : [])]));
         const c = db.collection<{ _id: string; [key: string]: unknown }>('dictionaryCorpusAnalyses');
         // Claim persists even if the process dies: retries need explicit editor/operator attention, never duplicate paid calls.
         try { await c.insertOne({ _id, caseId, model: provider.model, promptHash: digest(ANALYSIS_PROMPT), inputHash,
-            input, actor, createdAt: new Date(), state: 'running', reviewStatus: 'proposed' }); }
+            input, actor, createdAt: new Date(), state: 'running', reviewStatus: 'proposed',
+            generation: { method: provider.method ?? 'provider-call', ...(provider.artifactSha256 && { artifactSha256: provider.artifactSha256 }) } }); }
         catch (e) { if ((e as { code?: number }).code === 11000) { result.push({ id: _id, state: 'already-requested' }); continue; } throw e; }
         try {
             const output = validateAnalysis(await provider.complete(prompt), checked);

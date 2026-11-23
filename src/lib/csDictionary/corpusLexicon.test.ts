@@ -73,7 +73,7 @@ test('Mongo workflow: idempotent intake, proposed LLM, CAS, partial acceptance, 
     skip: !process.env.CS_CORPUS_TEST_MONGO,
 }, async () => {
     const { MongoClient, ObjectId } = await import('mongodb');
-    const { intakeCorpus, storeCorpusWitness, updateCorpusCase, exportCorpusSource, analyzeCorpusBatch, corpusDetail, mergeCorpusCases, splitCorpusCase } = await import('./corpusLexicon');
+    const { intakeCorpus, storeCorpusWitness, updateCorpusCase, exportCorpusSource, analyzeCorpusBatch, corpusDetail, corpusQueue, mergeCorpusCases, splitCorpusCase } = await import('./corpusLexicon');
     const client = await new MongoClient(process.env.CS_CORPUS_TEST_MONGO!).connect();
     const db = client.db('cs_corpus_test_' + process.pid), native = client.db('cs_corpus_native_test_' + process.pid);
     const dir = mkdtempSync(join(tmpdir(), 'corpus-workflow-')), base = join(dir, 'base.sqlite'), oldPath = process.env.CS_DICTIONARY_DB;
@@ -99,6 +99,22 @@ test('Mongo workflow: idempotent intake, proposed LLM, CAS, partial acceptance, 
         await analyzeCorpusBatch(db, [initial._id], 'operator', provider, native);
         await analyzeCorpusBatch(db, [initial._id], 'operator', provider, native);
         assert.equal(calls, 1); assert.equal((await corpusDetail(db, initial._id)).item.state, 'new');
+        // Prepared contextual proposals have independent provenance and remain idempotent.
+        const proposed = { candidates: [{ lemma: 'гобина', pos: 'noun', grammar: null, definition: 'Изобилие', evidenceWitnessIds: [w.id], uncertainty: 'Род требует проверки.', confidence: 'medium', classification: 'lexical-candidate' }], note: 'Гипотеза.', references: [{ title: 'Источник', url: 'https://example.org/source' }] };
+        const prepared = { model: 'context-test', method: 'prepared-assistant-hypotheses' as const, artifactSha256: '1'.repeat(64), complete: async () => proposed };
+        const caseBefore = await db.collection<{ _id: string }>('dictionaryEditorialCases').findOne({ _id: initial._id });
+        const first = await analyzeCorpusBatch(db, [initial._id], 'operator', prepared, native);
+        assert.equal((await analyzeCorpusBatch(db, [initial._id], 'operator', prepared, native))[0].state, 'already-requested');
+        const analysis = await db.collection<{ _id: string; generation: { method: string }; reviewStatus: string; output: { candidates: { confidence: string }[] } }>('dictionaryCorpusAnalyses').findOne({ _id: first[0].id });
+        assert.equal(analysis!.generation.method, 'prepared-assistant-hypotheses');
+        assert.equal(analysis!.reviewStatus, 'proposed');
+        assert.equal(analysis!.output.candidates[0].confidence, 'medium');
+        assert.equal((await corpusQueue(db))[0].hypothesis!.lemma, 'гобина');
+        assert.equal((await analyzeCorpusBatch(db, [initial._id], 'operator', { ...prepared, artifactSha256: '2'.repeat(64) }, native))[0].state, 'complete');
+        assert.equal(await db.collection('dictionaryCorpusAnalyses').countDocuments({ caseId: initial._id }), 3);
+        assert.deepEqual(await db.collection<{ _id: string }>('dictionaryEditorialCases').findOne({ _id: initial._id }), caseBefore);
+        assert.throws(() => validateAnalysis({ ...proposed, candidates: [{ ...proposed.candidates[0], classification: 'auto-accepted' }] }, [w]));
+        assert.throws(() => validateAnalysis({ ...proposed, references: [{ title: 'bad', url: 'javascript:alert(1)' }] }, [w]));
         const input = { ...draft(), witnessIds: [w.id] };
         const saved = await updateCorpusCase(db, initial._id, 1, 'editor', 'draft', input, native);
         assert.notEqual(saved!.corpusDraft!.lexemeId, input.lexemeId); // New canonical identity allocated once by the server.

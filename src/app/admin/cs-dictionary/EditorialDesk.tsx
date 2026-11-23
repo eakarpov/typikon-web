@@ -1,5 +1,6 @@
 'use client';
 
+import styles from './editorial.module.css';
 import CorpusLexiconDesk from './CorpusLexiconDesk';
 import { useState, type FormEvent } from 'react';
 import type { EditorialCase } from '@/lib/csDictionary/editorial';
@@ -127,7 +128,7 @@ export default function EditorialDesk({ canReview, canRelease }: { canReview: bo
         }
     }
 
-    return <main>
+    return <main className={styles.desk}>
         <h1>Словарный кабинет</h1>
         <CorpusLexiconDesk canReview={canReview} canRelease={canRelease} />
         {error && <p role="alert">{error}</p>}
