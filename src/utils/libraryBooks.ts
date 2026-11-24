@@ -42,6 +42,7 @@ export const BOOK_SCRIPTS: Record<string, string> = {
 const PRESENTATION: Record<string, [string, string, string]> = {
     cu_gr: ["cu", "Церковнославянский", "civil"],
     cu: ["cu", "Церковнославянский", "church"],
+    cs: ["cu", "Церковнославянский", "unknown"],
     ru_cu: ["ru", "Русский", "church"],
     orv: ["orv", "Древнерусский", "civil"],
     ru: ["ru", "Русский", "civil"],
@@ -52,6 +53,8 @@ const PRESENTATION: Record<string, [string, string, string]> = {
     grc: ["grc", "Греческий", "greek"],
     la: ["la", "Латинский", "latin"],
     en: ["en", "Английский", "latin"],
+    fr: ["fr", "Французский", "latin"],
+    ja: ["ja", "Японский", "unknown"],
     et: ["et", "Эстонский", "latin"],
     ar: ["ar", "Арабский", "arabic"],
     zh: ["zh", "Китайский", "chinese"],
@@ -101,12 +104,13 @@ export function filterLibraryBooks(books: LibraryBook[], filters: LibraryFilters
 
 export function readLibraryQuery(params: Record<string, string | string[] | undefined>): LibraryQuery {
     const first = (value?: string | string[]) => Array.isArray(value) ? value[0] : value;
+    const lang = first(params.lang);
     const sort = first(params.sort);
     const rawPage = first(params.page) ?? "";
     const page = /^\d+$/.test(rawPage) ? Number(rawPage) : 1;
     return {
         q: first(params.q)?.slice(0, 120).trim(),
-        lang: first(params.lang),
+        lang: lang === "cs" ? "cu" : lang,
         script: first(params.script),
         work: first(params.work),
         category: first(params.category),

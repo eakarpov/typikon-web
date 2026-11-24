@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { parseCivilDate } from "@/lib/menology";
 import { getCalendarUstavy, loadCalendarRange } from "@/lib/menologyData";
-
-export const dynamic = "force-dynamic";
+import { calendarRangeRepresentation, matchesCalendarRange } from "@/lib/menologyRangeHttp";
 
 export async function GET(request: Request) {
     const params = new URL(request.url).searchParams;
@@ -20,5 +19,18 @@ export async function GET(request: Request) {
         return NextResponse.json({ error: "Устав не найден" }, { status: 404 });
     }
     const result = await loadCalendarRange(ustav, from, to);
-    return result ? NextResponse.json(result) : NextResponse.json({ error: "Дни не загрузились" }, { status: 503 });
+    if (!result) return NextResponse.json({ error: "Дни не загрузились" }, { status: 503 });
+
+    const { body, etag } = calendarRangeRepresentation(result);
+    const headers = new Headers({
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": etag ? "public, no-cache" : "no-store",
+    });
+    if (etag) {
+        headers.set("ETag", etag);
+        if (matchesCalendarRange(request.headers.get("If-None-Match"), etag)) {
+            return new Response(null, { status: 304, headers });
+        }
+    }
+    return new Response(body, { headers });
 }

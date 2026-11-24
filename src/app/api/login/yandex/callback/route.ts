@@ -75,7 +75,7 @@ export async function GET(request: NextRequest) {
     }
     if (!user?._id) return fail("server");
 
-    await createNewSession(user._id.toString(), { user_id: yandexId }, "", "", "Yandex");
+    await createNewSession(user._id.toString(), { user_id: yandexId }, "", "", "Yandex", user.uiLocale);
 
     return clear(NextResponse.redirect(new URL(next, request.url)));
 }

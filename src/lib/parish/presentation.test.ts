@@ -5,12 +5,12 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const bundlePromise=build({stdin:{contents:`
 const React=require('react');const {renderToStaticMarkup}=require('react-dom/server');
-const EditNotices=require('./src/app/parish/[slug]/schedule/[month]/EditNotices.tsx').default;
-const {EditGathering}=require('./src/app/parish/[slug]/schedule/[month]/Edit.tsx');
-const {Rules}=require('./src/app/parish/[slug]/rules/Rules.tsx');
-const ServiceOptions=require('./src/app/parish/[slug]/schedule/[month]/ServiceOptions.tsx').default;
-const MorningLiturgies=require('./src/app/parish/[slug]/schedule/[month]/MorningLiturgies.tsx').default;
-const DayTitle=require('./src/app/parish/[slug]/schedule/DayTitle.tsx').default;
+const EditNotices=require('@/app/parish/[slug]/schedule/[month]/EditNotices.tsx').default;
+const {EditGathering}=require('@/app/parish/[slug]/schedule/[month]/Edit.tsx');
+const {Rules}=require('@/app/parish/[slug]/rules/Rules.tsx');
+const ServiceOptions=require('@/app/parish/[slug]/schedule/[month]/ServiceOptions.tsx').default;
+const MorningLiturgies=require('@/app/parish/[slug]/schedule/[month]/MorningLiturgies.tsx').default;
+const DayTitle=require('@/app/parish/[slug]/schedule/DayTitle.tsx').default;
 const {defaultPractice}=require('./src/lib/parish/practice.ts');
 exports.notices=(canEdit)=>{const edit={_id:'edit',date:'2026-11-09',value:{time:'09:00'},now:{time:'08:00'}};return renderToStaticMarkup(React.createElement(EditNotices,{canEdit,slug:'test',stale:[edit],orphaned:[{...edit,_id:'old'}]}));};
 exports.editor=(cancelled)=>renderToStaticMarkup(React.createElement(EditGathering,{slug:'test',month:'2026-11',g:{key:'g',civil:'2026-11-15',part:'vecher',time:'17:00',title:'Вечерня',services:[{key:'vespers',label:'Вечерня'}],cancelled}}));

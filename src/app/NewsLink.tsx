@@ -1,4 +1,5 @@
 'use client';
+import { useUi } from "@/lib/i18n/context";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -26,6 +27,7 @@ import {
 //     этим запросом одну дату.
 
 const NewsLink = ({ icon = false }: { icon?: boolean }) => {
+    const { messages } = useUi();
     const pathname = usePathname();
     const [unread, setUnread] = useState(false);
 
@@ -77,7 +79,7 @@ const NewsLink = ({ icon = false }: { icon?: boolean }) => {
     // читателя, рядом уже нет.
     const dot = unread && (
         <span
-            title="Есть новое"
+            title={messages.unreadNews}
             className={icon
                 ? "absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-red-600"
                 : "inline-block align-super ml-0.5 w-1.5 h-1.5 rounded-full bg-red-600"}
@@ -90,7 +92,8 @@ const NewsLink = ({ icon = false }: { icon?: boolean }) => {
         return (
             <Link
                 href="/news"
-                title="Новости"
+                title={messages.news}
+                aria-label={messages.news}
                 className={`cursor-pointer min-w-fit flex items-center relative ${active && "text-red-600"}`}
             >
                 <MegaphoneIcon className="w-4 h-4" />
@@ -104,7 +107,7 @@ const NewsLink = ({ icon = false }: { icon?: boolean }) => {
             href="/news"
             className={`cursor-pointer min-w-fit font-serif ${active && "text-red-600"}`}
         >
-            Новости
+            {messages.news}
             {dot}
         </Link>
     );

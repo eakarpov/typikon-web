@@ -88,6 +88,7 @@ script-data/*
 
 # next.js
 /.next/
+/src/app/ui-render/(pages)/
 /out/
 
 # production

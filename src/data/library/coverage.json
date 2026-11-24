@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-23",
+  "updated_at": "2026-11-24",
   "scope_note": "Рабочий расширяемый перечень языков православных общин, исторических переводов и направлений поиска. Наличие колонки не утверждает существования перевода каждой книги. Включены также языки древневосточных традиций для учёта источников; традиция и издание уточняются в ячейке. Изводы и графики учитываются внутри языка.",
   "stages": [
     {
@@ -2055,7 +2055,141 @@
     },
     {
       "book": "prayer-book",
-      "language": "ka",
+      "language": "cu",
+      "edition": "molitvoslov-azbyka-cu",
+      "edition_title": "Молитвослов «Азбуки веры» · церковная графика",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "partial",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "8 разделов и 206 проверенных привязок к SQLite. Три канона даны отдельными главами в порядке 1893 года. По скану сверены оглавление и выбранные места. Печатный состав шире, сплошная выверка впереди. Три добавленных церковных раздела пока без привязок к БД."
+      },
+      "tags": [
+        "Синодальный извод",
+        "Церковная графика"
+      ],
+      "evidence": [
+        "raw/molitvoslov/manifest.json",
+        "scripts/build_library_molitvoslov.py",
+        "https://azbyka.ru/molitvoslov/",
+        "https://azbyka.ru/bogosluzhenie/cu/blagodarstvennye-molitvy-posle-svyatogo-prichashheniya/",
+        "spec/library-prayer-book.md",
+        "https://search.rsl.ru/ru/record/01003123151",
+        "https://viewer.rsl.ru/ru/rsl01003123151",
+        "raw/molitvoslov/library-supplements.json"
+      ],
+      "updated_at": "2026-11-24",
+      "alias": "prayer-book-cs"
+    },
+    {
+      "book": "prayer-book",
+      "language": "cu",
+      "edition": "molitvoslov-azbyka",
+      "edition_title": "Молитвослов «Азбуки веры» · гражданская графика",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "partial",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "10 разделов и 288 проверенных привязок к SQLite. Три канона даны отдельными главами в порядке 1893 года. По скану сверены оглавление и выбранные места. Печатный состав шире, сплошная выверка впереди."
+      },
+      "tags": [
+        "Синодальный извод",
+        "Гражданская графика"
+      ],
+      "evidence": [
+        "raw/molitvoslov/manifest.json",
+        "scripts/build_library_molitvoslov.py",
+        "https://azbyka.ru/molitvoslov/",
+        "https://azbyka.ru/chasy-pasxalnye",
+        "spec/library-prayer-book.md",
+        "https://search.rsl.ru/ru/record/01003123151",
+        "https://viewer.rsl.ru/ru/rsl01003123151",
+        "raw/molitvoslov/library-supplements.json"
+      ],
+      "updated_at": "2026-11-24",
+      "alias": "prayer-book-cs-gr"
+    },
+    {
+      "book": "prayer-book",
+      "language": "cu",
+      "edition": "molitvoslov-synodal-1893",
+      "edition_title": "Молитвослов · Синодальная типография, 1893",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "partial",
+        "partial",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "По титулу подтверждено 4-е издание РГБ, гражданский дореформенный набор. Проверены 20 глав оглавления, зачины утреннего, вечернего, трёх канонов и причастных последований. 406 листов скана доступны для онлайн-чтения, PDF не сохранён."
+      },
+      "tags": [
+        "Печатный свидетель для сверки"
+      ],
+      "evidence": [
+        "https://rusneb.ru/catalog/000199_000009_003123151/",
+        "https://ru.wikisource.org/wiki/Молитвы_на_сон_грядущим",
+        "spec/library-prayer-book.md",
+        "https://search.rsl.ru/ru/record/01003123151",
+        "https://viewer.rsl.ru/ru/rsl01003123151"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "cu",
+      "edition": "molitvoslov-pochaev-1793",
+      "edition_title": "Молитвослов · Почаев, 1793",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Открытый скан экземпляра Национальной библиотеки Беларуси. Каталог относит его к униатской традиции. В описании отмечены утреня, молитвы на сон грядущим и месяцеслов, в экземпляре отсутствуют первые четыре ненумерованных листа. Скан не сохранён в raw."
+      },
+      "tags": [
+        "Униатская традиция",
+        "Историческое издание"
+      ],
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:Молитвослов(1793)_--_BY-NLB-br0000164760_--_7599771.pdf",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "cu",
+      "edition": "prayer-book-rpsc",
+      "edition_title": "Утренние и вечерние молитвы РПСЦ",
       "status": "in_progress",
       "stages": [
         "done",
@@ -2068,13 +2202,1084 @@
       ],
       "quality": {
         "percent": null,
-        "label": "Молитвы orthodox.ge; полнота отдельного издания не установлена"
+        "label": "Общее утреннее и вечернее правило в гражданской графике. Сохранён и используется в составном старомосковском молитвослове; самостоятельный печатный прототип не установлен."
       },
-      "tags": [],
-      "evidence": [
-        "raw/georgian/manifest.json"
+      "tags": [
+        "Старообрядческая традиция"
       ],
-      "updated_at": "2026-11-16"
+      "evidence": [
+        "raw/prayer-books/rpsc/daily.html",
+        "https://rpsc.ru/publications/tradition/utrennie-vechernie-molitvy/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "grc",
+      "edition": "synekdemos-pyrinos-kosmos",
+      "edition_title": "Μέγας και Ιερός Συνέκδημος",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Издатель подтвердил греческое печатное издание; полный текст конкретного издания предстоит получить."
+      },
+      "tags": [
+        "Византийская традиция",
+        "Издательская карточка"
+      ],
+      "evidence": [
+        "https://pyrinoskosmos.gr/product/%CE%BC%CE%AD%CE%B3%CE%B1%CF%82-%CE%BA%CE%B1%CE%B9-%CE%B9%CE%B5%CF%81%CF%8C%CF%82-%CF%83%CF%85%CE%BD%CE%AD%CE%BA%CE%B4%CE%B7%CE%BC%CE%BF%CF%82/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "grc",
+      "edition": "proseuchitarion-orthodox-prayer-book",
+      "edition_title": "Προσευχητάριον του Ορθοδόξου Χριστιανού",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Пять греческих разделов: утро, малое повечерие, правило накануне, утром и после Причащения. Весь веб-молитвослов шире. Сплошная выверка впереди. В оглавлении источника не найдены условия перепубликации."
+      },
+      "tags": [
+        "Византийская традиция",
+        "Двуязычное собрание",
+        "Собрано локально · не выложено"
+      ],
+      "evidence": [
+        "raw/prayer-books/greek-proseuchitarion/index.html",
+        "https://orthodox-prayer-book.org/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "en",
+      "edition": "proseuchitarion-orthodox-prayer-book",
+      "edition_title": "Orthodox Prayer Book · orthodox-prayer-book.org",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Английская часть греко-английского веб-молитвослова; состав включает утро, малое повечерие и правило до и после Причащения. Переводческая атрибуция требует сверки. В оглавлении источника не найдены условия перепубликации."
+      },
+      "tags": [
+        "Византийская традиция",
+        "Двуязычное собрание"
+      ],
+      "evidence": [
+        "https://orthodox-prayer-book.org/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "grc",
+      "edition": "proseuchitari-enavasi",
+      "edition_title": "Ορθόδοξο Προσευχητάρι · Ενάβαση",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Отдельное греческое веб-собрание с последованием и каноном ко Причащению; комплектность и отношение к печатному изданию требуют сверки."
+      },
+      "tags": [
+        "Византийская традиция"
+      ],
+      "evidence": [
+        "https://prayer.enavasi.gr/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "grc",
+      "edition": "pros-kyrion-paraklitou",
+      "edition_title": "Πρός Κύριον · монастырь Параклита",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Издатель описывает карманный молитвослов с избранными молитвами суточного круга и последованием ко Причащению. Найдена издательская карточка."
+      },
+      "tags": [
+        "Византийская традиция",
+        "Монастырское издание"
+      ],
+      "evidence": [
+        "https://www.imparaklitou.gr/index.php/el/ekdoseis/leitourgika/pros-kyrion-proseyxhtarion-detail",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "ka",
+      "edition": "locvani-orthodox-ge",
+      "edition_title": "ლოცვანი · orthodox.ge",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Четыре локальных раздела: утро, вечер, перед и после Причащения. Полный указатель содержит ещё другие материалы. Сплошная выверка впереди. При повторном обращении страница источника не ответила, условия перепубликации остаются открытыми."
+      },
+      "tags": [
+        "Грузинская традиция",
+        "Собрано локально · не выложено"
+      ],
+      "evidence": [
+        "raw/georgian/manifest.json",
+        "https://www.orthodox.ge/locvani",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "ka",
+      "edition": "locvani-orthodoxy-ge",
+      "edition_title": "ლოცვანი · orthodoxy.ge",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Оглавление включает утро, вечер и молитвы до и после Причащения; есть печатные PDF, в том числе хуцури. Текст этих файлов ещё не сопоставлен с корпусом."
+      },
+      "tags": [
+        "Грузинская традиция",
+        "Мхедрули",
+        "Хуцури"
+      ],
+      "evidence": [
+        "https://www.orthodoxy.ge/lotsvani.htm",
+        "https://www.orthodoxy.ge/lotsvani/pdf/lotsvani_pdf.htm",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "ro",
+      "edition": "carte-rugaciuni-doxologia-large",
+      "edition_title": "Carte de rugăciuni · крупнопечатная версия",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "144 страницы PDF крупнопечатного издания 2010 года, десять разделов. Извлечены строки с цветом и диакритикой, выполнена выборочная сверка. Есть правило перед исповедью; отдельного чина ко Причащению в оглавлении нет. Сплошная выверка впереди."
+      },
+      "tags": [
+        "Издательство Doxologia",
+        "Собрано локально · не выложено"
+      ],
+      "evidence": [
+        "raw/prayer-books/doxologia/carte-de-rugaciuni.pdf",
+        "https://edituradoxologia.ro/sites/default/files/pdf-gratuit/2020/03/carte_de_rugaciuni_font_mare_color.pdf",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "ro",
+      "edition": "carte-rugaciuni-doxologia-cartonata",
+      "edition_title": "Carte de rugăciuni cartonată",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Карточка переплётного издания Doxologia. Тождество крупнопечатному PDF не установлено."
+      },
+      "tags": [
+        "Издательство Doxologia"
+      ],
+      "evidence": [
+        "https://edituradoxologia.ro/en/node/277",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "en",
+      "edition": "molitvoslov-azbyka-en",
+      "edition_title": "Orthodox Prayer Book · «Азбука веры»",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "partial",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "6 разделов и 241 подтверждённая привязка к SQLite. В утреннем и вечернем правиле много буквальных совпадений с веб-текстом РПЦЗ джорданвиллской традиции, с разночтениями. Издание St. Tikhon’s 1982 отличается. Атрибуция всего сборника и условия перепубликации открыты."
+      },
+      "tags": [
+        "Переводчик не установлен",
+        "Собрано локально · не выложено"
+      ],
+      "evidence": [
+        "raw/molitvoslov/manifest.json",
+        "rules/editions.yaml",
+        "https://azbyka.ru/molitvoslov/morning-prayers.html",
+        "spec/library-prayer-book.md",
+        "https://orthodox-europe.org/english/liturgics/prayers/morning-and-evening-prayers/",
+        "https://www.gutenberg.org/ebooks/34981?msg=welcome_stranger"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "en",
+      "edition": "orthodox-daily-prayers-gutenberg-34981",
+      "edition_title": "Orthodox Daily Prayers · St. Tikhon’s Seminary Press, 1982",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Локальная книга по HTML Gutenberg: все 10 разделов источника, включая три канона в составе одного раздела, молитвы до и после Причащения. Сохранены рубрики, стихотворные строки и имеющиеся номера печатных страниц. Набор вычитан командой Gutenberg. Gutenberg указывает общественное достояние в США, стране выхода издания 1982 года."
+      },
+      "tags": [
+        "Отдельный английский источник"
+      ],
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/34981?msg=welcome_stranger",
+        "https://www.gutenberg.org/files/34981/34981-h/34981-h.htm",
+        "spec/library-prayer-book.md",
+        "raw/prayer-books/orthodox-daily-prayers-gutenberg/manifest.json",
+        "raw/prayer-books/orthodox-daily-prayers-gutenberg/pg34981.txt",
+        "scripts/build_library_historical_prayer_books.py",
+        "https://www.gutenberg.org/help/copyright.html",
+        "https://rospatent.gov.ru/ru/documents/grazhdanskiy-kodeks-rossiyskoy-federacii-chast-chetvertaya"
+      ],
+      "updated_at": "2026-11-24",
+      "alias": "prayer-book-en-st-tikhon-1982"
+    },
+    {
+      "book": "prayer-book",
+      "language": "en",
+      "edition": "prayer-book-jordanville",
+      "edition_title": "Prayer Book · Jordanville",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Самостоятельное издание Свято-Троицкого монастыря подтверждено издателем; английский перевод «Азбуки» требует независимой атрибуции."
+      },
+      "tags": [
+        "Русская зарубежная традиция"
+      ],
+      "evidence": [
+        "https://holytrinitypublications.com/product/prayer-book/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "en",
+      "edition": "synekdemos-vaporis-goarch",
+      "edition_title": "The Synekdemos: Daily Prayers for Orthodox Christians",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Сокращённый перевод Н. Майкла Вапориса; доступны утро, перед сном, малое повечерие, приготовление и благодарение по Причащении."
+      },
+      "tags": [
+        "Греческая православная традиция"
+      ],
+      "evidence": [
+        "https://www.goarch.org/-/the-synekdemos-daily-prayers-for-orthodox-christians",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "en",
+      "edition": "prayer-book-western-rite-st-gregory",
+      "edition_title": "Western Rite Orthodox Prayer Book",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Издание St. Gregory’s Press для западного обряда; просмотрена издательская карточка, полный текст предстоит получить."
+      },
+      "tags": [
+        "Православный западный обряд"
+      ],
+      "evidence": [
+        "https://www.lulu.com/shop/st-gregorys-press/western-rite-prayer-book/hardcover/product-95q6dvq.html",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "fr",
+      "edition": "manuel-prieres-eikon-2025",
+      "edition_title": "Manuel de prières orthodoxes · Eikôn, 2025",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Расширенное двуязычное издание. Собор и распространитель подтверждают утренние, вечерние и молитвы до и после Причащения. Полный текст в официальных источниках не получен."
+      },
+      "tags": [
+        "Русская православная традиция",
+        "Французский и русский"
+      ],
+      "evidence": [
+        "https://cathedrale-sainte-trinite.fr/fr/2025/12/149434/",
+        "spec/library-prayer-book.md",
+        "https://www.librairie-monastere.fr/ouvrages-de-priere/2113-manuel-de-prieres-orthodoxes-9782487848030.html"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "ru",
+      "edition": "manuel-prieres-eikon-2025",
+      "edition_title": "Manuel de prières orthodoxes · Eikôn, 2025",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Русская часть двуязычного издания Eikôn. Полный текст ещё не получен."
+      },
+      "tags": [
+        "Русская православная традиция",
+        "Французский и русский"
+      ],
+      "evidence": [
+        "https://cathedrale-sainte-trinite.fr/fr/2025/12/149434/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "fr",
+      "edition": "livre-de-prieres-charalambidis-nelidow",
+      "edition_title": "Livre de prières de l’Église orthodoxe",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Самостоятельное франкоязычное издание Стефана Хараламбидиса и Александра Нелидова по каталогу BnF; полный текст ещё не получен."
+      },
+      "tags": [
+        "Библиографическая запись"
+      ],
+      "evidence": [
+        "https://catalogue.bnf.fr/ark%3A/12148/cb34605587f",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "et",
+      "edition": "oigeusu-palveraamat-eaok",
+      "edition_title": "Õigeusu palveraamat · EAÕK",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Издание EAÕK содержит утро, вечер и правило ко Причащению; в открытом доступе подтверждены библиографические сведения."
+      },
+      "tags": [
+        "Эстонская Апостольская Православная Церковь"
+      ],
+      "evidence": [
+        "https://www.eoc.ee/wp-content/uploads/2021/05/Metropoolia_92.pdf",
+        "https://www.apollo.ee/et/oigeusu-palveraamat.html",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "et",
+      "edition": "luhhikenne-palwe-ramat-1843",
+      "edition_title": "Lühhikenne Palwe ramat · 1843",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "done",
+        "pending",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": 100,
+        "basis": "129 из 129 листов с печатным текстом в экземпляре DIGAR постранично сверены со сканом. Покрытие подтверждено списком вычитанных листов в reviewed-pages.json. Лист 130 без печатного текста.",
+        "label": "Опубликована текстовая читалка шрифтом Old Standard. Все 129 листов с текстом постранично сверены по скану DIGAR, включая рубрики, сноски и указатель. Лист 130 — задняя обложка без печатного текста. Номера страниц ведут к оригиналу в DIGAR."
+      },
+      "tags": [
+        "Историческое издание"
+      ],
+      "evidence": [
+        "https://www.digar.ee/arhiiv/en/kollektsioonid/20699",
+        "spec/library-prayer-book.md",
+        "https://www.digar.ee/arhiiv/et/download/117935",
+        "https://www.digar.ee/arhiiv/et/download/117935#page=3",
+        "raw/prayer-books/estonian-1843/manifest.json",
+        "raw/prayer-books/estonian-1843/tesseract-pages.json",
+        "raw/prayer-books/estonian-1843/reviewed-pages.json"
+      ],
+      "updated_at": "2026-11-24",
+      "alias": "prayer-book-et-1843"
+    },
+    {
+      "book": "prayer-book",
+      "language": "ja",
+      "edition": "shokitosho-1908",
+      "edition_title": "小祈祷書 · 1908",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Три главы и приложение по оглавлению 1908 года. Благодарение после Причащения на сайте относится к отдельному источнику 1956 года. Сплошная выверка впереди."
+      },
+      "tags": [
+        "Японская Православная Церковь"
+      ],
+      "evidence": [
+        "raw/prayer-books/shokitosho-1908/index.html",
+        "https://www.orthodox-jp.com/pandane/cyril/inori/index.html",
+        "https://www.orthodox-jp.com/liturgy/Typicon/typ15-18.html",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24",
+      "alias": "prayer-book-ja"
+    },
+    {
+      "book": "prayer-book",
+      "language": "ar",
+      "edition": "prayer-book-orthodoxonline",
+      "edition_title": "Ежедневные и личные молитвы · OrthodoxOnline",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Пять локальных разделов: утро, ежедневные молитвы, малое повечерие, до и после Причащения. Печатный прототип не установлен. Сплошная выверка впереди. Доступное оглавление подтвердило типы молитв, условия повторного размещения подборки не подтверждены."
+      },
+      "tags": [
+        "Византийская антиохийская традиция",
+        "Собрано локально · не выложено"
+      ],
+      "evidence": [
+        "raw/arabic/manifest.json",
+        "https://www.orthodoxonline.org/theology/orthodox-prayers/daily-and-personal-prayers/",
+        "spec/library-prayer-book.md",
+        "https://www.orthodoxonline.org/theology/orthodox-prayers/"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "ar",
+      "edition": "prayer-book-tripoli",
+      "edition_title": "الصلوات اليوميّة · Триполи",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Приходское электронное собрание ежедневных молитв; печатная основа и состав полного молитвослова требуют проверки."
+      },
+      "tags": [
+        "Византийская антиохийская традиция"
+      ],
+      "evidence": [
+        "raw/arabic-tripoli/manifest.json",
+        "https://sites.google.com/view/tripoliparish/Prayers/Daily-Prayers",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "zh",
+      "edition": "daily-prayer-book-orthodox-cn-2003",
+      "edition_title": "中華正教會日誦祈禱經 · 2003",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Шесть разделов в упрощённых знаках, включая канон и молитвы до и после Причащения. Традиционные знаки предстоит собрать отдельно в рамках той же редакции. Сплошная выверка впереди. Публичная версия сверена с архивом, разрешённым к распространению."
+      },
+      "tags": [
+        "Китайская православная традиция",
+        "Традиционные и упрощённые знаки"
+      ],
+      "evidence": [
+        "raw/prayer-books/orthodox-cn-2003/index.html",
+        "https://www.orthodox.cn/liturgical/prayerbook/daily/",
+        "https://www.orthodox.cn/liturgical/prayerbook/daily/nav.htm",
+        "spec/library-prayer-book.md",
+        "https://orthodox.cn/liturgical/prayerbook/dailyprayers.zip"
+      ],
+      "updated_at": "2026-11-24",
+      "alias": "prayer-book-zh"
+    },
+    {
+      "book": "prayer-book",
+      "language": "zh",
+      "edition": "prayer-book-hong-kong",
+      "edition_title": "正教會祈禱書 · гонконгское издание",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Печатная приходская редакция на основе веб-перевода; полный состав и изменения по сравнению с веб-текстом требуют сверки."
+      },
+      "tags": [
+        "Китайская православная традиция"
+      ],
+      "evidence": [
+        "https://www.orthodox.cn/ofasc/store/zhprayerbook_en.htm",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "zh_wy",
+      "edition": "catechetical-prayer-book-1948",
+      "edition_title": "聖教會要課日誦經文 · 1948",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Историческое переиздание катехизического молитвослова на вэньяне; есть электронный свидетель с исправлениями по сообщению проекта."
+      },
+      "tags": [
+        "Китайская православная традиция",
+        "Вэньянь"
+      ],
+      "evidence": [
+        "https://www.orthodox.cn/news/041001prayerbook_en.htm",
+        "https://www.orthodox.cn/catechesis/catechpray/prefaceen.htm",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "fi",
+      "edition": "orologion-onl",
+      "edition_title": "Orologion · ONL",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Аудиомолитвослов: утро, вечер, до и после Причащения. Письменный текст и отношение к Hartauskirja требуют сверки."
+      },
+      "tags": [
+        "Финляндская Православная Церковь",
+        "Аудио"
+      ],
+      "evidence": [
+        "https://ort.fi/katso-ja-kuuntele/kuunneltava-rukouskirja/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "fi",
+      "edition": "hartauskirja-onl",
+      "edition_title": "Hartauskirja · ONL",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Мобильное издание молитвослова; соответствие аудиоверсии и состав ещё не проверены."
+      },
+      "tags": [
+        "Финляндская Православная Церковь"
+      ],
+      "evidence": [
+        "https://ort.fi/katso-ja-kuuntele/kuunneltava-rukouskirja/",
+        "https://m.onl.fi/hartauskirja/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "sq",
+      "edition": "libri-im-i-lutjeve",
+      "edition_title": "Libri Im i Lutjeve",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Албанский молитвослов в PDF на сайте Албанской Православной Церкви. Полный текст ещё не сохранён локально."
+      },
+      "tags": [
+        "Албанская Православная Церковь"
+      ],
+      "evidence": [
+        "https://albanianorthodox.com/wp-content/uploads/Libri-Im-i-Lutjeve.pdf",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "sq",
+      "edition": "libri-i-sherbesave-1949",
+      "edition_title": "Libri i shërbesave dhe pjesë nga ungjijtë e apostujt · 1949",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Исторический сборник служб и чтений в скане; жанр шире келейного молитвослова."
+      },
+      "tags": [
+        "Историческое издание"
+      ],
+      "evidence": [
+        "https://albanianorthodox.com/wp-content/uploads/Orthodox-Prayer-Book-Libri-i-sherbesave-dhe-pjese-nga-ungjijte-e-apostujt-1949.pdf",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "bg",
+      "edition": "pravoslaven-molitvenik-patriarchate",
+      "edition_title": "Православен молитвеник · Българска Патриаршия",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Все девять разделов по веб-оглавлению Патриархии, включая утро, вечер, молитвы до и после Причащения. Сохранены заголовки и указания. Сплошная вычитка впереди."
+      },
+      "tags": [
+        "Болгарская Православная Церковь",
+        "Собрано локально · не выложено"
+      ],
+      "evidence": [
+        "https://bg-patriarshia.bg/liturgical-prayer/utrinni-molitvi",
+        "spec/library-prayer-book.md",
+        "raw/prayer-books/bulgarian-patriarchate/index.html",
+        "https://bg-patriarshia.bg/liturgical-prayer"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "pl",
+      "edition": "modlitewnik-lublin-chelm",
+      "edition_title": "Modlitewnik · Люблинско-Холмская епархия",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Сохранены все пять файлов епархиального оглавления (24 страницы): утро, вечер, до и после Причащения, Символ веры и «Отче наш». В текстовом слое есть ошибки диакритики. Хранение в raw по указанию владельца."
+      },
+      "tags": [
+        "Польская Православная Церковь",
+        "Сохранено в raw"
+      ],
+      "evidence": [
+        "https://lublin.cerkiew.pl/nabozenstwo/modlitewnik/",
+        "spec/library-prayer-book.md",
+        "raw/prayer-books/lublin/index.html",
+        "raw/prayer-books/lublin/manifest.json"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "sr",
+      "edition": "pravoslavni-molitvoslov-svetosavlje",
+      "edition_title": "Православни молитвослов за сваки дан и за сваку потребу",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Отдельное веб-издание Светосавље. При прямой загрузке страницы получена проверка доступа; полный HTML не сохранён. «Молитвеник-каноник» Иустина Челийского учтён самостоятельно."
+      },
+      "tags": [
+        "Сербская православная традиция"
+      ],
+      "evidence": [
+        "https://svetosavlje.org/pravoslavni-molitvoslov/",
+        "https://svetosavlje.org/molitve-pred-i-posle-svetog-pricesca/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "ru",
+      "edition": "molitvennik-russian-azbyka",
+      "edition_title": "Православный молитвенник · русский перевод «Азбуки веры»",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Электронный источник русского перевода; состав, переводческая атрибуция и полнота требуют проверки."
+      },
+      "tags": [
+        "Русский перевод"
+      ],
+      "evidence": [
+        "https://azbyka.ru/molitvoslov/pravoslavnyj-molitvennik-s-perevodom-na-russkij-jazyk.html",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "hy",
+      "edition": "aghotagirk-narekatsi-etchmiadzin",
+      "edition_title": "Աղոթագիրք · избранное из Григория Нарекаци",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Эчмиадзин подтверждает издание избранного из «Книги скорбных песнопений». Состав по оглавлению предстоит установить."
+      },
+      "tags": [
+        "Армянская Апостольская Церковь"
+      ],
+      "evidence": [
+        "https://www.armenianchurch.org/hy/news/%D4%B1%D5%B2%D5%B8%D5%A9%D5%A1%D5%A3%D5%AB%D6%80%D6%84-%60-%D5%B0%D5%A1%D5%BF%D5%BE%D5%A1%D5%AE%D5%B6%D5%A5%D6%80-%D5%8D-%D4%B3%D6%80%D5%AB%D5%A3%D5%B8%D6%80-%D5%86%D5%A1%D6%80%D5%A5%D5%AF%D5%A1%D6%81%D5%B8%D6%82-%D4%B1%D5%B2%D5%B8%D5%A9%D5%A1%D5%B4%D5%A1%D5%BF%D5%B5%D5%A1%D5%B6%D5%AB%D6%81/1396",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "chasoslov",
+      "language": "en",
+      "edition": "agpeya-copticchurch-net",
+      "edition_title": "Agpeya · CopticChurch.net",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Открытый английский перевод коптской книги часов; печатный прототип требует сверки."
+      },
+      "tags": [
+        "Коптская православная традиция"
+      ],
+      "evidence": [
+        "https://copticchurch.net/liturgy/agpeya/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "chasoslov",
+      "language": "syc",
+      "edition": "shimo-theological-commons",
+      "edition_title": "Šḥimo · Theological Commons",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Оцифрованная книга часов западносирийской традиции. Полнота экземпляра и раскладка по службам требуют проверки."
+      },
+      "tags": [
+        "Сирийская православная традиция"
+      ],
+      "evidence": [
+        "https://commons.ptsem.edu/id/shimo0000anon",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
     },
     {
       "book": "psalter",
@@ -2096,29 +3301,6 @@
       "tags": [],
       "evidence": [
         "raw/georgian/manifest.json"
-      ],
-      "updated_at": "2026-11-16"
-    },
-    {
-      "book": "prayer-book",
-      "language": "ar",
-      "status": "in_progress",
-      "stages": [
-        "done",
-        "done",
-        "done",
-        "pending",
-        "pending",
-        "pending",
-        "pending"
-      ],
-      "quality": {
-        "percent": null,
-        "label": "Сохранены молитвы и последования; полный состав издания не установлен"
-      },
-      "tags": [],
-      "evidence": [
-        "raw/arabic/manifest.json"
       ],
       "updated_at": "2026-11-16"
     },
@@ -2397,29 +3579,6 @@
       "tags": [],
       "evidence": [
         "raw/evangelie"
-      ],
-      "updated_at": "2026-11-16"
-    },
-    {
-      "book": "prayer-book",
-      "language": "cu",
-      "status": "in_progress",
-      "stages": [
-        "done",
-        "done",
-        "done",
-        "pending",
-        "pending",
-        "pending",
-        "pending"
-      ],
-      "quality": {
-        "percent": null,
-        "label": "Сохранён корпус; язык, состав издания и киноварь требуют аудита"
-      },
-      "tags": [],
-      "evidence": [
-        "raw/molitvoslov"
       ],
       "updated_at": "2026-11-16"
     },
@@ -4566,6 +5725,1201 @@
         "spec/typikon-constantinopolitan.md"
       ],
       "updated_at": "2026-11-21"
+    },
+    {
+      "book": "prayer-book",
+      "language": "cu",
+      "edition": "prayer-book-oldrite-rpsc-ustavshik",
+      "edition_title": "Молитвослов · старомосковский извод",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Составной сборник из 5 разделов: общее утреннее и вечернее правило РПСЦ гражданской графикой, последование, канон и молитвы до и после Причащения по «Причастным часам» церковной графикой. Печатное издание 1985 года требует отдельной сверки."
+      },
+      "tags": [
+        "Старомосковский извод",
+        "Церковная и гражданская графика по источникам",
+        "Собрано локально · не выложено"
+      ],
+      "evidence": [
+        "raw/prayer-books/rpsc/daily.html",
+        "raw/cu-md-oldrite/PrichastnyeChasyUstavshik/Manifest.xml",
+        "https://rpsc.ru/publications/tradition/utrennie-vechernie-molitvy/",
+        "https://search.rsl.ru/ru/record/01001294421",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "ja",
+      "edition": "thanksgiving-orthodox-jp-1956",
+      "edition_title": "領聖感謝祝文 · 1956",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Сохранён отдельный электронный текст благодарственных молитв по японскому источнику 1956 года. Материал не входит в состав Малого молитвослова 1908 года."
+      },
+      "tags": [
+        "Японская Православная Церковь"
+      ],
+      "evidence": [
+        "raw/prayer-books/shokitosho-1908/youseikansya.html",
+        "https://www.orthodox-jp.com/pandane/cyril/inori/youseikansya.html",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "fr",
+      "edition": "prayer-book-angers",
+      "edition_title": "Prières du matin et du soir · Angers",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Собраны утренние и вечерние молитвы прихода Анже. В DOCX нет указания переводчика или лицензии. Приход отдельно предлагает печатный молитвослов; тождество переводов не подтверждено."
+      },
+      "tags": [
+        "Французский православный приход",
+        "Собрано локально · не выложено"
+      ],
+      "evidence": [
+        "raw/prayer-books/angers/priere-du-matin.docx",
+        "raw/prayer-books/angers/priere-du-soir.docx",
+        "https://www.orthodoxes-angers.fr/liste-des-prieres",
+        "spec/library-prayer-book.md",
+        "https://www.orthodoxes-angers.fr/livre-de-prieres-orthodoxes-en-francais-commande"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "et",
+      "edition": "oigeusu-palveraamat-maria-magdaleena",
+      "edition_title": "Õigeusu palveraamat · Maria-Magdaleena",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Все 67 страниц приходского PDF: утро, вечер, до и после Причащения и другие главы. В тексте сохранены незаполненные места и редакционные пометы. Связь с печатным изданием EAÕK не установлена."
+      },
+      "tags": [
+        "Черновая веб-редакция",
+        "Собрано локально · не выложено"
+      ],
+      "evidence": [
+        "raw/prayer-books/estonian-palveraamat/manifest.json",
+        "https://www.maria-magdaleena.net/wp-content/uploads/2012/12/Palveraamat.pdf",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "sr",
+      "edition": "molitvenik-kanonik-justin-celije-2008",
+      "edition_title": "Молитвеник-каноник Иустина Челийского · Ваљево, 2008",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Сохранена открытая электронная копия на 315 страниц. Выходные данные: монастырь Челие, Ваљево, 2008, третье издание. Есть утренние, вечерние, подготовка и благодарение по Причащении. Хранение в raw."
+      },
+      "tags": [
+        "Сербская Православная Церковь",
+        "Сохранено в raw"
+      ],
+      "evidence": [
+        "raw/prayer-books/serbian-justin/manifest.json",
+        "https://podviznickaslova.wordpress.com/wp-content/uploads/2015/09/molitvenik.pdf",
+        "https://svetosavlje.org/wp-content/uploads/2025/03/Molitvenik_JustinCelijski.pdf",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "sr",
+      "edition": "mali-pravoslavni-molitvenik-lyon",
+      "edition_title": "Мали православни молитвеник · копия прихода в Лионе",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Сохранены все 23 страницы приходского PDF. Есть утренние, перед сном, до и после Причащения. Текстовый слой дробит слова; для набора потребуется повторное распознавание или выверка. Хранение в raw."
+      },
+      "tags": [
+        "Сербская Православная Церковь",
+        "Сохранено в raw"
+      ],
+      "evidence": [
+        "raw/prayer-books/serbian-lyon/manifest.json",
+        "https://srpskapravoslavnacrkvalion.wordpress.com/wp-content/uploads/2014/11/mali-pravoslavni-molitvenik.pdf",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "fr",
+      "edition": "livre-de-prieres-stourdza-1852",
+      "edition_title": "Livre de prières · перевод, приписываемый Александру Стурдзе, 1852",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Эпиграф и 18 глав, печатные страницы 1–278. Набор Wikisource сопоставлен с двумя распознанными текстами скана; две поправки подтверждены по печатным страницам 183 и 259. Сплошная визуальная вычитка ещё не завершена. Электронный набор Wikisource распространяется по CC BY-SA 4.0."
+      },
+      "tags": [
+        "Французский перевод с греческого и славянского",
+        "Историческое издание"
+      ],
+      "evidence": [
+        "https://fr.wikisource.org/wiki/Livre_de_prières,_1852",
+        "https://commons.wikimedia.org/wiki/File:Livre_de_prières,_1852.djvu",
+        "raw/prayer-books/stourdza-1852/manifest.json",
+        "spec/library-prayer-book.md",
+        "https://fr.wikisource.org/wiki/Livre_de_pri%C3%A8res,_1852/Texte_entier?oldid=5242299",
+        "raw/prayer-books/stourdza-1852/wikisource-index.html",
+        "rules/library/stourdza-1852-corrections.json",
+        "scripts/build_library_historical_prayer_books.py",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "updated_at": "2026-11-24",
+      "alias": "prayer-book-fr-stourdza-1852"
+    },
+    {
+      "book": "prayer-book",
+      "language": "fr",
+      "edition": "prosevkhitaire-guillaume-1990",
+      "edition_title": "Prosevkhitaire · перевод Дени Гийома, 1990",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Собраны 15 разделов по скану (PDF 89 страниц, основной текст с. 5–91, титул и оглавление). К Богу обращаются на «tu». Молитвы до и после Причащения собор разместил отдельно. Сопоставлено распознавание всех 89 страниц, по скану внесены 74 поправки. Сплошная визуальная вычитка остаётся открытой. Скан доступен на сайте собора; лицензия на перепубликацию перевода не обнаружена. Дени Гийом умер в 2008 году (BnF)."
+      },
+      "tags": [
+        "Византийская традиция",
+        "Обращение к Богу на «tu»",
+        "Собрано локально · не выложено"
+      ],
+      "evidence": [
+        "https://sobor.fr/content/biblio/fr/prieres.pdf",
+        "https://www.sobor.fr/index.php?content=library&lang=fr",
+        "raw/prayer-books/prosevkhitaire-guillaume-1990/manifest.json",
+        "scripts/build_library_french_prosevkhitaire.py",
+        "rules/library/prosevkhitaire-1990-corrections.json",
+        "https://catalogue.bnf.fr/ark:/12148/cb13606363s",
+        "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278911",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "fr",
+      "edition": "livre-de-priere-epidemie-2020",
+      "edition_title": "Livre de prière en temps d’épidémie · 2020",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Полный PDF на 167 страниц с текстовым слоем. Обращение к Богу на «tu». Утренние, вечерние, молитвы перед и после исповеди, каноны и службы. Отдельных молитв до и после Причащения в оглавлении нет. В издании указано «usage interne»."
+      },
+      "tags": [
+        "Румынская православная митрополия",
+        "Обращение к Богу на «tu»"
+      ],
+      "evidence": [
+        "https://www.sagesse-orthodoxe.fr/wp-content/uploads/2021/12/Livre-de-priere-en-temps-d-epidemie.pdf",
+        "https://www.orthodoxe-toulouse.fr/page/8/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "fr",
+      "edition": "petit-euchologe-lopez-ginisty-2009",
+      "edition_title": "Petit Euchologe de poche · Клод Лопес-Жинисти, 2009",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Полный текст короткого девятистраничного сборника. Французская адаптация англоязычного молитвослова Антиохийской епархии 1956 года. В обращениях к Богу употребляется «tu». Основу составляют молитвы для разных случаев."
+      },
+      "tags": [
+        "Антиохийская православная традиция",
+        "Обращение к Богу на «tu»"
+      ],
+      "evidence": [
+        "https://orthodoxologie.blogspot.com/2009/11/petit-euchologe-de-poche.html?m=0",
+        "https://eglise-orthodoxe-nantes.fr/wp-content/uploads/2026/01/Petit-Euchologe-de-Poche-.pdf",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "fr",
+      "edition": "livre-de-priere-apostolia-2024",
+      "edition_title": "Livre de prière · Apostolia, 2024",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Издатель подтверждает переработанное и расширенное издание с утренними, вечерними и причастными молитвами, суточным кругом и канонами. Полный электронный текст не получен."
+      },
+      "tags": [
+        "Румынская православная митрополия"
+      ],
+      "evidence": [
+        "https://orthodoxie.com/le-livre-de-priere-des-editions-apostolia-vient-detre-reedite/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "en",
+      "edition": "euchology-shann-1891",
+      "edition_title": "Euchology · G. V. Shann, 1891",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Сохранён PDF набора CCEL по репринту 1969 года. Проверены титул, причастный раздел на печатной с. 221 и благодарение с. 255. Состав шире келейного молитвослова: суточные службы, литургия и приложения. Для текстовой книги требуется вычитка распознавания."
+      },
+      "tags": [
+        "Английский перевод",
+        "Историческое издание"
+      ],
+      "evidence": [
+        "https://www.ccel.org/ccel/shann/euchology",
+        "https://ccel.org/ccel/shann?show=worksBy",
+        "raw/prayer-books/shann-euchology-1891/manifest.json",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "prayer-book",
+      "language": "en",
+      "edition": "daily-prayers-martin-watt-ames-2024",
+      "edition_title": "Daily Prayers for Orthodox Christians · Martin Watt, Ames, 2024",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Приходской PDF на 35 страницах с извлекаемым текстом. Утро, вечер и сокращённое правило до Причащения; отдельного благодарения в оглавлении нет. Составитель указывает материалы общественного достояния, условия повторного размещения его подборки и цветовой разметки не указаны."
+      },
+      "tags": [
+        "Приход Святого Преображения в Эймсе",
+        "Приходская подборка"
+      ],
+      "evidence": [
+        "https://amesorthodox.org/ruleofprayer/",
+        "https://amesorthodox.org/wp-content/uploads/2024/03/Orthodox-Daily-Prayers-for-new-Orthodox-1.pdf",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "communion",
+      "language": "fr",
+      "edition": "nice-communion-prayers-fr",
+      "edition_title": "Prières avant et après la Communion",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Два веб-раздела собора. Сверка полного состава и выходных данных впереди."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2016-10-23-1&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2016-10-23-2&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "canon-book",
+      "language": "fr",
+      "edition": "nice-canon-repentir-fr",
+      "edition_title": "Canon du repentir à notre Seigneur Jésus-Christ",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Отдельный покаянный канон в библиотеке собора."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-12-29-1&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "canon-book",
+      "language": "fr",
+      "edition": "nice-grand-canon-andre-ru-fr",
+      "edition_title": "Grand Canon de saint André de Crète · RU–FR",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Двуязычный PDF на 75 страниц. Полнота последований не проверена."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/content/biblio/fr/Grand%20Canon%20St%20Andre%20RUS%20FR.pdf"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "akathist-book",
+      "language": "fr",
+      "edition": "nice-akathist-theotokos-fr",
+      "edition_title": "Acathiste à la Mère de Dieu",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Отдельный текст акафиста на сайте собора."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2017-12-27-1&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "akathist-book",
+      "language": "fr",
+      "edition": "nice-akathist-nicolas-fr",
+      "edition_title": "Acathiste à saint Nicolas",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Отдельный текст акафиста на сайте собора."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2016-10-23-3&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "akathist-book",
+      "language": "fr",
+      "edition": "nice-akathist-pantanassa-fr",
+      "edition_title": "Acathiste à la Pantanassa",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Отдельный текст акафиста на сайте собора."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-01-01-1&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "akathist-book",
+      "language": "fr",
+      "edition": "nice-akathist-defunts-fr",
+      "edition_title": "Acathiste pour les défunts",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Отдельный текст акафиста на сайте собора."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-12-03-3&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "chasoslov",
+      "language": "fr",
+      "edition": "nice-grand-livre-heures-fr",
+      "edition_title": "Grand Livre d’Heures",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Собор ссылается на скан. Тождество с имеющимся изданием Chevetogne не установлено."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/content/biblio/fr/Grand%20Livde%20d%27Heures%202.pdf"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "sluzhebnik",
+      "language": "fr",
+      "edition": "nice-hieratikon-vepres-matines-1986-fr",
+      "edition_title": "Hiératikon · Vêpres et matines, 1986",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Сайт собора атрибутирует перевод Дени Гийому. Найдены HTML и ссылка на PDF."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-06-27-1&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "sluzhebnik",
+      "language": "fr",
+      "edition": "nice-liturgie-1976-fr",
+      "edition_title": "Divine Liturgie · Nice, 1976",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Скан на 67 страницах. Выходные данные сверяются по титулу."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/content/biblio/fr/Liturgie%201976.pdf"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "sluzhebnik",
+      "language": "fr",
+      "edition": "nice-divines-liturgies-1986-fr",
+      "edition_title": "Les Divines Liturgies · 1986",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Ссылка на PDF в каталоге собора. Состав книги не проверен."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/content/biblio/fr/Hieratikon%202%20Liturgies.pdf"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "sluzhebnik",
+      "language": "fr",
+      "edition": "nice-liturgie-presanctifies-1993-fr",
+      "edition_title": "Liturgie des Saints Dons Présanctifiés · 1993",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Ссылка на PDF в каталоге собора. Состав книги не проверен."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/content/biblio/fr/LDP.pdf"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "sluzhebnik",
+      "language": "fr",
+      "edition": "nice-liturgies-2003-fr",
+      "edition_title": "Liturgies · 2003",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "PDF на 208 страницах с текстовым слоем. Состав книги не проверен."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/content/biblio/fr/liturgies%202003.pdf"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "sluzhebnik",
+      "language": "fr",
+      "edition": "nice-typiques-fr",
+      "edition_title": "Typiques",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Отдельная веб-публикация последования изобразительных."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-06-11-1&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "psalter",
+      "language": "fr",
+      "edition": "psautier-cantauque-2014-fr",
+      "edition_title": "Psautier selon la version grecque des Septante · Cantauque, 2014",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "PDF на сайте монастыря. Издатель сохраняет все права; за разрешением следует обращаться к монастырю или его представителю."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://www.monastere-cantauque.com/mona/wp-content/uploads/2017/08/psautier.pdf"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "gospel",
+      "language": "fr",
+      "edition": "nice-evangeliaire-byzantin-fr",
+      "edition_title": "Évangéliaire byzantin",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Ссылка на PDF в библиотеке собора. Выходные данные и полнота не сверены."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/content/biblio/fr/Evangeliaire%20byzantin.pdf"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "menaion",
+      "language": "fr",
+      "edition": "nice-menees-guillaume-fr",
+      "edition_title": "Ménées · Denis Guillaume, Diaconie Apostolique",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "В каталоге собора перечислены двенадцать месячных томов. Состав каждого тома ещё не сверялся."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-05-19-10&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "synaxarion",
+      "language": "fr",
+      "edition": "nice-synaxaire-tables-menee-fr",
+      "edition_title": "Synaxaire métrique et Tables du Ménée",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Собор ссылается на PDF тринадцатого тома собрания Миней."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/content/biblio/fr/Synaxaire_et_Tables.pdf",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-05-19-10&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "synaxarion",
+      "language": "fr",
+      "edition": "nice-synaxaire-calendrier-fr",
+      "edition_title": "Synaxaire · Calendrier des mémoires des saints",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Отдельный календарь на сайте собора. Состав не сверялся с томом Миней."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2020-10-03-2&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "lenten-triodion",
+      "language": "fr",
+      "edition": "nice-triode-careme-fr",
+      "edition_title": "Triode de Carême · bibliothèque de Nice",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Веб-разделы подготовительных недель и шести недель Великого поста. Полнота печатного источника не проверена."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-05-20-4&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-05-20-2&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "passion",
+      "language": "fr",
+      "edition": "nice-semaine-sainte-fr",
+      "edition_title": "Triode · Semaine Sainte",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Веб-раздел и ссылки на отдельные PDF Страстной седмицы."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-05-20-3&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "holy-week-easter",
+      "language": "fr",
+      "edition": "nice-paques-fr",
+      "edition_title": "Pâques · bibliothèque de Nice",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Ссылка на PDF пасхального последования. Состав ещё не сверялся."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/content/biblio/fr/P%C3%A2ques.pdf"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "pentecostarion",
+      "language": "fr",
+      "edition": "nice-pentecostaire-fr",
+      "edition_title": "Pentecostaire · bibliothèque de Nice",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Собор приводит ссылку на PDF. Состав и выходные данные следует проверить."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-05-19-11&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "euchologion",
+      "language": "fr",
+      "edition": "nice-grand-euchologe-fr",
+      "edition_title": "Grand Euchologe · parties 1 et 2",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Две текстовые части на сайте собора. Сверка с печатным изданием впереди."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-06-12-1&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-06-18-1&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "trebnik",
+      "language": "fr",
+      "edition": "nice-mariage-1979-fr",
+      "edition_title": "Sacrement du mariage · 1979",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Скан на 47 страницах. Выходные данные и состав ещё не сверены."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/content/biblio/fr/Sacrement%20du%20Mariage%201979.pdf"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "funeral",
+      "language": "fr",
+      "edition": "nice-pannychide-fr",
+      "edition_title": "Pannychide · bibliothèque de Nice",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Отдельный текст панихиды на сайте собора. Печатная основа не проверена."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-12-03-2&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "new-saints",
+      "language": "fr",
+      "edition": "nice-office-saints-france-fr",
+      "edition_title": "Office à tous les saints de France",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Самостоятельная служба местным святым на сайте собора."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-05-19-12&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
+    },
+    {
+      "book": "new-saints",
+      "language": "fr",
+      "edition": "nice-office-saints-russes-fr",
+      "edition_title": "Office à tous les saints russes",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Самостоятельная служба всем русским святым на сайте собора."
+      },
+      "tags": [
+        "Проверка источников для запроса разрешения"
+      ],
+      "evidence": [
+        "https://sobor.fr/index.php?content=library&lang=fr",
+        "https://sobor.fr/index.php?category=library&content=article&id=2018-06-10-1&lang=fr"
+      ],
+      "updated_at": "2026-11-24"
     }
   ],
   "references": [

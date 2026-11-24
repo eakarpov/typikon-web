@@ -51,6 +51,7 @@ const enter = async (
         "",
         deviceId,
         provider,
+        user.uiLocale,
     );
     return NextResponse.json({
         userId: user._id.toString(),

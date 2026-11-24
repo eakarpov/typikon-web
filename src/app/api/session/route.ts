@@ -1,3 +1,4 @@
+import { UI_LOCALE_COOKIE } from "@/lib/i18n/locale";
 import {NextResponse} from "next/server";
 import {getSession} from "@/lib/authorize/sessions";
 import {getItem} from "@/app/profile/api";
@@ -15,6 +16,7 @@ export async function GET() {
             headers: { "Cache-Control": "no-store" },
         });
         response.cookies.delete("session");
+        response.cookies.delete(UI_LOCALE_COOKIE);
         return response;
     }
 

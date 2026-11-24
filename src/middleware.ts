@@ -5,8 +5,26 @@ import { countV1Request, deprecationHeaders } from "@/lib/api/v1Deprecation";
 import { legacyHostHeaders } from "@/lib/migration";
 import { isLegacyHost } from "@/utils/site";
 import { isForeignOrigin, isUnsafeMethod } from "@/lib/originCheck";
+import { DEFAULT_UI_LOCALE, UI_LOCALE_COOKIE, UI_RENDER_PATH } from "@/lib/i18n/locale";
+import { readUiSelection } from "@/lib/i18n/selection";
 
-export function middleware(request: NextRequest) {
+const uiVariantHeader = "x-typikon-render-localized";
+
+const isSitePage = (path: string) =>
+    !/^\/(?:\.well-known|_next|app|fonts|icons|images|dump|embed|sources|privacy)(?:\/|$)/.test(path)
+    && !/^\/api\//.test(path)
+    && !/\.(?:ics|xml|txt|json|webmanifest|js|css|ico|pdf|svg|png|jpe?g|gif|webp|woff2?|[ot]tf|md|html)$/i.test(path);
+
+export async function middleware(request: NextRequest) {
+    const path = request.nextUrl.pathname;
+    if (path === UI_RENDER_PATH || path.startsWith(UI_RENDER_PATH + "/")) {
+        return new NextResponse(null, { status: 404 });
+    }
+
+    if (request.headers.has(uiVariantHeader)) {
+        return new NextResponse(null, { status: 400 });
+    }
+
     // Изменяющий запрос с cookie сессии и чужим Origin — подделка с другого сайта.
     // Без cookie не трогаем: публичные ручки с ключом зовут с чужих страниц законно.
     if (
@@ -65,14 +83,32 @@ export function middleware(request: NextRequest) {
         return NextResponse.next();
     }
 
-    const headers = new Headers(request.headers);
-    headers.set("x-current-path", request.nextUrl.pathname);
-    return NextResponse.next({ headers });
+    if (!isSitePage(path)) return NextResponse.next();
+
+    const sessionToken = request.cookies.get("session")?.value;
+    const locale = await readUiSelection(request.cookies.get(UI_LOCALE_COOKIE)?.value, sessionToken);
+    if (locale !== DEFAULT_UI_LOCALE) {
+        const headers = new Headers(request.headers);
+        headers.set("x-current-path", path);
+        // A path-only rewrite in next.config works across the site's proxies
+        // and when Next binds to 127.0.0.1 (NextURL normalizes it to localhost).
+        headers.set(uiVariantHeader, "1");
+        const response = NextResponse.next({ request: { headers } });
+        response.headers.set("Cache-Control", "private, no-store");
+        response.headers.set("X-Typikon-UI-Variant", "localized");
+        return response;
+    }
+
+    // The public URL can select a different document after login. Keep the
+    // Next Full Route Cache and keep authenticated documents off HTTP caches.
+    const response = NextResponse.next();
+    response.headers.set("Cache-Control", sessionToken ? "private, no-store" : "private, no-cache");
+    return response;
 }
 
 export const config = {
     matcher: [
-        // Страницы — ради заголовка x-current-path.
+        // HTML-страницы используют вариант интерфейса из сессии.
         "/((?!api|_next/static|_next/image|favicon.ico).*)",
         // И отдельно API — ради заголовков устаревания у первой версии, учёта
         // её клиентов и, до середины января, заголовков о переезде на всех ручках.

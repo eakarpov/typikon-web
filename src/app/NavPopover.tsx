@@ -1,4 +1,5 @@
 'use client';
+import { useUi } from "@/lib/i18n/context";
 import { ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -33,6 +34,7 @@ interface Props {
 }
 
 const NavPopover = ({ trigger, title, active, className, children }: Props) => {
+    const { locale } = useUi();
     const [open, setOpen] = useState(false);
     const [at, setAt] = useState({ top: 0, left: 0 });
     const button = useRef<HTMLButtonElement>(null);
@@ -106,6 +108,7 @@ const NavPopover = ({ trigger, title, active, className, children }: Props) => {
                 ref={button}
                 type="button"
                 title={title}
+                aria-label={title}
                 aria-expanded={open}
                 aria-haspopup="true"
                 onClick={toggle}
@@ -118,6 +121,7 @@ const NavPopover = ({ trigger, title, active, className, children }: Props) => {
             {open && createPortal(
                 <div
                     ref={panel}
+                    lang={locale}
                     style={{ top: at.top, left: at.left }}
                     className="absolute z-50 flex flex-col border border-slate-300 rounded bg-white shadow min-w-max py-1"
                 >

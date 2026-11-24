@@ -1,3 +1,4 @@
+import { UI_LOCALE_COOKIE } from "@/lib/i18n/locale";
 import {prolongSession} from "@/lib/authorize/sessions";
 import {NextResponse} from "next/server";
 
@@ -18,6 +19,7 @@ export async function POST() {
         // Для страницы это значит «пора показать вход», а не «повтори запрос».
         const response = new NextResponse(null, { status: 401, headers: { "Cache-Control": "no-store" } });
         response.cookies.delete("session");
+        response.cookies.delete(UI_LOCALE_COOKIE);
         return response;
     }
 

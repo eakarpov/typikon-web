@@ -4,6 +4,10 @@ import clientPromise from "@/lib/mongodb";
 import {SignJWT} from 'jose';
 import {cookies} from "next/headers";
 import {ObjectId} from "mongodb";
+import {reportError} from "@/lib/reportError";
+import {UI_LOCALE_COOKIE} from "@/lib/i18n/locale";
+import {readUiSelection} from "@/lib/i18n/selection";
+import {writeUiSelection} from "@/lib/i18n/sessionPreference";
 import {AUTH_KEY, type Provider} from "@/lib/authorize/providers";
 import {resolveSessionToken, type SessionPayload, type StoredSession} from "@/lib/authorize/sessionToken";
 
@@ -93,6 +97,7 @@ export const createNewSession = async (
     ip: string,
     deviceId: string,
     type: Provider,
+    uiLocale?: unknown,
 ) => {
     const key = AUTH_KEY[type];
     if (!key) return 0;
@@ -128,6 +133,7 @@ export const createNewSession = async (
 
     const session = await encrypt({ sessionId, expiresAt, userId: id }, expiresAt);
     await setSessionCookie(session, expiresAt);
+    await writeUiSelection(uiLocale, session, expiresAt);
     // Другие устройства остаются в системе. Убираем истёкшие записи этого
     // пользователя и прежний вход текущего браузера после успешного нового.
     await db.collection("sessions").deleteMany({
@@ -146,7 +152,8 @@ export const createNewSession = async (
  */
 export const prolongSession = async (): Promise<Date | null> => {
     const cookieStore = await cookies();
-    const active = await readSessionToken(cookieStore.get('session')?.value);
+    const previousToken = cookieStore.get("session")?.value;
+    const active = await readSessionToken(previousToken);
     if (!active) return null;
     const { payload, session } = active;
 
@@ -180,6 +187,18 @@ export const prolongSession = async (): Promise<Date | null> => {
         userId: payload.userId,
     }, expiresAt);
     await setSessionCookie(token, expiresAt);
+    let uiLocale: unknown;
+    try {
+        const user = await db.collection("users").findOne(
+            { _id: new ObjectId(session.id) },
+            { projection: { uiLocale: 1 } },
+        );
+        uiLocale = user?.uiLocale;
+    } catch (error) {
+        reportError(error, { where: "authorize/prolongSession#uiLocale" });
+        uiLocale = await readUiSelection(cookieStore.get(UI_LOCALE_COOKIE)?.value, previousToken);
+    }
+    await writeUiSelection(uiLocale, token, expiresAt);
     return expiresAt;
 };
 

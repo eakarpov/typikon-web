@@ -20,6 +20,16 @@ test("язык объединяет начертания, а гражданск�
     assert.equal(filterLibraryBooks(books, { lang: "ru", script: "church" }).length, 0);
 });
 
+test("каталог подписывает французский и японский и объединяет коды церковнославянского", () => {
+    const catalogue = [...books, { id: "6", name: "Типикон святого Саввы", language: "cs" }];
+    const query = readLibraryQuery({ lang: "cs" });
+    assert.equal(bookPresentation("fr").label, "Французский");
+    assert.equal(bookPresentation("ja").label, "Японский");
+    assert.equal(bookPresentation("cs").label, bookPresentation("cu").label);
+    assert.equal(libraryHref(query), "/library?lang=cu");
+    assert.deepEqual(filterLibraryBooks(catalogue, query).map(book => book.id), ["1", "2", "3", "6"]);
+});
+
 test("редакции связываются явным ключом произведения и остаются доступны для отбора", () => {
     assert.deepEqual(filterLibraryBooks(books, { work: "prolog" }).map(b => b.id), ["1", "2"]);
     assert.deepEqual(filterLibraryBooks(books, { work: "prolog", script: "civil" }).map(b => b.id), ["1"]);

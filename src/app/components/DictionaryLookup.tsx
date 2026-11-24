@@ -1,4 +1,5 @@
 "use client";
+import { useUi } from "@/lib/i18n/context";
 import { useEffect, useState } from "react";
 import { dictionaryHref } from "@/lib/dictionaryWord";
 
@@ -19,6 +20,7 @@ function wordAtPoint(element: Element, x: number, y: number): string | null {
 
 /** Works on day readings, Bible chapters and other text without wrapping every word. */
 export default function DictionaryLookup() {
+    const { locale, messages } = useUi();
     const [lookup, setLookup] = useState<{ href: string; x: number; y: number } | null>(null);
     useEffect(() => {
         const allowed = (element: Element | null) => element && !element.closest("input, textarea, select, [contenteditable=true], [data-site-nav], [data-dictionary-lookup]");
@@ -59,7 +61,7 @@ export default function DictionaryLookup() {
         return () => { document.removeEventListener("selectionchange", select); document.removeEventListener("contextmenu", context);
             document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", outside); window.removeEventListener("scroll", close, true); };
     }, []);
-    return lookup && <a data-dictionary-lookup href={lookup.href} onPointerDown={event => event.preventDefault()} onClick={() => setLookup(null)}
+    return lookup && <a lang={locale} data-dictionary-lookup href={lookup.href} onPointerDown={event => event.preventDefault()} onClick={() => setLookup(null)}
         className="fixed z-50 bg-white text-stone-900 border border-stone-400 rounded shadow p-3 underline font-serif"
-        style={{ left: lookup.x, top: lookup.y }}>Найти в словаре</a>;
+        style={{ left: lookup.x, top: lookup.y }}>{messages.lookUpWord}</a>;
 }

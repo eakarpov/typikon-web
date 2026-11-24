@@ -46,6 +46,7 @@ export const CacheTag = {
     // Писания, и глава сама по себе пусть остаётся в кэше.
     PLACES: "places",
     RELICS: "relics",
+    UI_TRANSLATIONS: "ui-translations",
 } as const;
 
 export type CacheTagValue = typeof CacheTag[keyof typeof CacheTag];

@@ -4,13 +4,25 @@ const nextConfig = {
   // Release compiler memory before type checking; keep build workers bounded.
   experimental: {
     webpackBuildWorker: true,
-    cpus: 2,
+    cpus: 1,
   },
   webpack: (config, { isServer }) => {
     if (!isServer) {
       config.resolve.fallback.fs = false;
     }
     return config;
+  },
+  async redirects() {
+    return [{ source: "/opyty/kruczie", destination: "/kruczie", permanent: true }];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [{
+        source: "/:path*",
+        has: [{ type: "header", key: "x-typikon-render-localized", value: "1" }],
+        destination: "/ui-render/:path*",
+      }],
+    };
   },
   async headers() {
     // robots.txt только просит не обходить адрес — он не мешает попасть в выдачу
@@ -77,4 +89,10 @@ const nextConfig = {
   },
 }
 
-module.exports = nextConfig
+module.exports = (phase) => {
+  const { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } = require("next/constants");
+  if (phase === PHASE_DEVELOPMENT_SERVER || phase === PHASE_PRODUCTION_BUILD) {
+    require("./scripts/generate-ui-routes.cjs")();
+  }
+  return nextConfig;
+};

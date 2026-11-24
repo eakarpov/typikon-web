@@ -1,10 +1,13 @@
 'use client';
-import React, {ChangeEventHandler, KeyboardEventHandler, memo, useCallback, useEffect, useState} from "react";
+import React, {ChangeEventHandler, KeyboardEventHandler, memo, useCallback, useEffect, useId, useState} from "react";
 import "./styles.scss";
 import {usePathname, useRouter, useSearchParams} from 'next/navigation'
+import { useUi } from "@/lib/i18n/context";
 import Link from "next/link";
 
 const SearchForm = ({ initial = []}: {initial?: any[]}) => {
+    const { locale, messages } = useUi();
+    const inputId = useId();
     const router = useRouter();
     const searchParams = useSearchParams();
     const pathname = usePathname();
@@ -30,15 +33,15 @@ const SearchForm = ({ initial = []}: {initial?: any[]}) => {
     }, []);
 
     const onKeyDown: KeyboardEventHandler<HTMLInputElement> = useCallback((e) => {
-        if (e.keyCode === 13) {
+        if (e.key === "Enter") {
             if (pathname === "/") {
-                router.push(`/search?query=${value}`);
+                router.push(`/search?query=${encodeURIComponent(value)}`);
             } else {
-                router.replace(`/search?query=${value}`);
+                router.replace(`/search?query=${encodeURIComponent(value)}`);
                 loadResults(value);
             }
         }
-    }, [value]);
+    }, [value, pathname, router, loadResults]);
 
     useEffect(() => {
         const val = searchParams?.get("query");
@@ -49,10 +52,11 @@ const SearchForm = ({ initial = []}: {initial?: any[]}) => {
 
     return (
         <>
-            <label className="font-serif">
-                Поиск:
+            <label htmlFor={inputId} lang={locale} className="font-serif">
+                {messages.search}:
             </label>
             <input
+                id={inputId}
                 value={value}
                 onChange={onChange}
                 onKeyDown={onKeyDown}

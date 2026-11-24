@@ -15,7 +15,7 @@
 // переживает смену версии воркера: это «я сохранил, значит открою».
 //
 // Версию поднимать при изменении правил: старые кэши удаляются при активации.
-const VERSION = "v4";
+const VERSION = "v5";
 const SHELL_CACHE = `typikon-shell-${VERSION}`;
 const ASSET_CACHE = `typikon-assets-${VERSION}`;
 const PAGE_CACHE = `typikon-pages-${VERSION}`;
@@ -54,7 +54,7 @@ const MATCH = { ignoreVary: true };
 // при установке достаём их из её же разметки.
 const precacheShell = async () => {
     const shell = await caches.open(SHELL_CACHE);
-    const response = await fetch(OFFLINE_URL, { cache: "reload" });
+    const response = await fetch(OFFLINE_URL, { cache: "reload", credentials: "omit" });
     if (!response.ok) throw new Error(`запасная страница ответила ${response.status}`);
 
     const html = await response.clone().text();
@@ -129,10 +129,12 @@ const cacheFirst = async (request, cacheName) => {
     return response;
 };
 
+const isLocalizedPage = (response) => response.headers.has("X-Typikon-UI-Variant");
+
 const networkFirst = async (request) => {
     try {
         const response = await fetch(request);
-        if (response.ok) {
+        if (response.ok && !isLocalizedPage(response)) {
             // Отложенную страницу обновляем на месте, а не заводим ей второй
             // экземпляр в кэше страниц: иначе сохранённое старело бы ровно
             // потому, что его продолжают читать.
@@ -148,7 +150,7 @@ const networkFirst = async (request) => {
         return response;
     } catch (e) {
         const cached = await caches.match(request, MATCH);
-        if (cached) return cached;
+        if (cached && !isLocalizedPage(cached)) return cached;
 
         // Раньше здесь отдавалась разметка запасной страницы прямо под запрошенным
         // адресом — и роутер Next, увидев, что дерево маршрута в HTML не про этот
@@ -204,9 +206,10 @@ const assetsOf = (html) => new Set(html.match(/\/_next\/static\/[^"'\s)\\]+/g) |
 const savePage = async (url, label, assets, group) => {
     const target = new URL(url, self.location.origin);
     if (target.origin !== self.location.origin || PRIVATE.test(target.pathname)) throw new Error("личную или внешнюю страницу сохранять нельзя");
-    const request = new Request(url, { credentials: "same-origin" });
+    // Отложенное чтение хранится по общему URL и переживает выход из аккаунта.
+    const request = new Request(url, { credentials: "omit" });
     const response = await fetch(request, { cache: "reload" });
-    if (!response.ok) throw new Error(`страница ответила ${response.status}`);
+    if (!response.ok || isLocalizedPage(response)) throw new Error(`не удалось получить общую копию страницы (${response.status})`);
 
     const cache = await caches.open(SAVED_CACHE);
     const measured = response.clone();
