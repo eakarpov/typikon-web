@@ -251,6 +251,55 @@ export async function updateCorpusCase(db: Db, id: string, revision: number, act
     if (!saved) error('stale_case', 'Дело изменилось. Обновите карточку.', 409);
     return saved;
 }
+export function corpusLexemeMatches(version: string, query: string) {
+    const matches = possibleLexemes(version, query);
+    return withDictionaryPublication(version, dictionary => matches.map(m => ({ ...m,
+        preview: dictionary.article(m.id)?.sources.map(s => s.preview).filter(Boolean).slice(0, 2).join(' · ').slice(0, 600) ?? '',
+    })));
+}
+
+/** One explicit editor click validates and accepts the visible proposal atomically. */
+export async function confirmCorpusHypothesis(db: Db, id: string, revision: number, actor: string,
+    input: Record<string, unknown>, nativeDb?: Db) {
+    const { item } = await corpusDetail(db, id);
+    if (!Number.isSafeInteger(revision) || item.revision !== revision) error('stale_case', 'Дело изменилось. Обновите карточку.', 409);
+    if (item.state === 'accepted' || item.corpusDraft) error('existing_draft', 'В деле уже есть редакторский черновик или решение. Используйте расширенное редактирование.', 409);
+    const analysis = typeof input.analysisId === 'string' ? await db.collection<{
+        _id: string; caseId: string; state: string; reviewStatus: string; output: HypothesisOutput;
+        input: { dictionaryVersion: string };
+    }>('dictionaryCorpusAnalyses').findOne({ _id: input.analysisId, caseId: id, state: 'complete', reviewStatus: 'proposed' }) : null;
+    const index = input.candidateIndex;
+    if (!analysis || !Number.isInteger(index) || (index as number) < 0 || !analysis.output.candidates[index as number]) error('missing_analysis', 'Предложение недоступно. Обновите карточку.', 409);
+    if (input.dictionaryVersion !== analysis.input.dictionaryVersion || input.dictionaryVersion !== currentDictionaryVersion()) error('stale_dictionary', 'Словарь изменился. Обновите карточку и связь.', 409);
+    const candidate = analysis.output.candidates[index as number];
+    const edits = input.edits;
+    if (!edits || typeof edits !== 'object' || Array.isArray(edits)) error('invalid_corpus', 'Проверьте поля предложения.');
+    const fields = edits as Record<string, unknown>;
+    const kind = input.kind;
+    if (!['new-lexeme', 'form', 'variant'].includes(kind as string)) error('invalid_corpus', 'Выберите тип записи.');
+    const headword = text(fields.headword, 120);
+    const definition = fields.definition ? text(fields.definition, 1200) : null;
+    const rationale = `Редактор подтвердил контекстный разбор ${analysis._id}, вариант ${(index as number) + 1}.`;
+    const draft = await createCorpusDraft(db, item, {
+        kind, lexemeId: input.lexemeId, dictionaryVersion: input.dictionaryVersion, headword,
+        headwordStatus: 'reconstructed', pos: fields.pos, grammar: fields.grammar, definition,
+        definitionStatus: definition ? 'confirmed' : 'unknown', witnessIds: candidate.evidenceWitnessIds,
+        reviews: { reading: true, identity: true, lemma: true, grammar: true, meaning: !!definition },
+        identityNote: kind === 'new-lexeme' ? 'Редактор подтвердил самостоятельную лексему в данном контексте.' : `Редактор подтвердил связь со словарной лексемой ${input.lexemeId}.`,
+        rationale,
+    }, nativeDb);
+    assertAcceptable(draft);
+    const at = new Date(), reason = rationale;
+    const decision = { id: digest(JSON.stringify([id, revision + 1, actor, 'confirm', draft, reason])), outcome: 'accepted', actor, reason, at };
+    // A single CAS write: no intermediate saved draft and no overwrite after a competing edit.
+    const saved = await db.collection<CorpusCase>('dictionaryEditorialCases').findOneAndUpdate({ _id: id, revision }, {
+        $set: { state: 'accepted', revision: revision + 1, corpusDraft: draft, decision },
+        $push: { history: { revision: revision + 1, actor, at, action: 'confirm', reason, draft } },
+    }, { returnDocument: 'after' });
+    if (!saved) error('stale_case', 'Дело изменилось. Обновите карточку.', 409);
+    return saved;
+}
+
 export async function exportCorpusSource(db: Db, version: string, nativeDb?: Db, caseIds?: string[]) {
     if (version !== currentDictionaryVersion()) error('stale_dictionary', 'Нужна текущая версия словаря.', 409);
     if (caseIds !== undefined && (!Array.isArray(caseIds) || !caseIds.length || caseIds.length > 2000 || new Set(caseIds).size !== caseIds.length || !caseIds.every(id => /^DQ-CORPUS-[a-f0-9]{64}$/.test(id)))) error('invalid_release', 'Выберите от 1 до 2000 различных корпусных дел.');

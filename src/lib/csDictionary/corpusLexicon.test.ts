@@ -73,7 +73,7 @@ test('Mongo workflow: idempotent intake, proposed LLM, CAS, partial acceptance, 
     skip: !process.env.CS_CORPUS_TEST_MONGO,
 }, async () => {
     const { MongoClient, ObjectId } = await import('mongodb');
-    const { intakeCorpus, storeCorpusWitness, updateCorpusCase, exportCorpusSource, analyzeCorpusBatch, corpusDetail, corpusQueue, mergeCorpusCases, splitCorpusCase } = await import('./corpusLexicon');
+    const { intakeCorpus, storeCorpusWitness, updateCorpusCase, exportCorpusSource, confirmCorpusHypothesis, analyzeCorpusBatch, corpusDetail, corpusQueue, mergeCorpusCases, splitCorpusCase } = await import('./corpusLexicon');
     const client = await new MongoClient(process.env.CS_CORPUS_TEST_MONGO!).connect();
     const db = client.db('cs_corpus_test_' + process.pid), native = client.db('cs_corpus_native_test_' + process.pid);
     const dir = mkdtempSync(join(tmpdir(), 'corpus-workflow-')), base = join(dir, 'base.sqlite'), oldPath = process.env.CS_DICTIONARY_DB;
@@ -115,6 +115,27 @@ test('Mongo workflow: idempotent intake, proposed LLM, CAS, partial acceptance, 
         assert.deepEqual(await db.collection<{ _id: string }>('dictionaryEditorialCases').findOne({ _id: initial._id }), caseBefore);
         assert.throws(() => validateAnalysis({ ...proposed, candidates: [{ ...proposed.candidates[0], classification: 'auto-accepted' }] }, [w]));
         assert.throws(() => validateAnalysis({ ...proposed, references: [{ title: 'bad', url: 'javascript:alert(1)' }] }, [w]));
+        // Compact confirmation performs one atomic, attributed editor decision, with no preliminary draft.
+        const quick = await intakeCorpus(db, { ...observation, id: 'a'.repeat(64) }, 'operator');
+        const quickAnalysis = (await analyzeCorpusBatch(db, [quick._id], 'operator', prepared, native))[0];
+        const confirm = { analysisId: quickAnalysis.id, candidateIndex: 0, dictionaryVersion: 'd'.repeat(64), kind: 'new-lexeme', edits: { headword: 'гобина', pos: 'noun', grammar: null, definition: 'Изобилие' } };
+        const attemptsConfirm = await Promise.allSettled(Array.from({ length: 2 }, () => confirmCorpusHypothesis(db, quick._id, 1, 'editor', confirm, native)));
+        assert.equal(attemptsConfirm.filter(r => r.status === 'fulfilled').length, 1);
+        const quickSaved = (await corpusDetail(db, quick._id)).item;
+        assert.equal(quickSaved.state, 'accepted'); assert.equal(quickSaved.revision, 2);
+        assert.equal(quickSaved.history.at(-1)!.action, 'confirm'); assert.equal(quickSaved.decision!.actor, 'editor');
+        assert.equal(quickSaved.corpusDraft!.definitionStatus, 'confirmed');
+        // Exclude this independent test entry from the later publication scenario.
+        await db.collection<{ _id: string }>('dictionaryEditorialCases').deleteOne({ _id: quick._id });
+        const linked = await intakeCorpus(db, { ...observation, id: '2'.repeat(64) }, 'operator');
+        const linkedAnalysis = (await analyzeCorpusBatch(db, [linked._id], 'operator', prepared, native))[0];
+        const linkInput = { ...confirm, analysisId: linkedAnalysis.id, kind: 'form', lexemeId: personId, edits: { ...confirm.edits, headword: 'Пинна', definition: null } };
+        await assert.rejects(() => confirmCorpusHypothesis(db, linked._id, 1, 'editor', { ...linkInput, lexemeId: undefined }, native));
+        await assert.rejects(() => confirmCorpusHypothesis(db, linked._id, 1, 'editor', { ...linkInput, dictionaryVersion: '0'.repeat(64) }, native));
+        await assert.rejects(() => confirmCorpusHypothesis(db, linked._id, 1, 'editor', { ...linkInput, analysisId: first[0].id }, native));
+        const linkedSaved = await confirmCorpusHypothesis(db, linked._id, 1, 'editor', linkInput, native);
+        assert.equal(linkedSaved.corpusDraft!.lexemeId, personId); assert.equal(linkedSaved.corpusDraft!.definitionStatus, 'unknown');
+        await db.collection<{ _id: string }>('dictionaryEditorialCases').deleteOne({ _id: linked._id });
         const input = { ...draft(), witnessIds: [w.id] };
         const saved = await updateCorpusCase(db, initial._id, 1, 'editor', 'draft', input, native);
         assert.notEqual(saved!.corpusDraft!.lexemeId, input.lexemeId); // New canonical identity allocated once by the server.
@@ -141,6 +162,11 @@ test('Mongo workflow: idempotent intake, proposed LLM, CAS, partial acceptance, 
         assert.equal((await exportCorpusSource(db, 'd'.repeat(64), native)).entries.length, 0);
         await native.collection('texts').updateOne({ _id: new ObjectId(w.nativeRef.id) }, { $set: { content: raw + '!' } });
         await assert.rejects(() => updateCorpusCase(db, initial._id, 4, 'editor', 'accept', { reason: 'Старое чтение.' }, native));
+        const staleQuick = await intakeCorpus(db, { ...observation, id: '3'.repeat(64) }, 'operator');
+        const staleAnalysis = await db.collection('dictionaryCorpusAnalyses').findOne({ caseId: initial._id, state: 'complete', model: 'context-test' });
+        await db.collection<{ _id: string; [key: string]: unknown }>('dictionaryCorpusAnalyses').insertOne({ ...staleAnalysis!, _id: '9'.repeat(64), caseId: staleQuick._id });
+        await assert.rejects(() => confirmCorpusHypothesis(db, staleQuick._id, 1, 'editor', { ...confirm, analysisId: '9'.repeat(64) }, native));
+        assert.equal((await corpusDetail(db, staleQuick._id)).item.state, 'new');
         // Exact dictionary matching is merely an alternative; a contextual homonym remains in editorial intake.
         const seaRaw = 'И пи́ны морски́я снедь подава́ют', surface = 'пи́ны', ref = { namespace: 'typikon.texts' as const, id: '7'.repeat(24) }, ranges: [number, number][] = [[2, 2 + surface.length]];
         const sea: CorpusWitness = { ...w, nativeRef: ref, language: 'cu_gr', rawRanges: ranges, surface, context: seaRaw, bodyRevision: digest(seaRaw), quoteSha256: digest(surface) };

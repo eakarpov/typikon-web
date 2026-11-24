@@ -1,6 +1,7 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import styles from './editorial.module.css';
+import CorpusQuickReview from './CorpusQuickReview';
 import { hypothesisKinds, type CorpusAnalysisView, type CorpusHypothesis, type CorpusHypothesisSummary } from '@/lib/csDictionary/corpusHypotheses';
 import type { CorpusCase, CorpusWitness } from '@/lib/csDictionary/corpusLexicon';
 const api = '/api/admin/cs-dictionary';
@@ -57,6 +58,13 @@ export default function CorpusLexiconDesk({ canReview, canRelease }: { canReview
                 {item && <article className={styles.caseCard}>
                     <h3>{item.observation.surface} · {item.observation.language}</h3>
                     <p>Статья {item.entryId} · ревизия {item.revision} · {states[item.state] ?? item.state}. Свидетельств в группе: {item.observation.witnessIds.length}; показаны первые 100.</p>
+                    {!d && item.state !== 'accepted' && <CorpusQuickReview key={item._id + ':' + item.revision} witnesses={witnesses} analyses={analyses} version={version} onConfirm={data => run(async () => {
+                        const r = await call({}, { action: 'corpus-confirm', caseId: item._id, revision: item.revision, ...data });
+                        setItem(r.item); setRows(old => old.map(row => row._id === r.item._id ? { ...row, state: r.item.state, revision: r.item.revision } : row));
+                        setMessage('Разбор подтверждён. Запись принята редактором; публикация в словаре — отдельный выпуск.');
+                    })} />}
+                    {item.state === 'accepted' && <p className={styles.notice}>Разбор подтверждён редактором: {d?.headword}. {d?.definition ?? 'Значение не установлено.'}</p>}
+                    <details><summary>Расширенное редактирование и история</summary>
                     <button onClick={() => run(() => open(item._id))}>Перечитать</button>
                     <button onClick={() => run(async () => { const r = await call({ view: 'identity', version, q: d?.headword ?? item.observation.surface }); setMatches(r.items); })}>Похожие карточки в текущем словаре</button>
                     <ul>{matches.map(m => <li key={m.id}>{m.name} · {m.pos} · {m.id}</li>)}</ul>
@@ -120,6 +128,7 @@ export default function CorpusLexiconDesk({ canReview, canRelease }: { canReview
                     <details><summary>Прежние автоматические разборы (исторический срез)</summary><pre>{JSON.stringify(item.observation.alternatives, null, 2)}</pre></details>
 
                     <details><summary>История статьи</summary><ol>{item.history.map(h => <li key={h.revision}>{h.revision} · {h.actor} · {h.action} · {h.reason}</li>)}</ol></details>
+                    </details>
                 </article>}
             </>}
             {canRelease && <button onClick={() => run(async () => { const release = await call({ view: 'corpus-release' });
