@@ -28,6 +28,7 @@ function QuickForm({ candidate: c, witnesses, version, onConfirm }: {
     const [headword, setHeadword] = useState(c.lemma ?? ''), [pos, setPos] = useState(c.pos ?? ''), [grammar, setGrammar] = useState(c.grammar ?? ''), [definition, setDefinition] = useState(c.definition ?? '');
     const [query, setQuery] = useState(c.lemma ?? ''), [matches, setMatches] = useState<Match[]>([]), [selected, setSelected] = useState<Match>();
     const [searching, setSearching] = useState(false), [error, setError] = useState('');
+    const [pending, setPending] = useState(false), [confirmationError, setConfirmationError] = useState('');
     const request = useRef(0), linked = kind !== 'new-lexeme';
     async function search(q: string, suggest = false) {
         const seq = ++request.current; setSearching(true); setSelected(undefined); setError(''); setMatches([]);
@@ -51,8 +52,12 @@ function QuickForm({ candidate: c, witnesses, version, onConfirm }: {
     }, [linked, version]);
     async function confirm(e: FormEvent) {
         e.preventDefault();
-        await onConfirm({ kind, ...(linked && { lexemeId: selected?.id }), dictionaryVersion: version,
+        if (pending) return;
+        setPending(true); setConfirmationError('');
+        try { await onConfirm({ kind, ...(linked && { lexemeId: selected?.id }), dictionaryVersion: version,
             edits: { headword, pos: pos || null, grammar: grammar || null, definition: definition || null } });
+        } catch (e) { setConfirmationError(e instanceof Error ? e.message : 'Не удалось подтвердить разбор.'); }
+        finally { setPending(false); }
     }
     return <>
         <div className={styles.proposalHeading}><h4>{headword || 'Лемма не установлена'}</h4><span className={styles.badge}>{c.classification ? hypothesisKinds[c.classification] : 'Контекстный разбор'}</span></div>
@@ -75,7 +80,9 @@ function QuickForm({ candidate: c, witnesses, version, onConfirm }: {
         </div>}
         <form onSubmit={confirm}>
             <p className={styles.meta}>Подтверждая, вы принимаете показанные лемму, грамматику, значение и связь. Пустое значение останется неизвестным. Публикация в словаре — отдельный выпуск.</p>
-            <button type="submit" disabled={!headword.trim() || linked && (!selected || searching)}>Подтвердить разбор</button>
+            <button type="submit" disabled={pending || !headword.trim() || linked && (!selected || searching)}>{pending ? 'Подтверждаем…' : 'Подтвердить разбор'}</button>
+            {pending && <p role="status">Сохраняем решение редактора…</p>}
+            {confirmationError && <p className={styles.notice} role="alert">{confirmationError}</p>}
         </form>
     </>;
 }

@@ -19,7 +19,7 @@ export default function CorpusLexiconDesk({ canReview, canRelease }: { canReview
     const [busy, setBusy] = useState(false), [message, setMessage] = useState(''), [reason, setReason] = useState('');
     const [loaded, setLoaded] = useState(false), [proposal, setProposal] = useState<CorpusHypothesis>(), [proposalKey, setProposalKey] = useState(0);
     const [kind, setKind] = useState<keyof typeof kinds>('new-lexeme');
-    async function run(fn: () => Promise<void>) { if (busy) return; setBusy(true); setMessage(''); try { await fn(); } catch (e) { setMessage(e instanceof Error ? e.message : 'Ошибка.'); } finally { setBusy(false); } }
+    async function run(fn: () => Promise<void>, propagateError = false) { if (busy) return; setBusy(true); setMessage(''); try { await fn(); } catch (e) { setMessage(e instanceof Error ? e.message : 'Ошибка.'); if (propagateError) throw e; } finally { setBusy(false); } }
     async function queue(page = 0) { const r = await call({ view: 'corpus', offset: String(page) }); setRows(r.items); setVersion(r.dictionaryVersion); setOffset(page); setLoaded(true); }
     async function open(id: string) { const r = await call({ view: 'corpus-case', id }); setItem(r.item); setWitnesses(r.witnesses); setAnalyses(r.analyses); setKind(r.item.corpusDraft?.kind ?? 'new-lexeme'); setReason(''); setMatches([]); setProposal(undefined); setProposalKey(0); }
     async function save(e: FormEvent<HTMLFormElement>) {
@@ -58,11 +58,12 @@ export default function CorpusLexiconDesk({ canReview, canRelease }: { canReview
                 {item && <article className={styles.caseCard}>
                     <h3>{item.observation.surface} · {item.observation.language}</h3>
                     <p>Статья {item.entryId} · ревизия {item.revision} · {states[item.state] ?? item.state}. Свидетельств в группе: {item.observation.witnessIds.length}; показаны первые 100.</p>
+                    <button type="button" onClick={() => run(() => open(item._id))}>Обновить карточку</button>
                     {!d && item.state !== 'accepted' && <CorpusQuickReview key={item._id + ':' + item.revision} witnesses={witnesses} analyses={analyses} version={version} onConfirm={data => run(async () => {
                         const r = await call({}, { action: 'corpus-confirm', caseId: item._id, revision: item.revision, ...data });
                         setItem(r.item); setRows(old => old.map(row => row._id === r.item._id ? { ...row, state: r.item.state, revision: r.item.revision } : row));
                         setMessage('Разбор подтверждён. Запись принята редактором; публикация в словаре — отдельный выпуск.');
-                    })} />}
+                    }, true)} />}
                     {item.state === 'accepted' && <p className={styles.notice}>Разбор подтверждён редактором: {d?.headword}. {d?.definition ?? 'Значение не установлено.'}</p>}
                     <details><summary>Расширенное редактирование и история</summary>
                     <button onClick={() => run(() => open(item._id))}>Перечитать</button>

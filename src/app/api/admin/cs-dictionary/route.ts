@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isSameOrigin } from '@/lib/csDictionary/requestOrigin';
 import clientPromise from '@/lib/mongodb';
 import { viewer } from '@/lib/rights-server';
 import { DictionaryVersionError } from '@/lib/csDictionary/database';
@@ -75,7 +76,7 @@ export async function POST(request: Request) {
     if (!userId || !caps.has('dictionary.review')) {
         return failure(userId ? 403 : 401, 'forbidden', 'Нужен доступ редактора словаря.');
     }
-    if (request.headers.get('origin') !== new URL(request.url).origin) {
+    if (!isSameOrigin(request)) {
         return failure(403, 'invalid_origin', 'Откройте редакторский кабинет на сайте.');
     }
     if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') {
