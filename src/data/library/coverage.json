@@ -2474,6 +2474,37 @@
     },
     {
       "book": "prayer-book",
+      "language": "cv",
+      "edition": "chuvash-church-prayer-book-2026",
+      "edition_title": "Кашнѝ ко̀н валлѝ кьльсѐм · Редакция 0.5",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "not_required",
+        "done",
+        "pending",
+        "done",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Опубликована авторская редакция 0.5 Егора Карпова. Сверены с DOCX и перенесены все 18 глав, правила чтения, титла, 24 примечания и выходные данные. Чувашская церковная графика с киноварью; основные разделы доступны в параллели к другим молитвословам."
+      },
+      "tags": [
+        "Церковная графика",
+        "Авторская электронная редакция"
+      ],
+      "evidence": [
+        "raw/prayer-books/chuvash-church-2026/source.docx",
+        "scripts/build_library_chuvash_prayer_book.py",
+        "https://www.typikon.info/azbuki/chuvash"
+      ],
+      "updated_at": "2026-12-02",
+      "alias": "prayer-book-cv"
+    },
+    {
+      "book": "prayer-book",
       "language": "grc",
       "edition": "kataniktikon-proseuchitarion-nectarios-1904",
       "edition_title": "Κατανυκτικὸν Προσευχητάριον · Афины, 1904",

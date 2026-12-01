@@ -13,6 +13,7 @@ export const FULL_BOOK_ALIASES = new Set([
     "prayer-book-ja", "prayer-book-zh", "prayer-book-et-1843",
     "prayer-book-ro", "prayer-book-cs", "prayer-book-cs-gr",
     "prayer-book-grc-zigabinos-1888",
+    "prayer-book-cv",
     "prayer-book-en-st-tikhon-1982", "prayer-book-fr-stourdza-1852",
 ]);
 export type BookSearch = Record<string, string | string[] | undefined>;
