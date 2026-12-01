@@ -32,7 +32,7 @@ export default function Home() {
     return (
       <div>
           <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: SITE_NAME, description: SITE_DESCRIPTION, inLanguage: "ru" }} />
-          <div className="flex flex-col pt-2 md:flex-row-reverse md:gap-5">
+          <div className="flex flex-col pt-2 md:flex-row md:gap-5">
               <div className="md:w-60 md:shrink-0 lg:w-64">
                 <div className={myFont.variable}>
                   <ul className="space-y-2 border border-slate-300 rounded p-1 mb-4">
