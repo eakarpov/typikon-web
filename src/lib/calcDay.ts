@@ -3,6 +3,7 @@ import {getTriodicItem} from "@/pages/api/calc/getTriodion";
 import {getCalendarItem} from "@/pages/api/calc/getCalenar";
 import {TextType} from "@/utils/texts";
 import clientPromise from "@/lib/mongodb";
+import {addSeasonalMatins} from "@/lib/seasonalMatins";
 import {resolveDayPericopes} from "@/lib/pericopes";
 import {computeLectionaryYear} from "@/utils/lectionaryCycle";
 import {getDayMemories, IDayMemories} from "@/lib/signs/dayMemories";
@@ -86,22 +87,16 @@ export const calcDay = async (dateStr: string, lang: string): Promise<ICalcDayRe
 
     const client = await clientPromise;
     const db = client.db("typikon");
-    if (!calendarDay) {
-        return {
-            day: await resolveDayPericopes(db, triodicDay, lang),
-            date: churchDate,
-            search: searchTriodion,
-            memories,
-        };
-    }
-    if (!triodicDay) {
-        return {
-            day: await resolveDayPericopes(db, calendarDay, lang),
-            date: churchDate,
-            search: searchTriodion,
-            memories,
-        };
-    }
+    const finish = async (day: any) => ({
+        day: await resolveDayPericopes(db, await addSeasonalMatins(
+            db, new Date(dateStr).toISOString().slice(0, 10), day, memories.default?.sign,
+        ), lang),
+        date: churchDate,
+        search: searchTriodion,
+        memories,
+    });
+
+    if (!calendarDay || !triodicDay) return finish(triodicDay ?? calendarDay);
     const day = triodicDay;
 
     Object.values(TextType).map((tType) => {
@@ -125,10 +120,5 @@ export const calcDay = async (dateStr: string, lang: string): Promise<ICalcDayRe
         }
     });
 
-    return {
-        day: await resolveDayPericopes(db, day, lang),
-        date: churchDate,
-        search: searchTriodion,
-        memories,
-    };
+    return finish(day);
 };

@@ -5,6 +5,7 @@ import {dictionarySchema,dictionaryCompatibility,dictionaryError,sensesDictionar
 import {articleSenses,searchSenses,sensesCapabilities,usesSenses} from './senses';
 import {acceptReport,parseReport,ReportError,type ReportDocument} from './reports';
 import type {Direction} from './types';
+import {hasHistoricalForms,historicalArticle,searchHistoricalForms} from './historicalForms';
 const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','X-Content-Type-Options':'nosniff'};
 export const csResponse=(body:unknown,status=200,extra:Record<string,string>={}):NextResponse=>NextResponse.json(body,{status,headers:{...headers,'Cache-Control':status===200?'public, max-age=60':'no-store',...extra}});
 export const csOptions=():Response=>new Response(null,{status:204,headers});
@@ -18,6 +19,12 @@ export async function csSearch(request:Request):Promise<Response>{
  try{
  const schema=dictionarySchema(u),compat=dictionaryCompatibility(u);
  if(!q||!/[\p{L}\p{N}]/u.test(q)||[...q].length>120||!['cu-ru','ru-cu'].includes(d)||schema===1&&(!Number.isSafeInteger(cursor)||cursor<0||cursor>100000)||!Number.isInteger(size)||size<1||size>50)return csResponse({error:{code:'bad_request',message:'Проверьте запрос и направление поиска'}},400,compat);
+ const izvod=u.searchParams.get('izvod');
+ if(izvod!==null&&izvod!=='russian-synodal'&&izvod!=='old-moscow')return csResponse({error:{code:'unsupported_izvod',message:'Неизвестный извод'}},400);
+ if(izvod==='old-moscow'){
+  if(schema!==2||d!=='cu-ru'||u.searchParams.has('pos')||u.searchParams.has('sourceCode'))return csResponse({error:{code:'bad_request',message:'Введите церковнославянскую словоформу'}},400);
+  return withDictionaryPublication(sensesDictionaryVersion(u.searchParams.get('version')),p=>csResponse(searchHistoricalForms(p,u,q,size)));
+ }
  const extended=usesSenses(u,schema);
  const body=schema===1?dictionaryPublication().search(q,d as Direction,cursor,size):withDictionaryPublication(extended?sensesDictionaryVersion(u.searchParams.get('version')):u.searchParams.get('version'),p=>extended?searchSenses(p,u,q,d as Direction,size):searchV2(p,u,q,d as Direction,size));
  return csResponse(body,200,compat);
@@ -29,7 +36,7 @@ export async function csCapabilities(request:Request):Promise<Response>{
  try{
   const schema=dictionarySchema(u);
   if(!usesSenses(u,schema))return csResponse({error:{code:'unsupported_profile',message:'Укажите профиль словаря.'}},400);
-  return withDictionaryPublication(sensesDictionaryVersion(u.searchParams.get('version')),p=>csResponse(sensesCapabilities(p)));
+  return withDictionaryPublication(sensesDictionaryVersion(u.searchParams.get('version')),p=>csResponse({...sensesCapabilities(p),historicalForms:hasHistoricalForms(p)}));
  }catch(error){const e=dictionaryError(error);return csResponse(e.body,e.status);}
 }
 export async function csArticle(request:Request,id:string):Promise<Response>{
@@ -42,7 +49,7 @@ export async function csArticle(request:Request,id:string):Promise<Response>{
  const item=relations?p.relationView(id):p.article(id);
  if(!item)return csResponse({error:{code:'not_found',message:'Статья не найдена'}},404,compat);
  const semantics=extended?articleSenses(p,u,id):{};
- const body=relations?{...item,version:p.version,...(schema===2?{schemaVersion:2,dictionaryVersion:p.version}:{})}:schema===2?{...articleV2(p,item as import('./types').Article),...semantics}:{...legacyArticle(item as import('./types').Article),version:p.version};
+ const body=relations?{...item,version:p.version,...(schema===2?{schemaVersion:2,dictionaryVersion:p.version}:{})}:schema===2?{...articleV2(p,item as import('./types').Article),...semantics,historicalForms:historicalArticle(p,id)}:{...legacyArticle(item as import('./types').Article),version:p.version};
  return csResponse(body,200,compat);
  });}catch(error){const e=dictionaryError(error);return csResponse(e.body,e.status,dictionaryCompatibility(u));}
 }
