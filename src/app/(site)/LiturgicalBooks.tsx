@@ -1,0 +1,78 @@
+import Link from "next/link";
+
+const booksForPrayer = [
+    { name: "Молитвослов", alias: "prayer-book-cs" },
+    { name: "Часослов", alias: "chasoslov-cs-gr" },
+    { name: "Псалтирь", alias: "psalter-cs" },
+    { name: "Служебник", alias: "sluzhebnik-cs" },
+];
+
+const booksForServiceCycles = [
+    { name: "Октоих", alias: "octoechos-cs-gr" },
+    { name: "Постная Триодь", alias: "lenten-triodion-cs" },
+    { name: "Цветная Триодь", alias: "pentecostarion-cs" },
+];
+
+const typika = [
+    { name: "Типикон св. Саввы", alias: "typikon-cs" },
+    { name: "Типикон Виолакиса", alias: "typikon-violakis-grc" },
+];
+
+const menaionMonths = [
+    ["I", "Январь"], ["II", "Февраль"], ["III", "Март"], ["IV", "Апрель"],
+    ["V", "Май"], ["VI", "Июнь"], ["VII", "Июль"], ["VIII", "Август"],
+    ["IX", "Сентябрь"], ["X", "Октябрь"], ["XI", "Ноябрь"], ["XII", "Декабрь"],
+];
+
+const linkClass = "underline underline-offset-4";
+
+function BookLinks({ books }: { books: { name: string; alias: string }[] }) {
+    return (
+        <ul className="space-y-1">
+            {books.map(({ name, alias }) => (
+                <li key={alias}>
+                    <Link href={`/library/${alias}`} className={linkClass}>{name}</Link>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+export default function LiturgicalBooks() {
+    return (
+        <section aria-labelledby="liturgical-books" className="rounded border border-slate-300 p-1 font-serif">
+            <h2 id="liturgical-books" className="border-b border-slate-300 text-center font-bold">
+                Богослужебные книги
+            </h2>
+            <div className="grid gap-x-4 gap-y-3 px-2 py-2 sm:grid-cols-2 lg:grid-cols-3">
+                <div>
+                    <h3 className="mb-1 font-bold">Молитва и богослужение</h3>
+                    <BookLinks books={booksForPrayer} />
+                </div>
+                <div>
+                    <h3 className="mb-1 font-bold">Круги богослужения</h3>
+                    <BookLinks books={booksForServiceCycles} />
+                    <h4 className="mt-2 font-bold">Минеи</h4>
+                    <ul className="grid max-w-[16rem] grid-cols-6 gap-x-1">
+                        {menaionMonths.map(([roman, month], index) => (
+                            <li key={roman}>
+                                <Link
+                                    href={`/library/menaion-${String(index + 1).padStart(2, "0")}-cs`}
+                                    aria-label={`Минея, ${month}`}
+                                    title={month}
+                                    className={`block py-1 text-center text-sm ${linkClass}`}
+                                >
+                                    {roman}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                <div>
+                    <h3 className="mb-1 font-bold">Типиконы</h3>
+                    <BookLinks books={typika} />
+                </div>
+            </div>
+        </section>
+    );
+}
