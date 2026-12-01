@@ -2363,7 +2363,7 @@
       ],
       "quality": {
         "percent": null,
-        "label": "Английская часть греко-английского веб-молитвослова; состав включает утро, малое повечерие и правило до и после Причащения. Переводческая атрибуция требует сверки. В оглавлении источника не найдены условия перепубликации. Наличие пяти разделов и 502 текстовых блоков проверено в собранной версии."
+        "label": "Английская часть греко-английского веб-молитвослова; состав включает утро, малое повечерие и правило до и после Причащения. Переводческая атрибуция требует сверки. В оглавлении источника не найдены условия перепубликации. Наличие пяти разделов и 502 текстовых блоков проверено в собранной версии. Повторная сборка воспроизводит вычитанную версию. Публичный манифест вернул 404; наличие разрешения проверено повторно."
       },
       "tags": [
         "Византийская традиция",
@@ -2373,7 +2373,225 @@
         "https://orthodox-prayer-book.org/",
         "spec/library-prayer-book.md"
       ],
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
+    },
+    {
+      "book": "prayer-book",
+      "language": "grc",
+      "edition": "synopsis-iera-venice-1848",
+      "edition_title": "Σύνοψις Ἱερά · Венеция, 1848",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Просмотрены титул, печатное оглавление и ключевые страницы. Основное утро (с. 3–8) состоит из обычного начала, троичных тропарей и двух молитв. Малое повечерие с. 34–50, канон и молитвы ко Причащению с. 137–179, благодарение с. 180–187. Молитва на каждое утро (с. 209–211) входит в отдельный сборник Афанасия Критского. Полистная комплектность всего скана не проверена."
+      },
+      "tags": [
+        "Византийская традиция",
+        "Историческое издание"
+      ],
+      "evidence": [
+        "https://anemi.lib.uoc.gr/metadata/4/3/f/metadata-06-0000066.tkl",
+        "https://helios-eie.ekt.gr/EIE/bitstream/10442/3989/1/N01.084.0.pdf#page=101",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-12-02"
+    },
+    {
+      "book": "prayer-book",
+      "language": "grc",
+      "edition": "synopsis-iera-venice-1858",
+      "edition_title": "Σύνοψις Ἱερά · Венеция, 1858",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Печатное оглавление и выборка страниц подтверждают утро, малое повечерие, причастный цикл с благодарением и отдельную молитву на каждое утро. Читалка содержит 574 изображения и заканчивается на печатной с. 590. Полистная комплектность нужных разделов не проверена."
+      },
+      "tags": [
+        "Византийская традиция",
+        "Историческое издание"
+      ],
+      "evidence": [
+        "https://anemi.lib.uoc.gr/metadata/7/5/e/metadata-70-0000256.tkl",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-12-02"
+    },
+    {
+      "book": "prayer-book",
+      "language": "grc",
+      "edition": "egkolpion-proseuchitarion-marseille-1888",
+      "edition_title": "Ἐγκόλπιον Προσευχητάριον · Марсель, 1888",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "partial",
+        "partial",
+        "pending",
+        "done",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Публикация выбранных глав, печатные с. 7–22, 292–328: утреннее и вечернее правила для взрослых, последование ко Причащению и благодарение. Греческая политоника сверена со сканом. Ключевые молитвенные разделы сопоставлены по оглавлению с другими языками. Остальные части тома описаны отдельно."
+      },
+      "tags": [
+        "Византийская традиция",
+        "Историческое издание",
+        "Избранные главы"
+      ],
+      "evidence": [
+        "https://cms.academyofathens.gr/sites/default/files/2024-08/269-297.%20%20%CE%92%CE%9B%CE%91%CE%9C%CE%97-%CE%93%CE%A1%CE%99%CE%9C%CE%91%CE%9D%CE%97%CE%A3.pdf#page=14",
+        "spec/library-prayer-book.md",
+        "https://search.lib.auth.gr/Record/473388",
+        "https://digital.lib.auth.gr/record/137093",
+        "https://www.ecclesiagreece.gr/greek/press/ekklisia/material/1981_04_7.pdf#page=9",
+        "https://comune.livorno.it/it/servizi/riproduzione-volumi-e-documenti-della-biblioteca-labronica",
+        "raw/prayer-books/zigabinos-1888/source.json",
+        "spec/zigabinos-1888/README.md",
+        "spec/zigabinos-1888/review/p007.txt"
+      ],
+      "updated_at": "2026-12-02",
+      "alias": "prayer-book-grc-zigabinos-1888"
+    },
+    {
+      "book": "prayer-book",
+      "language": "grc",
+      "edition": "kataniktikon-proseuchitarion-nectarios-1904",
+      "edition_title": "Κατανυκτικὸν Προσευχητάριον · Афины, 1904",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Библиография святителя Нектария подтверждает первое издание. Для проверки полного состава нужен скан или оглавление этого выпуска. Современное переиздание содержит редакционные дополнения."
+      },
+      "tags": [
+        "Византийская традиция",
+        "Историческое издание"
+      ],
+      "evidence": [
+        "https://agiosnektarios.church/el/bibliography/",
+        "https://athonian.gr/books/prosefxitarion-kataniktikon/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-12-02"
+    },
+    {
+      "book": "prayer-book",
+      "language": "grc",
+      "edition": "kataniktikon-proseuchitarion-nectarios-1913",
+      "edition_title": "Κατανυκτικὸν Προσευχητάριον · расширенное издание, 1913",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "В библиографии указано второе, дополненное издание 1913 года. Его печатное оглавление и состав молитв не проверены."
+      },
+      "tags": [
+        "Византийская традиция",
+        "Историческое издание"
+      ],
+      "evidence": [
+        "https://enromiosini.gr/arthrografia/agios-nektarios-d-syggrammata/",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-12-02"
+    },
+    {
+      "book": "prayer-book",
+      "language": "grc",
+      "edition": "mega-proseuchitarion-simonov-1906",
+      "edition_title": "Μέγα Προσευχητάριον · Андрей Симонов, 1906",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Первый выпуск в каталоге Кавсокаливии 1915 года под № 21, обозначение 21/2/2. Нынешнее наличие и полный скан первого выпуска не подтверждены. В переиздании 2016 года перечислены утренние, вечерние, причастные и благодарственные молитвы. Полный состав оригинала требует сверки по экземпляру."
+      },
+      "tags": [
+        "Византийская традиция",
+        "Историческое издание"
+      ],
+      "evidence": [
+        "https://www.ekdoseis-rigopoulou.gr/x2-Mega-prosevxitarion.htm",
+        "spec/library-prayer-book.md",
+        "https://www.parathemata.com/2009/11/1915.html",
+        "https://apolytrosis-books.gr/product/megan-proseychitarion/"
+      ],
+      "updated_at": "2026-12-02"
+    },
+    {
+      "book": "prayer-book",
+      "language": "grc",
+      "edition": "thesauros-proseuchon-alexandratos-1908",
+      "edition_title": "Θησαυρὸς Προσευχῶν ἢ Συνέκδημος Ὀρθοδόξου · Константинополь, 1908",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "В каталоге коллекции Саккулидиса подтверждён первый выпуск. В Medusa точного заглавия нет. 306-кадровая оцифровка другого молитвенника того же издателя и года на караманлийском турецком. Оглавление и состав греческого издания пока не подтверждены. Правила коллекции предусматривают запрос на оцифровку."
+      },
+      "tags": [
+        "Византийская традиция",
+        "Историческое издание"
+      ],
+      "evidence": [
+        "https://www.mfa.gr/turkey/images/stories/sismanogleio/docs/vivliothiki_turkey.pdf#page=261",
+        "spec/library-prayer-book.md",
+        "https://www.searchculture.gr/aggregator/edm/medusa/000114-3_7739manifest?language=en",
+        "https://www.mfa.gr/turkey/sismanogleiomegaro/vivliothiki/kanonismos-bibliothekes-makaristou-patros-meletiou-sakkoulide.html"
+      ],
+      "updated_at": "2026-12-02"
     },
     {
       "book": "prayer-book",
@@ -2449,7 +2667,7 @@
       ],
       "quality": {
         "percent": null,
-        "label": "Все 333 блока четырёх разделов сверены с сохранёнными HTML по полноте, порядку, буквам и знакам препинания. Указатель источника шире. Условия orthodox.ge дают право личного пользования и ограничивают копирование. Разрешение на перенос редакции на Typikon не получено."
+        "label": "Все 333 блока четырёх разделов сверены с сохранёнными HTML по полноте, порядку, буквам и знакам препинания. Указатель источника шире. Условия orthodox.ge дают право личного пользования и ограничивают копирование. Разрешение на перенос редакции на Typikon не получено. Повторная сборка воспроизводит вычитанную версию. Публичный манифест вернул 404; условия сайта проверены повторно."
       },
       "tags": [
         "Грузинская традиция",
@@ -2466,7 +2684,7 @@
         "raw/georgian/html/00059.html",
         "https://orthodox.ge/privacy"
       ],
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     },
     {
       "book": "prayer-book",
@@ -2485,7 +2703,7 @@
       ],
       "quality": {
         "percent": null,
-        "label": "Оглавление включает утро, вечер и молитвы до и после Причащения; есть печатные PDF, в том числе хуцури. Текст этих файлов ещё не сопоставлен с корпусом."
+        "label": "Оглавление включает утро, вечер и молитвы до и после Причащения; есть печатные PDF, в том числе хуцури. Текст этих файлов ещё не сопоставлен с корпусом. По указателю 42-страничный PDF в хуцури включает утреннее и вечернее правило, исповедь и молитвы до и после Причащения. Разрешение на перепубликацию набора не установлено."
       },
       "tags": [
         "Грузинская традиция",
@@ -2497,7 +2715,36 @@
         "https://www.orthodoxy.ge/lotsvani/pdf/lotsvani_pdf.htm",
         "spec/library-prayer-book.md"
       ],
-      "updated_at": "2026-11-24"
+      "updated_at": "2026-12-02"
+    },
+    {
+      "book": "prayer-book",
+      "language": "ka",
+      "edition": "locvani-tbilisi-1908",
+      "edition_title": "ლოცვანი : უცვლელად გადმობეჭდილი · Тифлис, 1908",
+      "status": "in_progress",
+      "stages": [
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "В Национальной библиотеке Грузии найден скан издания «Братство», 1908. По карточке страницы 81–372 переписаны в 1940 году Евфимием Кереселидзе. Состав разделов, комплектность печатной части и условия повторной публикации пока не проверены."
+      },
+      "tags": [
+        "Грузинская традиция",
+        "Исторический источник"
+      ],
+      "evidence": [
+        "https://dspace.nplg.gov.ge/handle/1234/416109",
+        "spec/library-prayer-book.md"
+      ],
+      "updated_at": "2026-12-02"
     },
     {
       "book": "prayer-book",
