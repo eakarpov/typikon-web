@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { myFont } from "@/utils/font";
 import { bibleBook } from "@/utils/bibleBooks";
 import { BIBLE_SECTIONS, type BibleSection } from "@/utils/bibleCanon";
@@ -26,12 +26,11 @@ import { TopVerses } from "@/app/otzvuki/TopVerses";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-    title: "Отзвуки Писания — Уставные чтения",
-    description:
-        "Чем богослужение читает Писание: какие книги и стихи звучат в песнопениях " +
-        "и чтениях церковного года, а какие места не звучат вовсе.",
-};
+export const metadata = pageMetadata({
+    title: "Отзвуки Писания — библейские цитаты в богослужении",
+    description: "Узнайте, какие стихи Библии цитируются в песнопениях и какие звучат как богослужебные чтения в течение года. Указатель и статистика по книгам Писания.",
+    path: "/otzvuki",
+});
 
 // Кэшируем здесь, а не в выборке: `unstable_cache` работает только внутри
 // запроса, а те же выборки читает и панель здоровья, и прогон снимков.

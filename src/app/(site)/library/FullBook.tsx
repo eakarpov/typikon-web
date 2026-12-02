@@ -4,6 +4,12 @@ import { FULL_BOOK_ALIASES, fullBookQuery, type BookSearch } from "@/lib/fullBoo
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type Fragment = { title: string; html: string; css: string; alias: string; version: string; script: string | null };
+
+const editionDescriptions: Readonly<Partial<Record<string, string>>> = {
+    "prayer-book-cv": "Православный молитвослов на чувашском языке «Кашнѝ ко̀н валлѝ кьльсѐм». 18 глав в чувашской церковной графике, с киноварью, правилами чтения и примечаниями.",
+    "prayer-book-grc-zigabinos-1888": "Избранные главы греческого молитвослова Григория Зигабина (Марсель, 1888). Утренние и вечерние молитвы, последование ко Причащению и благодарственные молитвы.",
+};
+
 // Metadata and page share one request, including for long Georgian chapters.
 const fragment = cache(async (alias: string, query: string, view: "reader" | "records"): Promise<Fragment> => {
     if (!FULL_BOOK_ALIASES.has(alias)) notFound();
@@ -24,7 +30,8 @@ const fragment = cache(async (alias: string, query: string, view: "reader" | "re
 });
 export async function fullBookMetadata(alias: string, search: BookSearch, view: "reader" | "records" = "reader") {
     const book = await fragment(alias, fullBookQuery(search), view);
-    return pageMetadata({ title: book.title, description: "Полная книга с киноварью и переходами к записям библиотеки.",
+    return pageMetadata({ title: book.title,
+        description: editionDescriptions[alias] ?? "Полная книга с киноварью и переходами к записям библиотеки.",
         path: `/library/${alias}`, noindex: view === "records" || Boolean(search.q) });
 }
 export default async function FullBook({ alias, searchParams, view = "reader" }: {

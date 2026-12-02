@@ -49,10 +49,7 @@ const ChineseAlphabet = () => {
                     измерено и чем доказано, сказано в справочнике.
                 </p>
                 <p className="font-serif text-sm text-slate-500">
-                    Раздел из{" "}
-                    <Link href="/opyty" className="text-amber-800 hover:underline">Опытов</Link>
-                    {" — "}он работает, но не закончен. Другие азбуки — в{" "}
-                    <Link href="/azbuki" className="text-amber-800 hover:underline">общем списке</Link>.
+                    <Link href="/azbuki" className="text-amber-800 hover:underline">← Все азбуки</Link>
                 </p>
             </div>
 

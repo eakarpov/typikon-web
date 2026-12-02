@@ -7,13 +7,25 @@ import { resolvePericopeVersesWithFallback } from "@/lib/pericopes";
 import { BIBLE_LANGUAGE_COOKIE, DEFAULT_BIBLE_LANGUAGE } from "@/utils/bibleLanguage";
 import DayPartReading from "@/app/components/DayPartReading";
 import { TextType } from "@/utils/texts";
-import { getPublicPericopes, pericopeRangeHref, pericopeRangeLabel } from "@/lib/publicPericopes";
+import { getPublicPericopes, pericopeBookName, pericopeRangeHref, pericopeRangeLabel } from "@/lib/publicPericopes";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: { id: string } }) {
-    const item = (await getPublicPericopes()).find(row => row.id === params.id);
-    return { title: item ? `${item.label} — зачало Нового Завета` : "Зачало не найдено" };
+    const item = ObjectId.isValid(params.id)
+        ? (await getPublicPericopes()).find(row => row.id === params.id.toLowerCase())
+        : undefined;
+    if (!item) return { title: "Зачало не найдено", robots: { index: false } };
+
+    const book = pericopeBookName(item.bookSlug);
+    const ranges = item.ranges.map(pericopeRangeLabel).join(", ");
+    const kind = item.source === "gospel" ? "Евангельское" : "Апостольское";
+    return pageMetadata({
+        title: `Зачало ${item.label} — ${book}`,
+        description: `${kind} зачало ${item.label}. ${book}${ranges ? `, ${ranges}` : ""}. Текст богослужебного чтения и переход к главам Библии.`,
+        path: `/pericopes/${item.id}`,
+    });
 }
 
 export default async function Pericope({ params }: { params: { id: string } }) {

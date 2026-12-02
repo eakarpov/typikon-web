@@ -25,9 +25,12 @@ const STATIC_ROUTES = [
     { path: "", priority: 1 },
     { path: "/calendar", priority: 0.9 },
     { path: "/calendar/today", priority: 0.9 },
+    { path: "/mesyatseslov", priority: 0.8 },
     { path: "/library", priority: 0.9 },
+    { path: "/study", priority: 0.6 },
     { path: "/news", priority: 0.6 },
     { path: "/bible", priority: 0.9 },
+    { path: "/pericopes", priority: 0.7 },
     { path: "/saints", priority: 0.8 },
     { path: "/places", priority: 0.7 },
     { path: "/ryadom", priority: 0.5 },
@@ -70,26 +73,24 @@ const STATIC_ROUTES = [
     // прочих подстраниц раздела.
     { path: "/nabor/tsifir", priority: 0.5 },
     { path: "/kruczie", priority: 0.5 },
+    { path: "/tunes", priority: 0.6 },
     // Указатель подобнов; сами подобны — ниже, из корпуса: их 497, и за каждым
     // стоит от одной до тысячи семисот стихир, то есть страница со своим
     // содержанием, а не переадресация.
     { path: "/podobny", priority: 0.6 },
-    // Опыты и азбуки. Раздела в карте не было вовсе, и робот доходил до него
-    // только по внутренним ссылкам — а страниц тут немного, и каждая отвечает на
-    // свой вопрос, который задают поиску словами: «китайский алфавит по
-    // среднекитайскому», «польская кириллица». Адреса внутри азбук (разбор
-    // знака, преобразование текста) в карту не идут: за ними стоит ответ
-    // движка на введённое, а не содержание, которое стоило бы искать.
     { path: "/opyty", priority: 0.6 },
     { path: "/azbuki", priority: 0.6 },
     { path: "/azbuki/chinese", priority: 0.5 },
     { path: "/azbuki/polish", priority: 0.5 },
+    { path: "/azbuki/chuvash", priority: 0.5 },
     { path: "/triodion", priority: 0.8 },
     { path: "/penticostarion", priority: 0.8 },
     { path: "/rest-readings", priority: 0.8 },
     { path: "/commons", priority: 0.7 },
     { path: "/signs", priority: 0.6 },
     { path: "/calculator", priority: 0.6 },
+    { path: "/companion", priority: 0.6 },
+    { path: "/offline-readings", priority: 0.5 },
     { path: "/resources", priority: 0.5 },
     { path: "/about", priority: 0.5 },
     { path: "/license", priority: 0.4 },

@@ -163,7 +163,10 @@ const NavMenu = ({ showButton, showAdmin, isDevelopment }: {
                         // группой: их четыре, и каждый новый распирал бы шапку.
                         // Собирает их страница раздела, а не меню.
                         { href: "/nabor", label: messages.typesetting },
+                        { href: "/azbuki", label: messages.alphabets },
                         { href: "/kruczie", label: messages.kruczie },
+                        { href: "/tunes", label: messages.tunes },
+                        { href: "/otzvuki", label: messages.scriptureEchoes },
                         // Храмы — пособие, а не собрание: читают в них не их,
                         // а по ним узнают свой престол, от которого зависит
                         // служба.

@@ -42,7 +42,7 @@ const EXPENSIVE = [
 const MACHINE = [
     "/api/",   // со слешем: страница описания /api остаётся открытой
     "/calendar.ics",
-    "/offline",
+    "/offline$", // Служебный экран; /offline-readings остаётся доступен поиску.
 ];
 
 const DISALLOW = [...PRIVATE, ...EXPENSIVE, ...MACHINE, "/reading/id/", "/library/id/"];

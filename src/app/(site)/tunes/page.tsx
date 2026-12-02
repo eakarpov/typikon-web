@@ -1,23 +1,19 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { tuneLibrary } from "@/lib/tunes/registry";
 import { NOTATION_LABELS } from "@/lib/tunes/types";
 import { myFont } from "@/utils/font";
 
-// Список напевов.
-//
-// Раздел служебный: он нужен не читателю службы, а тому, кто напевы вводит.
-// Ноты снимаются с книги руками, и сверить снятое можно только увидев его
-// разложенным на том самом тексте, под которым напев напечатан. Корпус для
-// этого не годится: колена он размечает не везде, и того самого песнопения в
-// нём может не оказаться размеченным вовсе.
+// Образцовые тексты позволяют сверить нотную запись и раскладку по слогам
+// с печатным источником.
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-    title: "Напевы — Уставные чтения",
-    description: "Напевы обихода: традиции, гласы, подобны — каждый на своём образцовом тексте.",
-};
+export const metadata = pageMetadata({
+    title: "Напевы церковного обихода — гласы, подобны и ноты",
+    description: "Церковные напевы по гласам, подобнам и певческим традициям. Линейные ноты и крюковая запись. Для напевов с образцом показана раскладка по слогам.",
+    path: "/tunes",
+});
 
 const Tunes = () => {
     const { traditions, tunes, problems } = tuneLibrary();
