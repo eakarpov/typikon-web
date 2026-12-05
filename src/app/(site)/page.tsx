@@ -57,6 +57,11 @@ export default function Home() {
                           </Link>
                       </li>
                       <li>
+                          <Link href="/utilities" className="underline underline-offset-4 font-serif">
+                              Полезные утилиты
+                          </Link>
+                      </li>
+                      <li>
                           <Link href="/opyty" className="underline underline-offset-4 font-serif">
                               Опыты
                           </Link>
