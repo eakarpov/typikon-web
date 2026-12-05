@@ -1524,6 +1524,35 @@ const baseOpenapi = () => ({
                 },
             },
         },
+        "/api/v2/ordo/resolve": {
+            post: {
+                tags: ["Последование"],
+                summary: "Тексты по адресам пакета Ordo",
+                description: "Результаты идут в порядке запроса. Для каждой строки возвращается текст доступного издания с источником либо статус rights, not-collected, unsupported или unavailable.",
+                requestBody: {
+                    required: true,
+                    content: { "application/json": { schema: {
+                        type: "object", required: ["queries"],
+                        properties: { queries: {
+                            type: "array", minItems: 1, maxItems: 32, items: {
+                                type: "object", required: ["address"],
+                                properties: {
+                                    address: { type: "string", example: "bible:ioanna.19.6-11,19.13-20" },
+                                    language: { type: "string", example: "cu" },
+                                    edition: { type: "string" },
+                                    part: { type: "string", enum: ["first-half", "second-half", "sans-label"] },
+                                },
+                            },
+                        } },
+                    } } },
+                },
+                responses: {
+                    "200": { description: "Массив результатов в поле results" },
+                    "400": errorResponse("Некорректный пакет адресов"),
+                    "429": errorResponse("Превышена квота API"),
+                },
+            },
+        },
         "/api/v2/ordo/day": {
             get: {
                 tags: ["Последование"],

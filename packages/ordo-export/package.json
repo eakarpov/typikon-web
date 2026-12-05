@@ -1,0 +1,37 @@
+{
+  "name": "@znamenica/ordo-export",
+  "version": "1.0.0",
+  "description": "Export Typikon Ordo packages to Unicode RTF",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "ordo-export": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "index.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test export.test.mjs"
+  },
+  "publishConfig": {
+    "registry": "https://codeberg.org/api/packages/znamenica/npm/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eakarpov/typikon-web.git",
+    "directory": "packages/ordo-export"
+  },
+  "license": "UNLICENSED"
+}
