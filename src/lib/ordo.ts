@@ -69,7 +69,7 @@ const base = () => process.env.ORDO_SERVICE_URL || "";
  * какая сборка движка ответила.
  */
 type Asked<T> =
-    | { data: T; error: null; status: number; version: string | null }
+    | { data: T; error: null; status: number; version: string | null; timing?: string }
     | { data: null; error: { status: number | null; message: string }; version: string | null };
 
 const request = async <T>(
@@ -80,6 +80,7 @@ const request = async <T>(
     repeated?: [string, string][],
     timeoutMs: number = ORDO_TIMEOUT_MS,
     priority: OrdoPriority = 'interactive',
+    signal?: AbortSignal,
 ): Promise<Asked<T>> => {
     const root = base();
     if (!root) {
@@ -95,7 +96,7 @@ const request = async <T>(
     }
 
     try {
-            const response = await fetchOrdo(url, timeoutMs, priority);
+            const response = await fetchOrdo(url, timeoutMs, priority, signal);
             const version = response.headers.get("x-ordo-version");
             if (!response.ok) {
                 const said = await response.json().then(b => b?.error, () => null);
@@ -103,10 +104,10 @@ const request = async <T>(
                 console.error(`ordo service ${url.pathname}${url.search}: ${message}`);
                 return { data: null, error: { status: response.status, message }, version };
             }
-            return { data: await response.json() as T, error: null, status: response.status, version };
+            return { data: await response.json() as T, error: null, status: response.status, version, timing: response.headers.get("server-timing") ?? undefined };
         } catch (e) {
             const timedOut = e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError");
-            reportError(e, { where: "lib/ordo: служба устава недоступна", extra: { path: url.pathname } });
+            if (!signal?.aborted) reportError(e, { where: "lib/ordo: служба устава недоступна", extra: { path: url.pathname } });
             const cause = e instanceof Error && e.cause instanceof Error ? ` (${e.cause.message})` : "";
             return {
                 data: null,
@@ -508,18 +509,20 @@ export interface OrdoDayDetailed {
     status: number | null;
     /** X-Ordo-Version ответившей службы. */
     version: string | null;
+    timing?: string;
 }
 
 export const ordoDayDetailed = async (
     date: string,
-    opts?: { ustav?: string; prestoly?: OrdoPrestol[]; transfers?: OrdoTransfer[]; memories?:string[]; serviceSign?:string; priority?: OrdoPriority },
+    opts?: { ustav?: string; prestoly?: OrdoPrestol[]; transfers?: OrdoTransfer[]; memories?:string[]; serviceSign?:string; priority?: OrdoPriority; signal?: AbortSignal; interactiveDay?: boolean },
 ): Promise<OrdoDayDetailed> => {
-    const params: Record<string, string> = { date, ustav: opts?.ustav ?? "", service_sign:opts?.serviceSign??"" };
-    const { data: raw, error, version } = await request<any>("/day", params, [
+    const params: Record<string, string> = { date, ustav: opts?.ustav ?? "", service_sign:opts?.serviceSign??"", interactive: opts?.interactiveDay ? "1" : "" };
+    const response = await request<any>("/day", params, [
         ...(opts?.prestoly ?? []).map(prestolParam),
         ...(opts?.transfers ?? []).map(transferParam),
         ...(opts?.memories??[]).map(id=>["memories",id] as [string,string]),
-    ], ORDO_TIMEOUT_MS, opts?.priority);
+    ], ORDO_TIMEOUT_MS, opts?.priority, opts?.signal);
+    const { data: raw, error, version } = response;
     if (!raw || raw.error || !raw.day) {
         return {
             day: null,
@@ -528,7 +531,8 @@ export const ordoDayDetailed = async (
             version,
         };
     }
-    return { day: dayFromRaw(raw), error: null, status: 200, version };
+    return { day: dayFromRaw(raw), error: null, status: 200, version,
+        timing: "timing" in response ? response.timing : undefined };
 };
 
 /**

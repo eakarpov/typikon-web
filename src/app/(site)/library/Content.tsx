@@ -1,25 +1,10 @@
 import BookList from "./BookList";
-import { isoDate } from "@/lib/seo/metadata";
-import type { LibraryBook, LibraryQuery } from "@/utils/libraryBooks";
+import { readLibraryCatalog } from "@/lib/libraryCatalog";
+import type { LibraryQuery } from "@/utils/libraryBooks";
 
-const Content = async ({ itemsPromise, query }: { itemsPromise: Promise<[any[], unknown?]>; query: LibraryQuery }) => {
-    const [items, error] = await itemsPromise;
-    if (error || !items) return <p>Ошибка при загрузке данных</p>;
-
-    const books: LibraryBook[] = items.map(book => ({
-        id: book._id.toString(),
-        name: book.name,
-        alias: book.alias,
-        author: book.author,
-        description: book.description,
-        language: book.language,
-        category: book.category,
-        bibleCode: book.bibleCode,
-        workKey: book.workKey,
-        editionTitle: book.editionTitle,
-        updatedAt: isoDate(book.updatedAt),
-    }));
-    return <BookList books={books} query={query} />;
-};
-
-export default Content;
+export default async function Content({ itemsPromise, query }: {
+    itemsPromise: Promise<[any, any]>; query: LibraryQuery;
+}) {
+    const initial = await readLibraryCatalog(query, itemsPromise).catch(() => ({ error: "Каталог книг недоступен" }));
+    return <BookList initial={initial} initialQuery={query} />;
+}

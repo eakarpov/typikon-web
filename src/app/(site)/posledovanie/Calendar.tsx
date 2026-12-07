@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { MONTH_LABELS } from "@/utils/chantLabels";
+import { followQuery } from "@/lib/webQuery";
 import { KEEP_ACROSS_DAYS, todayIso } from "./params";
 
 // Месяц гражданского календаря — гражданского, потому что человек живёт в
@@ -56,14 +57,14 @@ const Calendar = ({ date }: { date: string }) => {
                         : `${sunday ? "text-red-900" : "text-slate-700"} hover:bg-slate-100`
                             + (iso === today ? " ring-1 ring-red-900/40" : "");
                     return (
-                        <Link key={iso} href={hrefOf(iso)} className={`rounded py-1 ${cls}`}>
+                        <Link key={iso} href={hrefOf(iso)} prefetch={false} onClick={event => followQuery(event, hrefOf(iso))} className={`rounded py-1 ${cls}`}>
                             {i + 1}
                         </Link>
                     );
                 })}
             </div>
             {date !== today && (
-                <Link href={hrefOf(today)} className="block text-xs text-slate-500 hover:text-red-900 mt-1">
+                <Link href={hrefOf(today)} prefetch={false} onClick={event => followQuery(event, hrefOf(today))} className="block text-xs text-slate-500 hover:text-red-900 mt-1">
                     сегодня
                 </Link>
             )}

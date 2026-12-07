@@ -1,14 +1,10 @@
 'use client';
-import { useCallback, useMemo } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useMemo } from "react";
+import { useSearchParams } from "next/navigation";
+import { editQuery } from "@/lib/webQuery";
 import type { OrdoOptions } from "@/lib/ordo";
 import { type ViewChoice } from "@/lib/ordoView";
 import { VIEW_PARAM } from "./params";
-
-// Чем задаётся вопрос, кроме даты. Два рода ручек, и различаются они не видом:
-// устав, язык, «языки рядом», бдение — меняют саму службу, и за ними идём на
-// сервер; ПОДАЧА же службы не меняет, и переключается она на месте — адрес
-// правится через history, без запроса.
 
 interface Props {
     options: OrdoOptions;
@@ -25,24 +21,18 @@ const SELECT = "w-full border rounded px-1 py-0.5 text-sm font-serif bg-white";
 const LABEL = "text-[11px] text-slate-500 font-serif";
 
 const Controls = ({ options, choices, defaultView, ustav, lang, rubricLang, hasVigil, razdelno }: Props) => {
-    const router = useRouter();
-    const pathname = usePathname();
     const searchParams = useSearchParams();
     const params = useMemo(() => searchParams ?? new URLSearchParams(), [searchParams]);
 
-    const push = useCallback((changes: Record<string, string>) => {
-        const next = new URLSearchParams(params.toString());
-        for (const [k, v] of Object.entries(changes)) {
-            if (v) next.set(k, v); else next.delete(k);
+    const push = (changes: Record<string, string>) => editQuery(next => {
+        for (const [key, value] of Object.entries(changes)) {
+            if (value) next.set(key, value); else next.delete(key);
         }
-        router.push(`${pathname}?${next.toString()}`);
-    }, [params, pathname, router]);
+    });
 
-    const setView = (view: string) => {
-        const next = new URLSearchParams(params.toString());
+    const setView = (view: string) => editQuery(next => {
         if (view === defaultView) next.delete(VIEW_PARAM); else next.set(VIEW_PARAM, view);
-        window.history.replaceState(null, "", `?${next.toString()}`);
-    };
+    }, true);
 
     const view = params.get(VIEW_PARAM) || defaultView;
 
@@ -58,7 +48,7 @@ const Controls = ({ options, choices, defaultView, ustav, lang, rubricLang, hasV
                 <span className={LABEL}>Устав</span>
                 {/* Смена устава сбрасывает вариант: ключи вариантов у уставов свои */}
                 <select className={SELECT} value={ustav}
-                        onChange={e => push({ ustav: e.target.value, variant: "" })}>
+                        onChange={e => push({ ustav: e.target.value, variant: "", service: "", part: "" })}>
                     {options.ustavy.map(u => <option key={u.ustav} value={u.ustav}>{u.label}</option>)}
                 </select>
             </label>

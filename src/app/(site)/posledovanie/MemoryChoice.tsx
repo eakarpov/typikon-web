@@ -1,6 +1,7 @@
 'use client';
-import { useCallback, useEffect, useState, useMemo } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
+import { editQuery } from "@/lib/webQuery";
 import type { OrdoDay, OrdoMemoryFound, OrdoTransfer } from "@/lib/ordo";
 import { formatTransfer, parseTransfer } from "@/lib/ordoTransfers";
 
@@ -14,8 +15,6 @@ import { formatTransfer, parseTransfer } from "@/lib/ordoTransfers";
 //   — ПЕРЕНОС памяти с другого дня, главной или второй.
 
 const MemoryChoice = ({ day, variantKey }: { day: OrdoDay; variantKey: string | null }) => {
-    const router = useRouter();
-    const pathname = usePathname();
     const searchParams = useSearchParams();
     const params = useMemo(() => searchParams ?? new URLSearchParams(), [searchParams]);
     const [q, setQ] = useState("");
@@ -24,11 +23,11 @@ const MemoryChoice = ({ day, variantKey }: { day: OrdoDay; variantKey: string | 
     const transfers = params.getAll("perenos")
         .map(parseTransfer).filter((t): t is OrdoTransfer => t !== null);
 
-    const push = useCallback((edit: (p: URLSearchParams) => void) => {
-        const next = new URLSearchParams(params.toString());
+    const push = (edit: (p: URLSearchParams) => void) => editQuery(next => {
         edit(next);
-        router.push(`${pathname}?${next.toString()}`);
-    }, [params, pathname, router]);
+        next.delete("service");
+        next.delete("part");
+    });
 
     const setTransfers = (list: OrdoTransfer[]) => push(p => {
         p.delete("perenos");
@@ -44,7 +43,7 @@ const MemoryChoice = ({ day, variantKey }: { day: OrdoDay; variantKey: string | 
         const timer = setTimeout(() => {
             fetch(`/api/ordo/memories?q=${encodeURIComponent(query)}`, { signal: ctrl.signal })
                 .then(r => r.ok ? r.json() : [])
-                .then(setFound)
+                .then(items => { if (!ctrl.signal.aborted) setFound(items); })
                 .catch(() => {});
         }, 300);
         return () => { clearTimeout(timer); ctrl.abort(); };
