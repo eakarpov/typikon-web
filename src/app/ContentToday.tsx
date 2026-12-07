@@ -1,57 +1,100 @@
 'use client';
-import {Suspense, useEffect, useState} from "react";
+import {useEffect, useState, type ReactNode} from "react";
 import {ArrowLongRightIcon, ArrowLongLeftIcon} from "@heroicons/react/20/solid";
 import {TextType, valueTitle} from "@/utils/texts";
+import type {IPartItem} from "@/types/dto/common";
 import Link from "next/link";
 import {formatDateISO, getZeroedNumber} from "@/utils/dates";
+import {bibleBook} from "@/utils/bibleBooks";
+import {pericopeRangeHref, pericopeRangeLabel} from "@/utils/pericopeLinks";
+import type {IVerseRange} from "@/utils/verses";
 
 // Виджет работает с "церковной" датой (today, уже сдвинута на -13 дней относительно
 // реальной, см. getTodayDate). Триодь и /calculator/[date] считаются от реальной
 // (григорианской) даты, поэтому для ссылок и запроса к /api/calc сдвиг возвращается обратно.
 const toRealDate = (churchDate: Date) => new Date(+churchDate + 1000 * 60 * 60 * 24 * 13);
 
-export interface IPartItemWithText {
-    cite: string;
+export interface IPartItemWithText extends IPartItem {
     statia: number|null;
-    text: {
+    text?: {
         _id: string;
         name: string;
+    } | null;
+    pericope?: {
+        label: string;
+        source: string;
+        bookSlug: string;
+        ranges?: IVerseRange[];
+        editionCode?: string | null;
     };
-    paschal: boolean;
-    description: string;
 }
 
 export interface WithTextItems {
     items: IPartItemWithText[];
 }
 
-interface IError {
-    error: string;
-}
-
 interface IContentMeta {
-    item: any;
+    item: Partial<Record<TextType, WithTextItems | null>>;
     today: Date;
 }
 
-const RenderItem = ({ data, type }: { data: null|WithTextItems, type: TextType}) => {
-    if (!data) return null;
+// Паремии вечерни записаны в поле прокимна, а великопостные паремии — также на часах.
+const PAREMIA_SLOTS = [
+    TextType.H1, TextType.H3, TextType.H6, TextType.H9,
+    TextType.VESPERS_PROKIMENON, TextType.GOSPEL_VESPERS,
+] as const;
+
+const ReadingGroup = ({ title, children }: { title: string; children: ReactNode }) => (
+    <div className="font-serif flex flex-col">
+        <span className="text-red-700">{title}:</span>
+        {children}
+    </div>
+);
+
+const RenderItem = ({ data, type }: { data?: WithTextItems | null; type: TextType }) => {
+    const items = data?.items?.filter(item => item.text?._id);
+    if (!items?.length) return null;
 
     return (
-        <div className="font-serif flex flex-col">
-            <span className="text-red-600">
-                {valueTitle(type)}:
-            </span>
-            {data.items?.map((item) => (
-                <span key={item.text._id}>
+        <ReadingGroup title={valueTitle(type) ?? type}>
+            {items.map((item, index) => (
+                <span key={`${item.text?._id}-${index}`}>
                     <Link href={`/reading/${item.text?._id}`}>
                         {item.text?.name} {item.statia ? `[Статия ${item.statia}]` : ""}
                     </Link>
                 </span>
             ))}
-        </div>
+        </ReadingGroup>
     )
 }
+
+const ScriptureReading = ({ data, type, title }: {
+    data?: WithTextItems | null;
+    type: TextType;
+    title?: string;
+}) => {
+    const readings = (data?.items ?? []).flatMap(({ pericope }, index) => {
+        const first = pericope?.ranges?.[0];
+        const book = pericope && bibleBook(pericope.bookSlug);
+        if (!pericope || !first || !book) return [];
+
+        const ranges = pericope.source === "paremia" ? pericope.ranges ?? [] : [first];
+        return [<span key={index}>
+            {ranges.map((range, part) => (
+                <span key={part}>
+                    {part > 0 && ", "}
+                    <Link href={pericopeRangeHref(pericope.bookSlug, range, pericope.editionCode)}>
+                        {pericope.source === "paremia"
+                            ? `${book.abbr}. ${pericopeRangeLabel(range)}`
+                            : pericope.label}
+                    </Link>
+                </span>
+            ))}
+        </span>];
+    });
+    if (!readings.length) return null;
+    return <ReadingGroup title={title ?? valueTitle(type) ?? type}>{readings}</ReadingGroup>;
+};
 
 const ContentTodayResult = ({ item: textsToday, today }: IContentMeta) => {
 
@@ -60,6 +103,8 @@ const ContentTodayResult = ({ item: textsToday, today }: IContentMeta) => {
     const realToday = toRealDate(today);
     const realYesterday = new Date(+realToday - 1000 * 60 * 60 * 24);
     const realTomorrow = new Date(+realToday + 1000 * 60 * 60 * 24);
+    const paremias = PAREMIA_SLOTS.flatMap(type =>
+        (textsToday[type]?.items ?? []).filter(item => item.pericope?.source === "paremia"));
 
     return (
         <div
@@ -97,42 +142,40 @@ const ContentTodayResult = ({ item: textsToday, today }: IContentMeta) => {
                 <RenderItem data={textsToday.kathisma3} type={TextType.KATHISMA_3} />
                 <RenderItem data={textsToday.ipakoi} type={TextType.IPAKOI} />
                 <RenderItem data={textsToday.polyeleos} type={TextType.POLYELEOS} />
+                <ScriptureReading data={textsToday.gospelMatins} type={TextType.GOSPEL_MATINS} />
                 <RenderItem data={textsToday.song3} type={TextType.SONG_3} />
                 <RenderItem data={textsToday.song6} type={TextType.SONG_6} />
                 <RenderItem data={textsToday.before1h} type={TextType.BEFORE_1h} />
                 <RenderItem data={textsToday.h3} type={TextType.H3} />
                 <RenderItem data={textsToday.h6} type={TextType.H6} />
                 <RenderItem data={textsToday.h9} type={TextType.H9} />
+                <ScriptureReading data={textsToday.apostleLiturgy} type={TextType.APOSTLE_LITURGY} />
+                <ScriptureReading data={textsToday.gospelLiturgy} type={TextType.GOSPEL_LITURGY} />
+                <ScriptureReading data={{ items: paremias }} type={TextType.VESPERS_PROKIMENON} title="Паремии" />
             </div>
         </div>
     );
 };
 
 const ContentToday = ({ today }: { today: Date; }) => {
-  const [item, setItem] = useState<any|null>(null);
+    const [item, setItem] = useState<IContentMeta["item"] | null>(null);
 
-  useEffect(() => {
-      const value = formatDateISO(toRealDate(today));
-    fetch(`/api/calc`, {
-        method: "POST",
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-            date: value,
-        }),
-    }).then((res) => res.json()).then((res) => {
-        setItem(res.day);
-    })
-  }, [today]);
+    useEffect(() => {
+        const controller = new AbortController();
+        fetch("/api/calc", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ date: formatDateISO(toRealDate(today)) }),
+            signal: controller.signal,
+        }).then(response => response.ok ? response.json() : null).then(result => {
+            if (!controller.signal.aborted) setItem(result?.day ?? null);
+        }).catch(() => {
+            if (!controller.signal.aborted) setItem(null);
+        });
+        return () => controller.abort();
+    }, [today]);
 
-  if (!item) return null;
-
-  return (
-      <Suspense fallback={<div>Loading...</div>}>
-          <ContentTodayResult item={item} today={today} />
-      </Suspense>
-  )
+    return item ? <ContentTodayResult item={item} today={today} /> : null;
 };
 
 export default ContentToday;

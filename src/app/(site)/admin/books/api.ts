@@ -15,5 +15,6 @@ export const getItems = async () => {
         return books;
     } catch (e) {
         reportError(e, { where: "app/admin/books/api#getItems" });
+        return null;
     }
 };

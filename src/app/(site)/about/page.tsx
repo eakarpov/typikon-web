@@ -16,11 +16,11 @@ const About = () => {
                 не заходя на эту страницу.
             </p>
             <h2>
-                Выпущена версия 6.7
+                Выпущена версия 6.8
             </h2>
             <p>
-                <a href="/news/versiya-6-7" className="text-amber-800 underline underline-offset-4">
-                    Что нового в выпуске 6.7
+                <a href="/news/versiya-6-8" className="text-amber-800 underline underline-offset-4">
+                    Что нового в выпуске 6.8
                 </a>
             </p>
         </div>

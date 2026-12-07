@@ -24,6 +24,8 @@
 //   npx tsx src/scripts/import-about-news.ts --apply   # перенести
 //   npx tsx src/scripts/import-about-news.ts --version=6.3 --apply # только выпуск
 import "@/scripts/lib/env";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import clientPromise from "@/lib/mongodb";
 import { NEWS_COLLECTION, NEWS_DB } from "@/lib/news/posts";
 import { revalidateNews } from "@/scripts/lib/revalidate";
@@ -45,6 +47,8 @@ interface Release {
     text?: string;
     /** Время в UTC, если в один день пришлось несколько записей и порядок важен. */
     time?: string;
+    /** Для выпуска, который публикуется этим запуском, сохранить фактическое время. */
+    publishNow?: boolean;
     /** Своего коммита выпуска нет — дата взята по соседнему и это сказано в записи. */
     approxDate?: boolean;
     /** Запись перенесена со страницы «О проекте» — об этом сказано в её теле. */
@@ -53,6 +57,14 @@ interface Release {
 }
 
 const RELEASES: Release[] = [
+    {
+        version: "6.8",
+        date: "2026-12-07",
+        publishNow: true,
+        text: readFileSync(join(process.cwd(), "docs/release-6.8.md"), "utf8").trim()
+            .split(/\r?\n\r?\n/).slice(2).join("\n\n"),
+        items: [],
+    },
     {
         version: "6.5",
         date: "2026-10-31",
@@ -729,7 +741,7 @@ async function main() {
         // уехала в соседние сутки при показе в местном часовом поясе. Явное время нужно
         // там, где в один день пришлось несколько записей: лента сортируется по нему, и
         // при равенстве порядок оказался бы случайным.
-        const at = new Date(`${release.date}T${release.time ?? "12:00"}:00.000Z`);
+        const at = release.publishNow ? new Date() : new Date(`${release.date}T${release.time ?? "12:00"}:00.000Z`);
 
         return {
             alias: aliasOf(release),
