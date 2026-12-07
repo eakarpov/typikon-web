@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-07",
+  "database": "typikon",
+  "book": {
+    "id": "655f0478a17467ae88787e05",
+    "alias": "zhitiya-svyatyh",
+    "textsBefore": [
+      "655f047f195e378798243c3e",
+      "669c20b9cd9cc1175a80db32",
+      "671414726dd01eeac2aa0154",
+      "671a66206eb7df1b2bf5c899",
+      "67efd7730c1c4807844d036b"
+    ],
+    "textsAfter": [
+      "655f047f195e378798243c3e",
+      "669c20b9cd9cc1175a80db32",
+      "671414726dd01eeac2aa0154",
+      "671a66206eb7df1b2bf5c899",
+      "67efd7730c1c4807844d036b",
+      "6b1673291ba0a1c6de045faf"
+    ]
+  },
+  "publishedText": {
+    "id": "6b1673291ba0a1c6de045faf",
+    "alias": "hagiographic-zhitie-paisiya-velichkovskogo-na-cerkovnoslavyanskom",
+    "collection": "texts"
+  },
+  "operation": "Insert the text if absent and update the order of the existing book after matching its prior contents",
+  "payloadSha256": "2228048073008c38e5fdf0dbe82457de049bf50f82cab6d8a07a72d1f527f266"
+}
