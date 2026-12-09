@@ -189,3 +189,26 @@ test("Сретенская пара в день отдания присоеди�
     assert.deepEqual(numbers(moved, "apostleLiturgy"), [undefined]);
     assert.deepEqual(numbers(moved, "gospelLiturgy"), [undefined]);
 });
+
+test("Знамение, Иаков и Стефан получают полные литургийные пары", async () => {
+    const james = "mineya-11-27-2";
+    const stephen = "mineya-11-28-1";
+    assert.deepEqual(getTipikonMemoryReadings(james, 11, 27).map(r => r.pericope.number), [233, 50]);
+    assert.deepEqual(getTipikonMemoryReadings(stephen, 11, 28).map(r => r.pericope.number), [291, 37]);
+
+    const znamenie = await run("2026-12-10", {"2026-12-10": SIGN.VIGIL});
+    assert.deepEqual(numbers(znamenie, "apostleLiturgy"), [undefined, 320, 233]);
+    assert.deepEqual(numbers(znamenie, "gospelLiturgy"), [undefined, 54, 50]);
+    for (const slot of ["apostleLiturgy", "gospelLiturgy"] as const) {
+        const assignments = znamenie[slot]?.items?.map(item => item.readingAssignment);
+        assert.equal(assignments?.[1]?.underSameReading, true);
+        assert.equal(assignments?.[2]?.memoryId, james);
+    }
+    const friday = await run("2026-12-11", {"2026-12-10": SIGN.VIGIL});
+    assert.deepEqual(numbers(friday, "apostleLiturgy"), [undefined, 291]);
+    assert.deepEqual(numbers(friday, "gospelLiturgy"), [undefined, 37]);
+    const sunday = await run("2023-12-10");
+    assert.deepEqual(numbers(sunday, "apostleLiturgy"), [undefined, 320]);
+    assert.deepEqual(numbers(sunday, "gospelLiturgy"), [undefined, 54]);
+    assert.deepEqual(kinds(sunday, "gospelMatins"), ["sunday"]);
+});

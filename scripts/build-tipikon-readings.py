@@ -302,6 +302,25 @@ def build(db, rules_source):
             raise ValueError("2 Timothy 292 did not resolve")
         october.append(dict(row, memoryId=memory))
 
+    # The Sobornik preserves one half of each pair. Chapter 48, November
+    # 27 and 28, gives both halves under the corresponding saint.
+    for key, memory, slot, book, scripture, number, address in (
+        ("11-27", "mineya-11-27-2", "apostleLiturgy", "apostol", "Ко ефесеем", 233,
+         "bible:efesyanam.6.10-17"),
+        ("11-28", "mineya-11-28-1", "gospelLiturgy", "evangelie", "Матфея", 37,
+         "bible:matfeya.10.23-31"),
+    ):
+        month, day = map(int, key.split("-"))
+        if memory_dates.get(memory) != (month, day):
+            raise ValueError(f"{memory} is outside {key}")
+        row = reading(book, scripture, number, None, False, None, memory_labels[memory],
+                      tipikon_day_source(month, day), address)
+        if not row or row["address"] != address:
+            raise ValueError(f"{key}: {book} {scripture} {number} did not resolve to {address}")
+        refs = fixed[key].setdefault(slot, [])
+        if not any(r["address"] == address and r.get("memoryId") == memory for r in refs):
+            refs.append(dict(row, memoryId=memory))
+
     unlinked = {
         key: sorted(titles) for key, slots in fixed.items()
         if (titles := {ref["title"] for refs in slots.values() for ref in refs

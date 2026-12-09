@@ -11,7 +11,7 @@ import { gospelBeforeBlock, type ILectionaryYear } from "@/utils/lectionaryCycle
 const APOSTLE = TextType.APOSTLE_LITURGY;
 const GOSPEL = TextType.GOSPEL_LITURGY;
 const MATINS = TextType.GOSPEL_MATINS;
-export const TIPIKON_READINGS_REVISION = "tipikon-scripture-v6";
+export const TIPIKON_READINGS_REVISION = "tipikon-scripture-v7";
 export const TIPIKON_SCRIPTURE_SLOTS = [APOSTLE, GOSPEL, MATINS] as const;
 type Slot = typeof TIPIKON_SCRIPTURE_SLOTS[number];
 const liturgySlots = [APOSTLE, GOSPEL] as const;
@@ -245,6 +245,7 @@ function replacesRegular(jdn: number, rank?: DayRank) {
     const offset = paschalOffset(jdn);
     if (movablePriority(offset)) return false;
     const key = fixedKey(jdn);
+    if (key === "11-27") return false;
     return lordFeasts.has(key) || (weekday(jdn) !== 0
         && (key === INDICTION || majorWeekdays.has(key) || vigil.has(rank?.sign ?? "")));
 }
@@ -444,6 +445,15 @@ export async function calculateTipikonReadings(input: {
         if (key === "01-05" && weekday(jdn) > 0 && weekday(jdn) < 6) items = saint;
         if (key === "10-26" && sunday) {
             items = [...saint, ...withAssignment(regular, {kind: "regular", date, underSameReading: true})];
+        }
+        // Гл. 48, 27 ноября. В соединённой службе вне воскресенья
+        // зачало Знамению присоединяется к рядовому, затем читается Иакову.
+        if (key === "11-27" && saint.length) {
+            const icon = saint.filter(item => item.readingAssignment?.memoryId === "mineya-11-27-1");
+            const james = saint.filter(item => item.readingAssignment?.memoryId === "mineya-11-27-2");
+            items = [...regular, ...carried, ...icon.map(item => ({
+                ...item, readingAssignment: {...item.readingAssignment!, underSameReading: !sunday && regular.length > 0},
+            })), ...(sunday ? [] : james)];
         }
         if (annunciation) items = annunciationReadings(jdn, offset, slot, regular, own(slot, "mineya-03-25-1"));
         else if (markovMemory) {
