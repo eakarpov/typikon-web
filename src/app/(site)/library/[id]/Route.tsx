@@ -38,34 +38,26 @@ const Library = async ({ params: { id }, searchParams, idRoute = false }: Props 
         return <FullBook alias={id} searchParams={searchParams} />;
     }
     // Оглавление издания Библии — по канону, и живёт оно в своём разделе.
-    const [bibleCode] = await getBibleEditionCode(id);
+    const [[bibleCode], [summary, summaryError]] = await Promise.all([getBibleEditionCode(id), getSummary(id)]);
     if (bibleCode) permanentRedirect(withSearch(`/bible?v=${bibleCode}`, searchParams));
 
-    const [summary, summaryError] = await getSummary(id);
     if (summaryError) throw summaryError;
     if (!summary) notFound();
     const canonical = canonicalPath("library", summary);
     if (canonical !== (idRoute ? `/library/id/${id}` : `/library/${id}`)) redirect(withSearch(canonical, searchParams));
 
-    const result = await getItem(id);
-    const [item, error] = result;
-    if (error) throw error;
-    if (!item) notFound();
-    const path = canonicalPath("library", item);
-    // Адрес редактор может вернуть или снять: постоянный редирект в браузере
-    // тогда создал бы петлю. Канонический адрес указан отдельно в метаданных.
-    if (path !== (idRoute ? `/library/id/${id}` : `/library/${id}`)) redirect(withSearch(path, searchParams));
-    const itemPromise = Promise.resolve(result);
+    const itemPromise = getItem(id);
+    const path = canonical;
     setMeta();
 
     return (
         <div className={myFont.variable}>
-            {item.public !== false && <>
-                <JsonLd data={contentSchema("library", item, bookDescription(item))} />
-                <JsonLd data={breadcrumbs([{name: "Главная", path: "/"}, {name: "Библиотека", path: "/library"}, {name: item.name, path}])} />
+            {summary.public !== false && <>
+                <JsonLd data={contentSchema("library", summary, bookDescription(summary))} />
+                <JsonLd data={breadcrumbs([{name: "Главная", path: "/"}, {name: "Библиотека", path: "/library"}, {name: summary.name, path}])} />
             </>}
 
-            <Suspense fallback={<div>Loading...</div>}>
+            <Suspense fallback={<p role="status">Загрузка оглавления…</p>}>
                 <Content itemPromise={itemPromise} />
             </Suspense>
         </div>

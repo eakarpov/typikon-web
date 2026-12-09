@@ -92,6 +92,7 @@ const STATIC_ROUTES = [
     { path: "/companion", priority: 0.6 },
     { path: "/offline-readings", priority: 0.5 },
     { path: "/resources", priority: 0.5 },
+    { path: "/utilities", priority: 0.5 },
     { path: "/about", priority: 0.5 },
     { path: "/license", priority: 0.4 },
     { path: "/api", priority: 0.4 },

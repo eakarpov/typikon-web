@@ -31,6 +31,13 @@ const MAX_WORD = 80;
 const word = (value: string | null): string | null =>
     value && value.length <= MAX_WORD ? value : null;
 
+// undefined marks invalid or repeated input. null lets the engine infer the language.
+const readRubricLang = (params: URLSearchParams) => {
+    const values = params.getAll("rubric_lang");
+    const value = values[0] ?? null;
+    return values.length <= 1 && (value === null || value === "ru" || value === "el") ? value : undefined;
+};
+
 export type OrdoParams<T> = { ok: true; value: T } | { ok: false; error: string };
 
 export interface OrdoDayParams {
@@ -53,6 +60,7 @@ export interface OrdoServicesParams {
     ustav: string | null;
     variant: string | null;
     lang: string | null;
+    rubricLang: string | null;
     /** «1» — стихословия Псалтири в шагах; «0»/не назван — без них. */
     psalms: string | null;
     /** Не названы — все службы дня, кроме вошедших во всенощное. */
@@ -77,6 +85,8 @@ export const parseOrdoServices = (url: URL): OrdoParams<OrdoServicesParams> => {
     if (psalms !== null && psalms !== "0" && psalms !== "1") {
         return { ok: false, error: "psalms читается как флаг: 0 или 1" };
     }
+    const rubricLang = readRubricLang(url.searchParams);
+    if (rubricLang === undefined) return { ok: false, error: "rubric_lang: ru | el" };
 
     return {
         ok: true,
@@ -85,6 +95,7 @@ export const parseOrdoServices = (url: URL): OrdoParams<OrdoServicesParams> => {
             ustav: word(url.searchParams.get("ustav")),
             variant: word(url.searchParams.get("variant")),
             lang: word(url.searchParams.get("lang")),
+            rubricLang,
             psalms,
             services,
         },
@@ -102,6 +113,7 @@ export interface OrdoPackageParams {
     ustav: string | null;
     variant: string | null;
     lang: string | null;
+    rubricLang: string | null;
 }
 
 export const parseOrdoPackage = (url: URL): OrdoParams<OrdoPackageParams> => {
@@ -113,6 +125,8 @@ export const parseOrdoPackage = (url: URL): OrdoParams<OrdoPackageParams> => {
     if (!service) {
         return { ok: false, error: "Пакет собирается на одну службу: назовите её параметром service" };
     }
+    const rubricLang = readRubricLang(url.searchParams);
+    if (rubricLang === undefined) return { ok: false, error: "rubric_lang: ru | el" };
     return {
         ok: true,
         value: {
@@ -121,6 +135,7 @@ export const parseOrdoPackage = (url: URL): OrdoParams<OrdoPackageParams> => {
             ustav: word(url.searchParams.get("ustav")),
             variant: word(url.searchParams.get("variant")),
             lang: word(url.searchParams.get("lang")),
+            rubricLang,
         },
     };
 };
@@ -146,9 +161,8 @@ export const parseOrdoDownload = (url: URL): OrdoParams<OrdoDownloadParams> => {
     if (!date || !strictDate(date)) {
         return { ok: false, error: "Дата указывается в виде ГГГГ-ММ-ДД" };
     }
-    const rubricLanguages = url.searchParams.getAll("rubric_lang");
-    const rubricLang = rubricLanguages[0] ?? null;
-    if (rubricLanguages.length > 1 || (rubricLang !== null && rubricLang !== "ru" && rubricLang !== "el")) {
+    const rubricLang = readRubricLang(url.searchParams);
+    if (rubricLang === undefined) {
         return { ok: false, error: "rubric_lang: ru | el" };
     }
     return {

@@ -1,4 +1,5 @@
 import {priestPaths, priestSchemas} from '@/lib/pomyannik/priestOpenapi';
+import { pomyannikBookPaths } from '@/lib/pomyannik/bookOpenapi';
 import { withReaderApi } from '@/lib/reader/openapi';
 import {csPaths,csSchemas} from '@/lib/csDictionary/openapi';
 import {studyPaths,studySchemas} from '@/lib/study/openapi';
@@ -138,6 +139,7 @@ const baseOpenapi = () => ({
         ...studyPaths(personal),
         ...notePaths(personal),
         ...priestPaths(personal),
+        ...pomyannikBookPaths(personal),
         ...csPaths,
         "/api/v2": {
             get: {
@@ -1524,6 +1526,35 @@ const baseOpenapi = () => ({
                 },
             },
         },
+        "/api/v2/ordo/resolve": {
+            post: {
+                tags: ["Последование"],
+                summary: "Тексты по адресам пакета Ordo",
+                description: "Результаты идут в порядке запроса. Для каждой строки возвращается текст доступного издания с источником либо статус rights, not-collected, unsupported или unavailable.",
+                requestBody: {
+                    required: true,
+                    content: { "application/json": { schema: {
+                        type: "object", required: ["queries"],
+                        properties: { queries: {
+                            type: "array", minItems: 1, maxItems: 32, items: {
+                                type: "object", required: ["address"],
+                                properties: {
+                                    address: { type: "string", example: "bible:ioanna.19.6-11,19.13-20" },
+                                    language: { type: "string", example: "cu" },
+                                    edition: { type: "string" },
+                                    part: { type: "string", enum: ["first-half", "second-half", "sans-label"] },
+                                },
+                            },
+                        } },
+                    } } },
+                },
+                responses: {
+                    "200": { description: "Массив результатов в поле results" },
+                    "400": errorResponse("Некорректный пакет адресов"),
+                    "429": errorResponse("Превышена квота API"),
+                },
+            },
+        },
         "/api/v2/ordo/day": {
             get: {
                 tags: ["Последование"],
@@ -1577,6 +1608,7 @@ const baseOpenapi = () => ({
                     { name: "variant", in: "query", required: false, schema: { type: "string" }, description: "Вариант дня из ответа ручки дня" },
                     { name: "ustav", in: "query", required: false, schema: { type: "string" }, description: "Тот же устав, что и в ручке дня" },
                     { name: "lang", in: "query", required: false, schema: { type: "string" }, description: "Язык строк службы" },
+                    { name: "rubric_lang", in: "query", required: false, schema: { type: "string", enum: ["ru", "el"] }, description: "Язык богослужебных указаний" },
                     {
                         name: "psalms", in: "query", required: false, schema: { type: "string", enum: ["0", "1"] },
                         description: "«1» — со стихословиями Псалтири (полные тексты кафизм); без параметра — псалмовые тексты в шаги не кладутся",
@@ -1609,6 +1641,7 @@ const baseOpenapi = () => ({
                     { name: "variant", in: "query", required: false, schema: { type: "string" }, description: "Вариант дня из ответа ручки дня" },
                     { name: "ustav", in: "query", required: false, schema: { type: "string" }, description: "Тот же устав, что и в ручке дня" },
                     { name: "lang", in: "query", required: false, schema: { type: "string" }, description: "Язык строк службы" },
+                    { name: "rubric_lang", in: "query", required: false, schema: { type: "string", enum: ["ru", "el"] }, description: "Язык богослужебных указаний" },
                 ],
                 responses: {
                     "200": {
@@ -2491,6 +2524,7 @@ const baseOpenapi = () => ({
                     id: { type: "string" },
                     chapter: { type: "integer" },
                     verse: { type: "integer" },
+                    bookSlug: { type: "string", description: "Книга данного стиха в составном зачале" },
                     content: { type: "string" },
                 },
             },
@@ -2823,6 +2857,25 @@ const baseOpenapi = () => ({
             SlotItem: {
                 type: "object",
                 properties: {
+                    readingAssignment: {
+                        type: "object",
+                        required: ["kind", "date"],
+                        properties: {
+                            kind: {enum: ["regular", "saint", "feast", "sunday", "transferred"]},
+                            date: {type: "string", format: "date", description: "Исходная гражданская дата назначения"},
+                            underSameReading: {type: "boolean", description: "Присоединяется под зачало"},
+                            sundayGospel: {type: "integer", minimum: 1, maximum: 11},
+                            lectionaryWeek: {type: "integer", minimum: 1, description: "Номер седмицы чтения в Сказании"},
+                            memoryId: {type: "string", description: "Идентификатор памяти, которой назначено зачало"},
+                            memories: {type: "array", description: "Памяти, которым зачало назначено совместно",
+                                items: {type: "object", required: ["id", "title"], properties: {
+                                    id: {type: "string"}, title: {type: "string"},
+                                }}},
+                            rule: {const: "markov", description: "Порядок чтений определён Марковой главой"},
+                            title: {type: "string"},
+                            sourceUrl: {type: "string", format: "uri"},
+                        },
+                    },
                     cite: { type: ["string", "null"] },
                     description: { type: ["string", "null"] },
                     continuousReading: {
@@ -2842,6 +2895,7 @@ const baseOpenapi = () => ({
                 type: "object",
                 properties: {
                     date: { type: "string", format: "date", description: "Гражданская дата запроса" },
+                    readingUstav: {const: "jerusalem/rus-synodal", description: "Устав расчёта чтений"},
                     churchDate: { type: ["string", "null"], format: "date", description: "Она же по старому стилю" },
                     movable: {
                         type: ["object", "null"],
@@ -2912,6 +2966,10 @@ const baseOpenapi = () => ({
                     number: { type: ["integer", "null"] },
                     label: { type: ["string", "null"], example: "Мк. 11" },
                     ranges: { type: "array", items: { type: "object" } },
+                    passages: { type: "array", description: "Отрывки составного зачала в порядке чтения",
+                        items: {type: "object", required: ["bookSlug", "ranges"], properties: {
+                            bookSlug: {type: "string"}, ranges: {type: "array", items: {type: "object"}},
+                        }} },
                     liturgicalEnding: { type: "object", description: "Точное окончание внутри последнего стиха, проверенное для конкретного издания. Для остальных изданий используется запасной язык.",
                         required: ["editionCode", "chapter", "verse", "endAfter"], properties: {
                             editionCode: { type: "string" }, chapter: { type: "integer", minimum: 1 },

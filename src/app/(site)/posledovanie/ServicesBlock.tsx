@@ -1,138 +1,86 @@
-import { ordoDayPackage, ordoViewRules } from "@/lib/ordoPackage";
-import type { ParsedService } from "@/lib/ordoPackageReader";
-import type { OrdoDay, OrdoTransfer } from "@/lib/ordo";
-import { MONTH_OF } from "@/utils/chantLabels";
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import QueryStatus from "@/app/components/QueryStatus";
+import type { OrdoVariant, OrdoViewRules } from "@/lib/ordo";
+import type { OrdoTextResult } from "@/lib/ordoWeb";
+import { followQuery, useWebQuery } from "@/lib/webQuery";
+import { civilLabel } from "./params";
 import ServiceLoader from "./ServiceLoader";
+import ContentToday from "@/app/ContentToday";
+import { DEFAULT_USTAV } from "@/lib/menology";
 
-// Суточный круг одним пакетом. Страница ждёт день и шапку сразу, а здесь —
-// один запрос к службе устава: день-пакет .ordo (internal: все тексты и
-// указания) плюс таблицы подач. Поштучных запросов больше нет: движок собирает
-// день одним вызовом, и резать его на части ради видимости прогресса
-// значило бы платить сборкой дважды.
-//
-// ПОРЯДОК СТОЯНИЙ — по часам, а не по уставному «день начинается вечером».
-// Вечер накануне и так стоит первым: у него своя, прежняя дата. А вечер того
-// же числа — повечерие Пасхи, вечерня, приделанная к литургии, — наступает
-// после ночи и дня, а не до них (движок ставит вечер первым в пределах даты).
-const PART_CLOCK: Record<string, number> = { noch: 0, utro: 1, den: 2, vecher: 3 };
-const byClock = <T extends { civil: string; part: string }>(a: T, b: T) =>
-    a.civil.localeCompare(b.civil) || (PART_CLOCK[a.part] ?? 9) - (PART_CLOCK[b.part] ?? 9);
+const PART_CLOCK = { noch: 0, utro: 1, den: 2, vecher: 3 };
 
-const civilLabel = (iso: string) => {
-    const [y, m, d] = iso.split("-").map(Number);
-    return `${d} ${MONTH_OF[m]} ${y}`;
-};
+export default function ServicesBlock({ variant, query, rules, defaultView, razdelno, ustav }: {
+    variant?: OrdoVariant; query: URLSearchParams; rules?: OrdoViewRules;
+    defaultView: string; razdelno: boolean; ustav: string;
+}) {
+    const params = useSearchParams() ?? new URLSearchParams();
+    const slots = [...(variant?.stoyaniya ?? [])]
+        .sort((a, b) => a.civil.localeCompare(b.civil) || PART_CLOCK[a.part] - PART_CLOCK[b.part])
+        .map(slot => ({
+            ...slot,
+            services: slot.services.filter(service => razdelno
+                ? service.key !== "vsenoshchnoe" && service.key !== "vespers-small"
+                : !service.replacedBy),
+        }))
+        .filter(slot => slot.services.length);
 
-export interface ServicesCommon {
-    ustav?: string;
-    variant?: string;
-    transfers: OrdoTransfer[];
-    memories?:string[];
-    serviceSign?:string;
-    prestoly?:import("@/lib/ordo").OrdoPrestol[];
-    lang?: string;
-    rubricLang?: string;
-    parallel?: string;
-    psalms?: string;
-}
+    const requestedService = params.get("service");
+    const requestedPart = params.get("part");
+    const activeSlot = (requestedService ? slots.find(slot =>
+        (!requestedPart || slot.key === requestedPart) && slot.services.some(service => service.key === requestedService)
+    ) : undefined) ?? slots[0];
+    const activeService = activeSlot?.services.find(service => service.key === requestedService) ?? activeSlot?.services[0];
+    const textQuery = new URLSearchParams(query);
+    if (activeSlot && activeService) {
+        textQuery.set("service", activeService.key);
+        textQuery.set("part", activeSlot.key);
+    }
 
-const ServicesBlock = async ({ day, common, razdelno, defaultView }: {
-    day: OrdoDay;
-    common: ServicesCommon;
-    razdelno: boolean;
-    defaultView: string;
-}) => {
-    const [pkg, rules] = await Promise.all([
-        ordoDayPackage({
-            date: day.date,
-            ustav: common.ustav,
-            variant: common.variant,
-            lang: common.lang,
-            rubricLang: common.rubricLang,
-            parallel: common.parallel,
-            psalms: common.psalms,
-            transfers: common.transfers,memories:common.memories,serviceSign:common.serviceSign,prestoly:common.prestoly,
-        }),
-        ordoViewRules(),
-    ]);
-
-    const why = pkg.error ?? (rules ? null : "таблицы подач не пришли");
-    if (!pkg.data || !rules) {
-        return (
-            <div className="font-serif text-slate-500 py-2">
-                Последование не собралось: {why ?? "пустой ответ"}.
+    const result = useWebQuery<OrdoTextResult>(rules && activeService ? `/api/ordo/web/service?${textQuery}` : null, undefined, 6);
+    if (!activeService) return null;
+    const date = query.get("date");
+    const showMatinsReadings = ustav === DEFAULT_USTAV && date
+        && (activeService.key === "matins" || activeService.key === "vsenoshchnoe")
+        && variant?.key === "ustavny"
+        && !["memories", "perenos", "prestoly", "service_sign"].some(key => query.has(key));
+    return <>
+        <nav aria-label="Службы суточного круга">
+            {slots.map(slot => <section key={slot.key} className="mt-4">
+                <h2 className="border-b font-serif text-lg text-red-900">{civilLabel(slot.civil)}, {slot.partLabel}</h2>
+                {slot.why.map(reason => <p key={reason} className="text-xs text-slate-600">{reason}</p>)}
+                <ul className="my-2 flex flex-wrap gap-3">
+                    {slot.services.map(service => {
+                        const next = new URLSearchParams(params.toString());
+                        next.set("service", service.key);
+                        next.set("part", slot.key);
+                        const href = `?${next}#service-text`;
+                        const active = slot.key === activeSlot?.key && service.key === activeService?.key;
+                        return <li key={service.key}><a href={href} aria-current={active ? "true" : undefined}
+                            className={active ? "font-bold underline" : "underline"} onClick={event => {
+                                if (followQuery(event, href)) document.getElementById("service-text")?.scrollIntoView();
+                            }}>
+                            {service.label}
+                        </a></li>;
+                    })}
+                </ul>
+            </section>)}
+        </nav>
+        {activeService && <section id="service-text" className="mt-4" aria-label={activeService.label} aria-busy={result.pending}>
+            <QueryStatus {...result} label={`Загрузка службы «${activeService.label}»…`} />
+            {result.data && rules && <ServiceLoader data={result.data.service} rules={rules} defaultView={defaultView} />}
+            {showMatinsReadings && (
+                <section className="my-4 space-y-2 border-l pl-3 font-serif text-sm">
+                    <h2 className="font-bold">Положенные чтения утрени</h2>
+                    <ContentToday key={date} matinsOnly dayContext={{date, ustav}} />
+                </section>
+            )}
+            <div className="my-2 flex flex-wrap gap-3 text-sm">
+                <a className="underline" href={`/companion?${textQuery}`}>Понять эту службу</a>
+                <a download className="underline" href={`/api/ordo/package?${textQuery}`}>Скачать службу (.ordo)</a>
             </div>
-        );
-    }
-
-    const variant = day.variants.find(v => v.key === common.variant) ?? day.variants[0];
-    if (!variant) {
-        return <p className="font-serif text-slate-600">Уставу нечего предложить на этот день.</p>;
-    }
-
-    const byKey = new Map(pkg.data.services.map((s): [string, ParsedService] => [s.key, s]));
-    return (
-        <>
-            {[...variant.stoyaniya].sort(byClock).map(st => {
-                const services = st.services.filter(s => razdelno
-                    ? s.key !== "vsenoshchnoe" && s.key !== "vespers-small"
-                    : !s.replacedBy);
-                if (!services.length) return null;
-                return (
-                    <section key={st.key} className="mt-6">
-                        <h2 className="font-serif text-lg text-red-900 border-b border-slate-200 pb-1">
-                            {civilLabel(st.civil)}, {st.partLabel}
-                        </h2>
-                        {st.why.map(w => (
-                            <p key={w} className="font-serif text-xs text-slate-500 mt-1">{w}</p>
-                        ))}
-                        <div className="flex flex-col gap-2 mt-2">
-                            {services.map(s => {
-                                const data = byKey.get(s.key);
-                                return (
-                                    <div key={s.key}>
-                                        {data
-                                            ? <ServiceLoader data={data} rules={rules} defaultView={defaultView} />
-                                            : <div className="font-serif text-slate-500 py-2">
-                                                  <span className="text-slate-700">{s.label}</span> — не собралась: службы нет в пакете.
-                                              </div>}
-                                        <DownloadLink date={day.date} service={s.key} common={common} razdelno={razdelno} />
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    </section>
-                );
-            })}
-        </>
-    );
-};
-
-// Ссылку рисует серверная часть, поэтому скачивание не ждёт сборки службы
-// и не падает вместе с ней.
-const DownloadLink = ({ date, service, common, razdelno }: {
-    date: string;
-    service: string;
-    common: ServicesCommon;
-    razdelno: boolean;
-}) => {
-    const q = new URLSearchParams({ date, service });
-    if (common.variant) q.set("variant", common.variant);
-    if (common.ustav) q.set("ustav", common.ustav);
-    if (common.lang) q.set("lang", common.lang);
-    if (common.rubricLang) q.set("rubric_lang", common.rubricLang);
-    if (common.parallel) q.set("parallel", common.parallel);
-    for(const id of common.memories??[])q.append("memories",id);
-    if(common.serviceSign)q.set("service_sign",common.serviceSign);
-    for(const p of common.prestoly??[])q.append('prestoly',[p.memoryId,p.kind??'',p.label??''].join('|'));
-    for(const t of common.transfers)q.append("perenos",t.primary?t.memoryId+":primary":t.memoryId);
-    if (razdelno) q.set("bdenie", "0");
-    return (
-        <><a className="underline mr-3" href={`/companion?${q.toString()}`}>Понять эту службу</a><a download href={`/api/ordo/package?${q.toString()}`}
-           className="text-[11px] font-serif text-slate-400 underline underline-offset-2">
-            скачать .ordo
-        </a></>
-    );
-};
-
-export default ServicesBlock;
+        </section>}
+    </>;
+}

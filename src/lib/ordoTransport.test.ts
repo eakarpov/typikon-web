@@ -123,3 +123,32 @@ test('queued fetch preserves the submitting Next request async context', async (
     const requests=['one','two','three','four','five','six'].map(id=>context.run(id,()=>transport.fetch('http://context/'+id).then(r=>r.text())));
     assert.deepEqual(await Promise.all(requests),['one','two','three','four','five','six']);
 });
+
+test('cancelling the last queued reader removes its work and keeps shared jobs alive', async () => {
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    const calls: string[] = [];
+    const transport = createOrdoTransport({ cacheMs: 0, fetch: async input => {
+        calls.push(String(input));
+        if (String(input).endsWith("/active")) await gate;
+        return new Response("ok");
+    } });
+
+    const active = transport.fetch("http://engine/active", 1000, "background");
+    const gone = new AbortController();
+    const goneRequest = transport.fetch("http://engine/gone", 1000, "background", gone.signal);
+    const cancelled = new AbortController();
+    const shared = transport.fetch("http://engine/shared", 1000, "background", cancelled.signal);
+    const remaining = transport.fetch("http://engine/shared", 1000, "background");
+    gone.abort();
+    cancelled.abort();
+    await Promise.all([
+        assert.rejects(goneRequest, { name: "AbortError" }),
+        assert.rejects(shared, { name: "AbortError" }),
+    ]);
+    assert.equal(transport.stats().waiting, 1);
+    release();
+    await active;
+    assert.equal(await (await remaining).text(), "ok");
+    assert.deepEqual(calls, ["http://engine/active", "http://engine/shared"]);
+});

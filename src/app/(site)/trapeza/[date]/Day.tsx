@@ -105,8 +105,8 @@ const Estate = ({ title, rules, actualSign, absent }: {
     );
 };
 
-const Day = async ({ date }: { date: string }) => {
-    const day = await trapezaDay(date);
+const Day = async ({ date, ustav }: { date: string; ustav?: string }) => {
+    const day = await (ustav ? trapezaDay(date, ustav) : trapezaDay(date));
     const variant = chosenVariant(day);
     const rules = variant?.fasting ?? [];
     const estates = estatesOf(rules);

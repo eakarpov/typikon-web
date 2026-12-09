@@ -35,6 +35,7 @@ export async function GET(request: Request) {
     url.searchParams.set("bodies", "free");
     for (const [k, v] of Object.entries({
         ustav: parsed.value.ustav, variant: parsed.value.variant, lang: parsed.value.lang,
+        rubric_lang: parsed.value.rubricLang,
     })) {
         if (v) url.searchParams.set(k, v);
     }

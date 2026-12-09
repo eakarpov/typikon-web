@@ -251,6 +251,7 @@ export const verse = (doc: any) => ({
     chapter: doc.chapter,
     verse: doc.verse,
     content: doc.content ?? "",
+    ...(doc.bookSlug ? {bookSlug: doc.bookSlug} : {}),
 });
 
 export const book = (doc: any) => ({
@@ -307,6 +308,7 @@ export const pericope = (doc: any) => ({
     variant: doc.variant ?? null,
     label: doc.label ?? null,
     ranges: doc.ranges ?? [],
+    ...(doc.passages ? {passages: doc.passages} : {}),
     ...(liturgicalText(doc.liturgicalText) ? { liturgicalText: liturgicalText(doc.liturgicalText) } : {}),
     ...(doc.liturgicalEnding ? { liturgicalEnding: doc.liturgicalEnding } : {}),
     ...(doc.liturgicalSourceUrl ? { liturgicalSourceUrl: doc.liturgicalSourceUrl } : {}),
@@ -329,6 +331,7 @@ export const pericope = (doc: any) => ({
  * вкладывая тела внутрь.
  */
 const slotItem = (item: any, withContent = false) => ({
+    ...(item.readingAssignment ? {readingAssignment: item.readingAssignment} : {}),
     ...(continuousReadingView(item.continuousReading)
         ? { continuousReading: continuousReadingView(item.continuousReading) } : {}),
     cite: item.cite || null,

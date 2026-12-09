@@ -16,6 +16,9 @@ import ContentToday from "@/app/ContentToday";
 import TrapezaToday from "@/app/components/TrapezaToday";
 import MyTempleToday from "@/app/components/MyTempleToday";
 import TimeZoneCookie from "@/app/segodnya/TimeZoneCookie";
+import { DEFAULT_USTAV, parseCivilDate } from "@/lib/menology";
+import { getCalendarUstavy, loadCalendarCard } from "@/lib/menologyData";
+import { dayHref, withDayContext } from "@/utils/dayLinks";
 
 // СЕГОДНЯ — для меня.
 //
@@ -50,7 +53,9 @@ const Section = ({ title, aside, children }: {
 
 const more = "text-red-900 hover:underline";
 
-const SegodnyaPage = async () => {
+const SegodnyaPage = async ({ searchParams }: {
+    searchParams: { date?: string; ustav?: string };
+}) => {
     const jar = await cookies();
     const session = await readSessionPayload(jar.get("session")?.value);
     const userId = session?.userId as string | undefined;
@@ -71,7 +76,17 @@ const SegodnyaPage = async () => {
     const rawZone = decodeURIComponent(jar.get("tz")?.value ?? "");
     const zone = rawZone && knownTimeZone(rawZone) ? rawZone : DEFAULT_ZONE;
     const date = todayCivil(zone);
-    const data = await personalToday(userId, date);
+    const selectedDate = typeof searchParams.date === "string" && parseCivilDate(searchParams.date) != null
+        ? searchParams.date : date;
+    const [data, ustavy] = await Promise.all([
+        personalToday(userId, date), getCalendarUstavy().catch(() => []),
+    ]);
+    const requestedUstav = typeof searchParams.ustav === "string" && /^[a-z0-9-]+\/[a-z0-9-]+$/.test(searchParams.ustav)
+        ? searchParams.ustav : undefined;
+    const ustav = ustavy.find(option => option.ustav === requestedUstav)?.ustav
+        ?? ustavy.find(option => option.ustav === DEFAULT_USTAV)?.ustav
+        ?? ustavy[0]?.ustav ?? requestedUstav ?? DEFAULT_USTAV;
+    const calendar = await loadCalendarCard(ustav, selectedDate);
 
     const todayEvents = data.events.filter(e => e.date === date);
     const laterEvents = data.events.filter(e => e.date !== date);
@@ -88,10 +103,39 @@ const SegodnyaPage = async () => {
                     {humanDate(date)}, {weekdayOf(date)}
                 </p>
                 <div className="mt-2 flex flex-col gap-1">
-                    <TrapezaToday date={date} />
                     <MyTempleToday date={date} />
                 </div>
             </div>
+
+            <Section title="Богослужебный день">
+                <form action="/segodnya" className="flex flex-wrap items-end gap-2 font-serif text-sm">
+                    <label className="flex flex-col">Дата
+                        <input type="date" name="date" defaultValue={selectedDate} required className="rounded border p-1" />
+                    </label>
+                    <label className="flex min-w-0 flex-col">Устав
+                        <select name="ustav" defaultValue={ustav} className="w-full rounded border p-1">
+                            {ustavy.length ? ustavy.map(option => (
+                                <option key={option.ustav} value={option.ustav}>{option.label}</option>
+                            )) : <option value={ustav}>{ustav === DEFAULT_USTAV ? "Синодальный Типикон" : ustav}</option>}
+                        </select>
+                    </label>
+                    <button className="rounded border px-3 py-1">Открыть день</button>
+                </form>
+                <div className="flex flex-wrap gap-x-4 font-serif text-sm">
+                    <Link href={withDayContext(dayHref("/posledovanie", selectedDate, ustav), selectedDate, ustav)} className={more}>Последование</Link>
+                    <Link href={dayHref("/mesyatseslov", selectedDate, ustav)} className={more}>Месяцеслов</Link>
+                    <Link href={withDayContext(`/trapeza/${selectedDate}`, selectedDate, ustav)} className={more}>Трапеза</Link>
+                </div>
+                {calendar?.memories.length ? <ul className="font-serif text-sm">
+                    {calendar.memories.map(memory => <li key={memory.id}>
+                        {memory.href ? <Link className={more} href={memory.href}>{memory.label}</Link> : memory.label}
+                    </li>)}
+                </ul> : null}
+                <TrapezaToday key={`${selectedDate}/${ustav}`} date={selectedDate} ustav={ustav} />
+                <h3 className="font-bold font-serif text-sm">Библейские чтения и чтения утрени по Синодальному Типикону</h3>
+                <ContentToday key={selectedDate} today={getTodayDate(`${selectedDate}T12:00:00`)}
+                    dayContext={{ date: selectedDate, ustav }} />
+            </Section>
 
             <MyTempleSelection />
             <Link href="/prayer-circle" className="underline">Мой круг чтения и молитвы</Link>
@@ -151,13 +195,6 @@ const SegodnyaPage = async () => {
                     </ul>
                 </Section>
             )}
-
-            <Section title="Чтения дня">
-                <ContentToday today={getTodayDate(`${date}T12:00:00`)} />
-                <Link href={`/calculator/${date}`} className={`font-serif text-sm ${more}`}>
-                    день целиком →
-                </Link>
-            </Section>
 
             <Section title="Ближайшее" aside={`· ${AHEAD_DAYS} дней`}>
                 {laterEvents.length === 0 && data.nameDays.every(n => n.date === date) ? (

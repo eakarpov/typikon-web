@@ -8,6 +8,16 @@ import { parseOrdoDay, parseOrdoDownload, parseOrdoPackage, parseOrdoServices } 
 
 const url = (path: string) => new URL(path, "https://typikon.info");
 
+test("указания: публичные службы и пакет принимают отдельный язык", () => {
+    for (const parse of [parseOrdoServices, parseOrdoPackage]) {
+        const base = "/?date=2026-03-01&service=matins&lang=grc";
+        const chosen = parse(url(base + "&rubric_lang=ru"));
+        assert.ok(chosen.ok && chosen.value.lang === "grc" && chosen.value.rubricLang === "ru");
+        assert.equal(parse(url(base + "&rubric_lang=")).ok, false);
+        assert.equal(parse(url(base + "&rubric_lang=ru&rubric_lang=el")).ok, false);
+    }
+});
+
 test("день: дата обязательна и строга", () => {
     assert.equal(parseOrdoDay(url("/api/v2/ordo/day")).ok, false);
     assert.equal(parseOrdoDay(url("/api/v2/ordo/day?date=")).ok, false);

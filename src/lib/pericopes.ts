@@ -8,6 +8,7 @@ import { absentInBook } from "@/lib/bible/absent";
 import { applyLiturgicalEnding } from "@/lib/liturgicalEnding";
 import { liturgicalText } from "@/lib/liturgicalText";
 import { isVerseInRanges, verseOrder } from "@/utils/verses";
+import type { IVerseRange } from "@/utils/verses";
 
 // Зачало — это отрезок канона («Дан. 3:1–88»), а не отрезок конкретной книги
 // конкретного издания. Поэтому резолвится оно так: издание выбирается по языку,
@@ -30,16 +31,27 @@ const toPericopeVerse = (verse: ResolvedVerse) => ({
     // Как этот же стих напечатан в самом издании.
     nativeChapter: verse.chapter,
     nativeVerse: verse.verse,
+    bookSlug: undefined as string | undefined,
     // Стоит только у стихов, которых издание не печатает (@/lib/bible/absent).
     ...(verse.absent ? { absent: verse.absent } : {}),
 });
+
+interface CanonPassage {bookSlug: string; ranges: IVerseRange[];}
+interface ResolvedPericope {
+    textId: string | null;
+    textName: string;
+    textAlias: string;
+    editionCode: string | null;
+    verses: ReturnType<typeof toPericopeVerse>[];
+    liturgicalText?: NonNullable<ReturnType<typeof liturgicalText>>;
+}
 
 /**
  * Резолвит зачало в стихи одного языка. Возвращает null, если издания для языка
  * нет, книга в нём отсутствует или отрезок покрыт слишком скудно, чтобы это можно
  * было назвать чтением, — решение о запасном языке принимает вызывающий.
  */
-export const resolvePericopeVerses = async (db: Db, pericope: any, lang: string) => {
+export const resolvePericopeVerses = async (db: Db, pericope: any, lang: string): Promise<ResolvedPericope | null> => {
     if (pericope.liturgicalText !== undefined) {
         const text = liturgicalText(pericope.liturgicalText);
         if (!text || lang !== text.language) return null;
@@ -60,6 +72,17 @@ export const resolvePericopeVerses = async (db: Db, pericope: any, lang: string)
             "правил приведения для него нет, чтение не собрано",
         );
         return null;
+    }
+
+    if (pericope.passages?.length) {
+        const passages: CanonPassage[] = pericope.passages;
+        const parts = await Promise.all(passages.map(async passage => {
+            const part = await resolvePericopeVerses(db, {...pericope, ...passage, passages: undefined}, lang);
+            return part && {...part, verses: part.verses.map(verse => ({...verse, bookSlug: passage.bookSlug}))};
+        }));
+        const first = parts[0];
+        if (!first || parts.some(part => !part)) return null;
+        return {...first, verses: parts.flatMap(part => part?.verses ?? [])};
     }
 
     const edition = await editionForLang(db, lang);
@@ -157,21 +180,24 @@ export const resolveItemsPericopes = async (db: Db, withItems: any, lang: string
     if (!withItems?.items?.length) return withItems;
 
     const items = await Promise.all(withItems.items.map(async (item: any) => {
-        if (!item.pericopeId) return item;
-
-        const pericopeId = item.pericopeId instanceof ObjectId ? item.pericopeId : new ObjectId(item.pericopeId);
-        const pericope = await db.collection("pericopes").findOne({ _id: pericopeId });
+        const pericopeId = item.pericopeId;
+        const pericope = pericopeId && ObjectId.isValid(pericopeId)
+            ? await db.collection("pericopes").findOne({ _id: new ObjectId(pericopeId) })
+            : item.pericope;
         if (!pericope) return item;
 
         const resolved = await resolvePericopeVersesWithFallback(db, pericope, lang);
         return {
             ...item,
             pericope: {
-                id: pericope._id.toString(),
+                id: pericope._id?.toString() ?? pericope.id ?? null,
                 source: pericope.source,
                 bookSlug: pericope.bookSlug,
+                number: pericope.number ?? null,
+                variant: pericope.variant ?? null,
                 label: pericope.label,
                 ranges: pericope.ranges,
+                ...(pericope.passages ? {passages: pericope.passages} : {}),
                 ...(pericope.liturgicalEnding ? { liturgicalEnding: pericope.liturgicalEnding } : {}),
                 ...(pericope.liturgicalSourceUrl ? { liturgicalSourceUrl: pericope.liturgicalSourceUrl } : {}),
                 ...resolved,

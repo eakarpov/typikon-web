@@ -13,7 +13,7 @@ import { chosenVariant, shadeOf } from "@/lib/trapeza/core";
 // сбрасывает тег сама.
 
 export const trapezaDay = cached(
-    (date: string) => ordoDay(date),
+    (date: string, ustav?: string) => ordoDay(date, { ustav }),
     ["trapeza-day"],
     [CacheTag.ORDO],
     3600,

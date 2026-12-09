@@ -5,8 +5,8 @@ import { AsyncResource } from 'node:async_hooks';
  * Responses are buffered before releasing a slot and cloned for each consumer.
  */
 export type OrdoPriority = 'interactive' | 'background';
-type Snapshot = { bytes: Uint8Array; status: number; statusText: string; headers: [string, string][] };
-type Job = { key: string; url: string; deadline: number; priority: OrdoPriority;
+type Snapshot = { bytes: Uint8Array; status: number; statusText: string; headers: [string, string][]; queueMs: number; upstreamMs: number };
+type Job = { consumers: number; key: string; url: string; deadline: number; enqueued: number; priority: OrdoPriority;
     context: AsyncResource; work: Promise<Snapshot>; resolve: (value: Snapshot) => void; reject: (error: unknown) => void;
     timer: ReturnType<typeof setTimeout> };
 export class OrdoTransportTimeout extends Error {
@@ -39,6 +39,7 @@ export function createOrdoTransport(options: {
         }
     };
     const receive = async (job: Job): Promise<Snapshot> => {
+        const started = performance.now();
         let networkRetries = 0, busyRetries = 0;
         while (true) {
             const remaining = job.deadline - Date.now();
@@ -58,7 +59,8 @@ export function createOrdoTransport(options: {
                 // Keep admission until the whole body is received (not just headers).
                 const bytes = new Uint8Array(await response.arrayBuffer());
                 return { bytes, status: response.status, statusText: response.statusText,
-                    headers: Array.from(response.headers.entries()) };
+                    headers: Array.from(response.headers.entries()), queueMs: started - job.enqueued,
+                    upstreamMs: performance.now() - started };
             } catch (error) {
                 const timedOut = error instanceof Error && ['TimeoutError', 'AbortError'].includes(error.name);
                 if (timedOut || networkRetries++ >= 1 || Date.now() >= job.deadline) throw error;
@@ -79,7 +81,8 @@ export function createOrdoTransport(options: {
         }
     };
     return {
-        async fetch(input: URL | string, timeoutMs = 30_000, priority: OrdoPriority = 'interactive'): Promise<Response> {
+        async fetch(input: URL | string, timeoutMs = 30_000, priority: OrdoPriority = 'interactive', signal?: AbortSignal): Promise<Response> {
+            signal?.throwIfAborted();
             const url = new URL(input); url.searchParams.sort();
             const address = url.toString(), key = `${timeoutMs}:${address}`;
             prune(); const hit = cache.get(address);
@@ -95,21 +98,47 @@ export function createOrdoTransport(options: {
                         throw new Error('Очередь сборщика последований переполнена');
                     let resolve!: Job['resolve'], reject!: Job['reject'];
                     const work = new Promise<Snapshot>((yes, no) => { resolve = yes; reject = no; });
-                    job = { key, url: address, deadline: Date.now() + timeoutMs, priority, context: new AsyncResource('ordo-upstream-request'), work, resolve, reject,
+                    job = { consumers: 0, key, url: address, enqueued: performance.now(), deadline: Date.now() + timeoutMs, priority, context: new AsyncResource('ordo-upstream-request'), work, resolve, reject,
                         timer: setTimeout(() => {
                             const index = waiting.indexOf(job!);
                             if (index >= 0) { waiting.splice(index, 1); flights.delete(key); job!.context.emitDestroy(); reject(new OrdoTransportTimeout()); pump(); }
                         }, timeoutMs) };
                     flights.set(key, job); waiting.push(job); pump();
                 }
-                value = await job.work;
+                const subscribed = job;
+                subscribed.consumers++;
+                let onAbort: (() => void) | undefined;
+                try {
+                    value = signal ? await new Promise<Snapshot>((resolve, reject) => {
+                        onAbort = () => reject(signal.reason);
+                        signal.addEventListener('abort', onAbort, { once: true });
+                        subscribed.work.then(resolve, reject);
+                        if (signal.aborted) onAbort();
+                    }) : await subscribed.work;
+                } finally {
+                    if (onAbort) signal?.removeEventListener('abort', onAbort);
+                    subscribed.consumers--;
+                    const index = waiting.indexOf(subscribed);
+                    if (subscribed.consumers === 0 && index >= 0) {
+                        waiting.splice(index, 1);
+                        flights.delete(subscribed.key);
+                        clearTimeout(subscribed.timer);
+                        subscribed.context.emitDestroy();
+                        subscribed.reject(signal?.reason ?? new OrdoTransportTimeout());
+                        pump();
+                    }
+                }
             }
+            const headers = new Headers(value.headers);
+            if (hit) headers.set("Server-Timing", 'ordo_cache;desc="hit"');
+            else headers.append("Server-Timing",
+                `ordo_queue;dur=${value.queueMs.toFixed(1)}, ordo_upstream;dur=${value.upstreamMs.toFixed(1)}`);
             return new Response([204, 304].includes(value.status) ? null : value.bytes as BodyInit,
-                { status: value.status, statusText: value.statusText, headers: value.headers });
+                { status: value.status, statusText: value.statusText, headers });
         },
         stats: () => ({ active, background, waiting: waiting.length, flights: flights.size, retained }),
     };
 }
 const shared = globalThis as typeof globalThis & { __typikonOrdoTransportV1?: ReturnType<typeof createOrdoTransport> };
-export const fetchOrdo = (url: URL | string, timeoutMs = 30_000, priority: OrdoPriority = 'interactive') =>
-    (shared.__typikonOrdoTransportV1 ??= createOrdoTransport()).fetch(url, timeoutMs, priority);
+export const fetchOrdo = (url: URL | string, timeoutMs = 30_000, priority: OrdoPriority = 'interactive', signal?: AbortSignal) =>
+    (shared.__typikonOrdoTransportV1 ??= createOrdoTransport()).fetch(url, timeoutMs, priority, signal);

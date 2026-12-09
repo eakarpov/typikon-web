@@ -8,6 +8,9 @@ import {resolveDayPericopes} from "@/lib/pericopes";
 import {computeLectionaryYear} from "@/utils/lectionaryCycle";
 import {getDayMemories, IDayMemories} from "@/lib/signs/dayMemories";
 import {easterDateUtc, getWeekAndDay, typeForPenticostWeek} from "@/utils/movableCycle";
+import {civilAt, civilDate, parseCivilDate} from "@/lib/menology";
+import {jdnToJulian} from "@/utils/chronology";
+import {calculateTipikonReadings, completeRegularReadings, tipikonRegularWeeks, TIPIKON_SCRIPTURE_SLOTS, tipikonWeek} from "@/lib/tipikonReadings";
 
 export interface ICalcDayResult {
     day: any;
@@ -21,26 +24,28 @@ export interface ICalcDayResult {
 // SSR-страницей /calculator/[date].
 export const getMovableDay = async (dateStr: string) => {
     const dateObj = new Date(dateStr);
-    const easter = orthodoxEaster(dateObj);
+    const easter = orthodoxEaster(dateObj.getUTCFullYear());
     const prevDateObj = new Date(dateStr);
-    prevDateObj.setFullYear(prevDateObj.getFullYear() - 1);
-    const prevEaster = orthodoxEaster(prevDateObj);
+    prevDateObj.setUTCFullYear(prevDateObj.getUTCFullYear() - 1);
+    const prevEaster = orthodoxEaster(prevDateObj.getUTCFullYear());
     const easterDate = easterDateUtc(easter);
     const prevEasterDate = easterDateUtc(prevEaster);
 
     const searchTriodion = getWeekAndDay(dateObj, easterDate, prevEasterDate);
-    const churchDate = new Date(dateObj.getTime() - 13 * 86400000);
+    const jdn = parseCivilDate(dateStr);
+    const churchDate = jdn === null ? dateObj : new Date(civilDate(jdnToJulian(jdn)) + "T00:00:00Z");
     const foundTriodicDay = await getTriodicItem(searchTriodion);
     let triodicDay = foundTriodicDay;
+    const cycle = searchTriodion.pentecostAnchorYear && computeLectionaryYear(searchTriodion.pentecostAnchorYear);
+    const rows = jdn !== null && cycle ? tipikonRegularWeeks(jdn, searchTriodion.week, cycle) : null;
 
     // Седмицы с 34-й по счёту своего шаблона в базе не имеют: лекционарий кончается
     // 33-й, а дальше — крещенская отступка, то есть повтор уже читанных седмиц.
     // Прежде на такие дни подвижная часть пропадала вовсе. Теперь день целиком
     // берётся из той седмицы, которая по отступке читается, — и об этом сказано в
     // названии, чтобы «седмица 30-я» в конце января не выглядела ошибкой счёта.
-    if (!triodicDay && searchTriodion.pentecostAnchorYear && searchTriodion.week > 33) {
-        const repeated = computeLectionaryYear(searchTriodion.pentecostAnchorYear)
-            .apostleWeekMap.get(searchTriodion.week);
+    if (!triodicDay && rows && searchTriodion.week > 33) {
+        const repeated = rows.apostle;
         if (repeated) {
             triodicDay = await getTriodicItem({
                 week: repeated, day: searchTriodion.day, type: typeForPenticostWeek(repeated),
@@ -55,51 +60,83 @@ export const getMovableDay = async (dateStr: string) => {
     // не к календарной позиции недели (searchTriodion.week), а к более ранней/поздней
     // канонической неделе — см. src/utils/lectionaryCycle.ts. Остальные поля дня
     // (кафизмы, тропари и т.п.) при этом продолжают браться из календарной позиции.
-    if (triodicDay && searchTriodion.pentecostAnchorYear) {
-        const lectionaryYear = computeLectionaryYear(searchTriodion.pentecostAnchorYear);
-        const effectiveGospelWeek = lectionaryYear.gospelWeekMap.get(searchTriodion.week);
-        const effectiveApostleWeek = lectionaryYear.apostleWeekMap.get(searchTriodion.week);
+    if (jdn !== null && rows) {
+        const {gospel: effectiveGospelWeek, apostle: effectiveApostleWeek} = rows;
+        triodicDay = {...triodicDay};
 
         if (effectiveGospelWeek && effectiveGospelWeek !== searchTriodion.week) {
             const gospelSource = await getTriodicItem({
                 week: effectiveGospelWeek, day: searchTriodion.day, type: typeForPenticostWeek(effectiveGospelWeek),
             });
-            if (gospelSource?.gospelLiturgy) triodicDay.gospelLiturgy = gospelSource.gospelLiturgy;
+            triodicDay.gospelLiturgy = gospelSource?.gospelLiturgy;
         }
         if (effectiveApostleWeek && effectiveApostleWeek !== searchTriodion.week) {
             const apostleSource = await getTriodicItem({
                 week: effectiveApostleWeek, day: searchTriodion.day, type: typeForPenticostWeek(effectiveApostleWeek),
             });
-            if (apostleSource?.apostleLiturgy) triodicDay.apostleLiturgy = apostleSource.apostleLiturgy;
+            triodicDay.apostleLiturgy = apostleSource?.apostleLiturgy;
         }
+        triodicDay = {...triodicDay, ...completeRegularReadings(triodicDay, jdn,
+            effectiveGospelWeek, effectiveApostleWeek)};
     }
-
     return { triodicDay, churchDate, searchTriodion };
 };
 
 export const calcDay = async (dateStr: string, lang: string): Promise<ICalcDayResult | null> => {
-    const { triodicDay, churchDate, searchTriodion } = await getMovableDay(dateStr);
+    const requested = new Date(dateStr);
+    if (!Number.isFinite(+requested)) return null;
+    const isoDate = requested.toISOString().slice(0, 10);
+    const jdn = parseCivilDate(isoDate);
+    if (jdn === null) return null;
+    const {month, day: dayOfMonth} = jdnToJulian(jdn);
+    const { triodicDay, churchDate, searchTriodion } = await getMovableDay(isoDate);
     const [calendarDay, memories] = await Promise.all([
-        getCalendarItem(churchDate),
-        getDayMemories(churchDate.getMonth() + 1, churchDate.getDate()),
+        getCalendarItem(month, dayOfMonth),
+        getDayMemories(month, dayOfMonth),
     ]);
-    if (!triodicDay && !calendarDay) return null;
-
     const client = await clientPromise;
     const db = client.db("typikon");
-    const finish = async (day: any) => ({
-        day: await resolveDayPericopes(db, await addSeasonalMatins(
-            db, new Date(dateStr).toISOString().slice(0, 10), day, memories.default?.sign,
-        ), lang),
-        date: churchDate,
-        search: searchTriodion,
-        memories,
+    const rankDates = [...new Set([jdn, ...tipikonWeek(jdn)])];
+    const signs = await db.collection<{month:number; date:number; sign:string}>("signs").find({
+        isDefault: true, signConditional: {$ne: true},
+        $or: rankDates.map((day) => {
+            const julian = jdnToJulian(day);
+            return {month: julian.month, date: julian.day};
+        }),
+    }, {projection: {_id: 0, month: 1, date: 1, sign: 1}, sort: {order: 1}}).toArray();
+    const ranks = new Map(rankDates.flatMap((day) => {
+        const julian = jdnToJulian(day);
+        const sign = signs.find(row => row.month === julian.month && row.date === julian.day);
+        return sign ? [[day, sign] as const] : [];
+    }));
+    const scripture = await calculateTipikonReadings({
+        jdn, movable: triodicDay, fixed: calendarDay, ranks,
+        loadRegular: async day => (await getMovableDay(civilAt(day))).triodicDay,
     });
+    const finish = async (day: any) => {
+        const merged = {...day};
+        for (const slot of TIPIKON_SCRIPTURE_SLOTS) delete merged[slot];
+        Object.assign(merged, scripture);
+        return {
+            day: await resolveDayPericopes(db, await addSeasonalMatins(
+                db, isoDate, merged,
+                memories.default?.order === 0 ? memories.default.sign : undefined,
+            ), lang),
+            date: churchDate,
+            search: searchTriodion,
+            memories,
+        };
+    };
 
+    if (!calendarDay && !triodicDay) {
+        const result = await finish({});
+        return Object.keys(result.day).length > 0 ? result : null;
+    }
     if (!calendarDay || !triodicDay) return finish(triodicDay ?? calendarDay);
-    const day = triodicDay;
+    const day = {...triodicDay};
 
     Object.values(TextType).map((tType) => {
+        if (TIPIKON_SCRIPTURE_SLOTS.some(slot => slot === tType)) return;
         if (tType === TextType.SONG_6) {
             // after 6-th song Prologue is read, that's it can be added to triodic readings or not
             if (day.song6) {

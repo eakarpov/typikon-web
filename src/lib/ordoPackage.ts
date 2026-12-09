@@ -17,6 +17,8 @@ export { parsePackage };
 
 export interface OrdoDayPackageQuery {
     date: string;
+    service?: string;
+    part?: string;
     ustav?: string;
     variant?: string;
     lang?: string;
@@ -36,6 +38,7 @@ export interface OrdoDayPackage {
     beda: string[];
     /** Версия движка (X-Ordo-Version ответа) — для диагностики. */
     version: string | null;
+    timing?: string;
 }
 
 type Asked<T> = { data: T; error: null; version: string | null }
@@ -44,8 +47,8 @@ type Asked<T> = { data: T; error: null; version: string | null }
 const base = () => process.env.ORDO_SERVICE_URL || "";
 
 // A shared queue covers JSON and package requests, including body consumption.
-const fetchOk = async (url: URL, timeoutMs: number): Promise<Response> => {
-    const response = await fetchOrdo(url, timeoutMs);
+const fetchOk = async (url: URL, timeoutMs: number, signal?: AbortSignal): Promise<Response> => {
+    const response = await fetchOrdo(url, timeoutMs, "interactive", signal);
     if (!response.ok) {
         const said = await response.json().then(b => b?.error, () => null);
         throw new Error(`${response.status}${said ? `: ${said}` : ""}`);
@@ -56,15 +59,15 @@ const fetchOk = async (url: URL, timeoutMs: number): Promise<Response> => {
 const transferParam = (t: OrdoTransfer): [string, string] =>
     ["add_memory", t.primary ? `${t.memoryId}:primary` : t.memoryId];
 
-const request = async (query: OrdoDayPackageQuery): Promise<Asked<OrdoDayPackage>> => {
+const request = async (query: OrdoDayPackageQuery, signal?: AbortSignal, bodies: "internal" | "free" = "internal"): Promise<Asked<OrdoDayPackage>> => {
     const root = base();
     if (!root) return { data: null, error: "служба устава не настроена (ORDO_SERVICE_URL)", version: null };
 
     const url = new URL("/package", root);
     url.searchParams.set("date", query.date);
-    url.searchParams.set("bodies", "internal");
+    url.searchParams.set("bodies", bodies);
     for (const [k, v] of Object.entries({
-        ustav: query.ustav, variant: query.variant, lang: query.lang,
+        ustav: query.ustav, variant: query.variant, lang: query.lang, service: query.service, part: query.part,
         rubric_lang: query.rubricLang, parallel: query.parallel, psalms: query.psalms, service_sign:query.serviceSign,
     })) {
         if (v) url.searchParams.set(k, v);
@@ -76,14 +79,25 @@ const request = async (query: OrdoDayPackageQuery): Promise<Asked<OrdoDayPackage
     }
 
     try {
-        const response = await fetchOk(url, 30_000);
-        return finish(parsePackage(new Uint8Array(await response.arrayBuffer())), response);
+        const response = await fetchOk(url, 30_000, signal);
+        return await readResponse(response);
     } catch (e) {
         const message = e instanceof Error ? e.message : String(e);
-        reportError(e, { where: "lib/ordoPackage: служба устава недоступна", extra: { path: url.pathname } });
+        if (!signal?.aborted) reportError(e, { where: "lib/ordoPackage: служба устава недоступна", extra: { path: url.pathname } });
         return { data: null, error: message, version: null };
     }
 };
+
+async function readResponse(response: Response) {
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const mark = performance.now();
+    const result = finish(parsePackage(bytes), response);
+    if (result.data) result.data.timing = [
+        response.headers.get("server-timing"),
+        `ordo_decode;dur=${(performance.now() - mark).toFixed(1)}`,
+    ].filter(Boolean).join(", ");
+    return result;
+}
 
 const finish = (parsed: ParsedPackage, response: Response): Asked<OrdoDayPackage> => {
     if (parsed.beda.length) {
@@ -129,7 +143,7 @@ export interface OrdoManualQuery {
 }
 
 /** Служба по координатам запроса — ручной пакет (internal: все тексты). */
-export const ordoManualPackage = async (query: OrdoManualQuery): Promise<Asked<OrdoDayPackage>> => {
+export const ordoManualPackage = async (query: OrdoManualQuery, signal?: AbortSignal): Promise<Asked<OrdoDayPackage>> => {
     const root = base();
     if (!root) return { data: null, error: "служба устава не настроена (ORDO_SERVICE_URL)", version: null };
 
@@ -147,18 +161,18 @@ export const ordoManualPackage = async (query: OrdoManualQuery): Promise<Asked<O
     }
 
     try {
-        const response = await fetchOk(url, 30_000);
-        return finish(parsePackage(new Uint8Array(await response.arrayBuffer())), response);
+        const response = await fetchOk(url, 30_000, signal);
+        return await readResponse(response);
     } catch (e) {
         const message = e instanceof Error ? e.message : String(e);
-        reportError(e, { where: "lib/ordoPackage: ручная сборка недоступна", extra: { path: url.pathname } });
+        if (!signal?.aborted) reportError(e, { where: "lib/ordoPackage: ручная сборка недоступна", extra: { path: url.pathname } });
         return { data: null, error: message, version: null };
     }
 };
 
 /** Суточный круг дня одним пакетом: службы с телами и указаниями, без подачи. */
-export const ordoDayPackage = (query: OrdoDayPackageQuery): Promise<Asked<OrdoDayPackage>> =>
-    request(query);
+export const ordoDayPackage = (query: OrdoDayPackageQuery, signal?: AbortSignal, bodies?: "internal" | "free"): Promise<Asked<OrdoDayPackage>> =>
+    request(query, signal, bodies);
 
 /** Публичный контракт /api/v2/ordo/services — из разобранного пакета.
  *  Форма ответа прежняя (OrdoSutki), источник теперь один с просмотрщиком:

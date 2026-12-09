@@ -7,7 +7,7 @@ import {printTextReadiness, TextReadiness, TextType, valueTitle} from "@/utils/t
 import {BookOpenIcon} from "@heroicons/react/24/outline";
 import Link from "next/link";
 import React from "react";
-import ReadingAssignmentHeader, { ReadingAssignmentNote } from "./ReadingAssignmentHeader";
+import ReadingAssignmentHeader, { ReadingAssignmentNote, ReadingMemoryLinks } from "./ReadingAssignmentHeader";
 import { readingParts } from "@/lib/readingParts";
 import reactStringReplace from "react-string-replace";
 import {SAINT_MARK, PLACE_MARK, splitLinkMark} from "@/lib/markup/patterns";
@@ -189,15 +189,16 @@ const DayPartReading = ({
     const renderPericopeItem = (item: any, index: number) => {
         const substitution = bibleLanguageSubstitution(
             item.pericope.requestedLang, item.pericope.resolvedLang);
-        const versesByChapter: [number, any[]][] = [];
+        const versesByChapter: {bookSlug: string; chapter: number; verses: any[]}[] = [];
         (item.pericope.verses || []).forEach((v: any) => {
             const last = versesByChapter[versesByChapter.length - 1];
-            if (last && last[0] === v.chapter) last[1].push(v);
-            else versesByChapter.push([v.chapter, [v]]);
+            const bookSlug = v.bookSlug ?? item.pericope.bookSlug;
+            if (last?.bookSlug === bookSlug && last?.chapter === v.chapter) last.verses.push(v);
+            else versesByChapter.push({bookSlug, chapter: v.chapter, verses: [v]});
         });
 
         return (
-            <div key={item.pericope.id + index}>
+            <div key={`${item.pericope.id ?? item.pericope.label}:${index}`}>
                 <div className="flex flex-row items-center">
                     {/* В книгу — сразу на ту главу, с которой чтение начинается:
                         адрес канонический, поэтому ведёт в нужное место в любом
@@ -211,6 +212,10 @@ const DayPartReading = ({
                     )}
                     <span className="font-serif text-red-600 pl-1">{item.pericope.label}</span>
                 </div>
+                {item.readingAssignment && <p className="font-serif text-sm text-slate-600">
+                    <ReadingMemoryLinks assignment={item.readingAssignment} />
+                    {item.readingAssignment.sourceUrl && <> · <a className="underline" href={item.readingAssignment.sourceUrl}>Источник назначения</a></>}
+                </p>}
                 <ReadingAssignmentNote cite={item.cite} title={item.pericope.label} />
                 {item.description && (
                     <p className="font-serif text-red-600">{item.description}</p>
@@ -246,8 +251,8 @@ const DayPartReading = ({
                         Не удалось собрать стихи (книга ещё не размечена ни для одного языка)
                     </p>
                 ) : (
-                    versesByChapter.map(([chapter, verses]) => (
-                        <p key={chapter} className="whitespace-pre-wrap text-justify text-lg font-serif">
+                    versesByChapter.map(({bookSlug, chapter, verses}, i) => (
+                        <p key={`${bookSlug}:${chapter}:${i}`} className="whitespace-pre-wrap text-justify text-lg font-serif">
                             {verses.map((v: any) => (
                                 <span key={v.id}>
                                     <sup className="text-red-600 font-bold">{v.verse}</sup>{" "}

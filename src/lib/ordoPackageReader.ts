@@ -68,6 +68,7 @@ export interface ParsedService {
 
 export interface ParsedPackage {
     manifest: any;
+    rights?: Record<string, { attribution?: string; license?: string }>;
     /** ordo.json: день без шагов (варианты, памяти, контекст). */
     day: any;
     services: ParsedService[];
@@ -76,9 +77,20 @@ export interface ParsedPackage {
 }
 
 /** Распаковать и разобрать zip пакета в словарь частей. */
-const unpack = (bytes: Uint8Array): PackageFiles => {
-    const raw = unzipSync(bytes);
-    const out: PackageFiles = {};
+const unpack = (bytes: Uint8Array, bounded: boolean): PackageFiles => {
+    let expanded = 0;
+    let entries = 0;
+    const names = new Set<string>();
+    const raw = unzipSync(bytes, { filter: entry => {
+        if (!bounded) return true;
+        if (++entries > 4096 || names.has(entry.name)) throw new Error("Повреждённый архив Ordo");
+        names.add(entry.name);
+        if (!/^(manifest|ordo|labels|rights|addresses)\.json$|^services\/[^/]+\.json$|^texts\/[^/]+\.jsonl$/u.test(entry.name)) return false;
+        expanded += entry.originalSize;
+        if (expanded > 120 * 1024 * 1024) throw new Error("Архив Ordo слишком велик после распаковки");
+        return true;
+    } });
+    const out: PackageFiles = Object.create(null);
     for (const [name, data] of Object.entries(raw)) {
         const text = new TextDecoder("utf-8").decode(data);
         if (name.endsWith(".jsonl")) {
@@ -86,7 +98,7 @@ const unpack = (bytes: Uint8Array): PackageFiles => {
                 try {
                     return JSON.parse(line);
                 } catch {
-                    return { text: line }; // битая строка не роняет чтение
+                    return bounded ? {} : { text: line }; // битая строка не роняет чтение
                 }
             });
         } else if (name.endsWith(".json")) {
@@ -118,7 +130,9 @@ const bodyText = (pkg: PackageFiles, body: any): { text: string | null; why: str
 const bezTel = (steps: OrdoStep[]) => {
     for (const step of steps) {
         for (const item of (step.items ?? []) as any[]) {
-            if (!("text" in item)) item.text = NET_V_UKAZATELE;
+            if (!("text" in item)) {
+                item.text = NET_V_UKAZATELE;
+            }
         }
     }
 };
@@ -208,8 +222,9 @@ const toService = (part: any, steps: OrdoStep[]): ParsedService => ({
 
 /** Чтение пакета: формат 1.1 (день, services/<ключ>.json) или прежний
  *  одиночный (ordo.json.steps). Не пакет — day: null и честная beda. */
-export const parsePackage = (bytes: Uint8Array): ParsedPackage => {
-    const pkg = unpack(bytes);
+export const parsePackage = (bytes: Uint8Array, options: { bounded?: boolean } = {}): ParsedPackage => {
+    const pkg = unpack(bytes, !!options.bounded);
+    const rights = pkg["rights.json"]?.editions;
     const beda: string[] = [];
     const manifest = pkg["manifest.json"] ?? null;
     const addresses = pkg["addresses.json"];
@@ -227,9 +242,9 @@ export const parsePackage = (bytes: Uint8Array): ParsedPackage => {
                 return toService({ key }, []);
             }
             const own = lines.filter(l => l.service === key);
-            return toService(part, stitchService(pkg, part, own, beda));
+            return toService({ ...part, key }, stitchService(pkg, part, own, beda));
         });
-        return { manifest, day: dayPart, services, beda };
+        return { manifest, rights, day: dayPart, services, beda };
     }
 
     if (!dayPart) {
@@ -242,6 +257,7 @@ export const parsePackage = (bytes: Uint8Array): ParsedPackage => {
     const steps = stitchService(pkg, dayPart, lines, beda);
     return {
         manifest,
+        rights,
         day: dayPart,
         services: [toService({ ...dayPart, key: manifest?.scope?.service ?? "service" }, steps)],
         beda,

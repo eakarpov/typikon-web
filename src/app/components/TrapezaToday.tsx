@@ -21,17 +21,18 @@ interface Answer {
     href: string;
 }
 
-const TrapezaToday = ({ date }: { date: string }) => {
+const TrapezaToday = ({ date, ustav }: { date: string; ustav?: string }) => {
     const [answer, setAnswer] = useState<Answer | null>(null);
 
     useEffect(() => {
         let alive = true;
-        fetch(`/api/trapeza?date=${encodeURIComponent(date)}`)
+        const query = new URLSearchParams({ date, ...(ustav ? { ustav } : {}) });
+        fetch(`/api/trapeza?${query}`)
             .then(r => (r.ok ? r.json() : null))
             .then(data => { if (alive && data?.line) setAnswer(data); })
             .catch(() => undefined);
         return () => { alive = false; };
-    }, [date]);
+    }, [date, ustav]);
 
     if (!answer?.line) return null;
 

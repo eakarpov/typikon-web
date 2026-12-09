@@ -3,6 +3,8 @@ import { cached, CacheTag } from "@/lib/cache";
 import { bibleBook } from "@/utils/bibleBooks";
 import type { IVerseRange } from "@/utils/verses";
 
+export { pericopeRangeHref, pericopeRangeLabel } from "@/utils/pericopeLinks";
+
 export interface PublicPericope {
     id: string; source: string; bookSlug: string; label: string; number: number;
     ranges: IVerseRange[];
@@ -17,19 +19,5 @@ export const getPublicPericopes = cached(async (): Promise<PublicPericope[]> => 
     return rows.map(row => ({ id: row._id.toString(), source: row.source, bookSlug: row.bookSlug,
         label: row.label, number: row.number, ranges: row.ranges ?? [] }));
 }, ["public-nt-pericopes"], [CacheTag.BIBLE, CacheTag.DAYS]);
-
-export function pericopeRangeLabel(range: IVerseRange) {
-    const start = `${range.chapterFrom}:${range.verseFrom}`;
-    return range.chapterFrom === range.chapterTo && range.verseFrom === range.verseTo
-        ? start : `${start}–${range.chapterTo}:${range.verseTo}`;
-}
-
-export function pericopeRangeHref(book: string, range: IVerseRange, codes?: string) {
-    const query = new URLSearchParams();
-    if (codes) query.set("v", codes);
-    const end = range.chapterTo === range.chapterFrom ? range.verseTo : undefined;
-    query.set("highlight", `${range.verseFrom}${end && end !== range.verseFrom ? `-${end}` : ""}`);
-    return `/bible/${book}/${range.chapterFrom}?${query}#v${range.verseFrom}`;
-}
 
 export const pericopeBookName = (slug: string) => bibleBook(slug)?.name ?? slug;

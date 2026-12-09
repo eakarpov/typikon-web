@@ -19,7 +19,7 @@ export const FULL_BOOK_ALIASES = new Set([
 export type BookSearch = Record<string, string | string[] | undefined>;
 export function fullBookQuery(search: BookSearch = {}): string {
     const query = new URLSearchParams();
-    for (const key of ["version", "section", "anchor", "q", "key", "script"]) {
+    for (const key of ["version", "section", "anchor", "q", "key", "block", "script"]) {
         const value = search[key];
         if (value !== undefined) query.set(key, Array.isArray(value) ? value[0] : value);
     }

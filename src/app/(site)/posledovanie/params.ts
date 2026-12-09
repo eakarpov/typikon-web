@@ -1,3 +1,5 @@
+import { MONTH_OF } from "@/utils/chantLabels";
+
 // Адрес страницы суточного круга — единственное место, где живёт выбор:
 // дата, устав, язык, вариант дня, переносы, подача. Службу тогда можно
 // переслать ссылкой, а «назад» возвращает к прежнему дню.
@@ -22,11 +24,16 @@ export const todayIso = () =>
 
 export const dateOf = (params: SearchParams) => {
     const raw = first(params.date);
-    return raw && ISO.test(raw) && !Number.isNaN(Date.parse(raw)) ? raw : todayIso();
+    return raw && ISO.test(raw) && !Number.isNaN(Date.parse(raw)) && new Date(raw).toISOString().slice(0, 10) === raw ? raw : todayIso();
 };
 
 /** Что из выбора ПЕРЕЖИВАЕТ смену дня: устав, язык, подача. Вариант и
  *  переносы — свойства одного дня, и на другом они значили бы не то. */
-export const KEEP_ACROSS_DAYS = ["ustav", "lang", "rubric_lang", "view", "parallel", "psalms"];
+export const KEEP_ACROSS_DAYS = ["ustav", "lang", "rubric_lang", "view", "parallel", "psalms", "day"];
 
 export const VIEW_PARAM = "view";
+
+export const civilLabel = (iso: string) => {
+    const [year, month, day] = iso.split("-").map(Number);
+    return `${day} ${MONTH_OF[month]} ${year}`;
+};

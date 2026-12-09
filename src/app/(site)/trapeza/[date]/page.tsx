@@ -5,6 +5,8 @@ import { MONTH_LABELS, MONTH_OF } from "@/utils/chantLabels";
 import { parseSegment } from "@/lib/trapeza/core";
 import Day from "@/app/trapeza/[date]/Day";
 import Month from "@/app/trapeza/[date]/Month";
+import Link from "next/link";
+import { dayReturnHref } from "@/utils/dayLinks";
 
 // Трапеза по Типикону: что книга назначает на этот день и чем это сказано.
 //
@@ -37,14 +39,18 @@ export async function generateMetadata({ params }: { params: { date: string } })
     };
 }
 
-const TrapezaDate = ({ params }: { params: { date: string } }) => {
+const TrapezaDate = ({ params, searchParams }: {
+    params: { date: string }; searchParams: { day?: string; ustav?: string };
+}) => {
     const segment = parseSegment(params.date);
     if (!segment) notFound();
 
+    const back = dayReturnHref(searchParams.day, searchParams.ustav);
     return (
         <div className={`${myFont.variable} pt-2`}>
+            {back && <Link className="font-serif text-sm underline" href={back}>К выбранному дню</Link>}
             {segment.kind === "day"
-                ? <Day date={segment.date} />
+                ? <Day date={segment.date} ustav={typeof searchParams.ustav === "string" ? searchParams.ustav : undefined} />
                 : <Month year={segment.year} month={segment.month} />}
         </div>
     );

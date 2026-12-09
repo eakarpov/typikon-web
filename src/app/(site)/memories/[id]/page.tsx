@@ -10,6 +10,9 @@ import {
     addressOf, CYCLE_LABELS, getLinkedSaint, getMemory, METHOD_LABELS, type Memory,
 } from "@/lib/memories";
 import { SITE_URL } from "@/utils/site";
+import { getTipikonMemoryReadings } from "@/lib/tipikonReadings";
+import { valueTitle } from "@/utils/texts";
+import { pericopeRangeHref } from "@/utils/pericopeLinks";
 
 // Карточка ПАМЯТИ — службы, назначенной книгой на своё место. Не карточка
 // святого: святой при памяти бывает, а бывает и нет, и /saints остаётся своим
@@ -129,9 +132,28 @@ const MemoryPage = async ({ params, searchParams }: Props) => {
                 Сведения о службе взяты из разбора богослужебных книг и Типикона.
                 {!saint && " Святой этой памяти пока не сопоставлен."}
             </div>
+        <Scripture memory={memory} />
         <ServiceReading id={params.id} language={searchParams?.lang} />
         </div>
     );
 };
+
+function Scripture({memory}: {memory: Memory}) {
+    if (memory.month === null || memory.day === null) return null;
+    const readings = getTipikonMemoryReadings(memory.memoryId, memory.month, memory.day);
+    if (!readings.length) return null;
+    return <section id="scripture" className="reading-column mt-6 space-y-2">
+        <h2 className="font-serif font-bold text-xl">Чтения этой службы по Типикону</h2>
+        <ul className="space-y-1">
+            {readings.map(({slot, pericope, sourceUrl}) => <li key={`${slot}:${pericope.label}`}>
+                <span>{valueTitle(slot)} · </span>
+                <Link className="underline" href={pericopeRangeHref(pericope.bookSlug, pericope.ranges[0])}>
+                    {pericope.label}
+                </Link>
+                {sourceUrl && <> · <a className="underline" href={sourceUrl}>Источник</a></>}
+            </li>)}
+        </ul>
+    </section>;
+}
 
 export default MemoryPage;

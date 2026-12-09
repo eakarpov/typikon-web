@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { chosenVariant, parseSegment, shortAnswer } from "@/lib/trapeza/core";
 import { trapezaDay } from "@/lib/trapeza/store";
+import { withDayContext } from "@/utils/dayLinks";
 
 // Одна строка о трапезе — для блока на странице чтений.
 //
@@ -21,7 +22,8 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({ error: "нужна дата вида 2026-09-04" }, { status: 400 });
     }
 
-    const day = await trapezaDay(segment.date);
+    const ustav = request.nextUrl.searchParams.get("ustav") || undefined;
+    const day = await (ustav ? trapezaDay(segment.date, ustav) : trapezaDay(segment.date));
     // День `null` значит, что служба устава не ответила: её нет в настройках,
     // она молчит восемь секунд или отвечает не тем. Это не то же самое, что
     // «книга на этот день молчит», и склеивать их нельзя — клиент по такому
@@ -32,6 +34,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
         kind: answer.kind,
         line: answer.line,
-        href: `/trapeza/${segment.date}`,
+        href: ustav ? withDayContext(`/trapeza/${segment.date}`, segment.date, ustav) : `/trapeza/${segment.date}`,
     });
 }

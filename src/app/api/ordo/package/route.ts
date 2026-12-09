@@ -41,6 +41,7 @@ const packageUrl = (p: OrdoDownloadParams) => {
     if (p.lang) url.searchParams.set("lang", p.lang);
     if (p.rubricLang) url.searchParams.set("rubric_lang", p.rubricLang);
     if (p.parallel) url.searchParams.set("parallel", p.parallel);
+    if (p.razdelno) url.searchParams.set("bdenie", "0");
     return url;
 };
 
@@ -53,6 +54,12 @@ export async function GET(request: Request) {
 
     try {
         const url=packageUrl(p),query=new URL(request.url).searchParams;
+        const part = query.get("part");
+        if (part && (!p.service || part.length > 120 || !/^[a-z0-9:-]+$/.test(part))) {
+            return fail(400, "Неверное стояние");
+        }
+        if (part) url.searchParams.set("part", part);
+        if (query.get("psalms") === "1") url.searchParams.set("psalms", "1");
         const ids=query.getAll('memories'),sign=query.get('service_sign'),transfers=query.getAll('perenos'),prestoly=query.getAll('prestoly');
         if(ids.length>20||transfers.length>20||prestoly.length>20||prestoly.some(p=>p.length>500)||[...ids,...transfers].some(id=>!id||id.length>200)||sign&&!/^[a-z-]{1,60}$/.test(sign))return fail(400,'Неверные параметры состава службы');
         for(const id of ids)url.searchParams.append('memories',id);

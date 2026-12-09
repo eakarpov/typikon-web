@@ -1,6 +1,6 @@
 'use client';
-import React, { useCallback } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import React from "react";
+import { editQuery } from "@/lib/webQuery";
 import type { OrdoLayer, OrdoOptions, OrdoService } from "@/lib/ordo";
 import { MONTH_LABELS } from "@/utils/chantLabels";
 
@@ -17,17 +17,12 @@ interface Props {
 const SELECT = "border rounded px-1 py-0.5 text-sm font-serif bg-white";
 
 const Controls = ({ services, options, params }: Props) => {
-    const router = useRouter();
-    const pathname = usePathname();
 
-    const push = useCallback((changes: Record<string, string>) => {
-        const next = new URLSearchParams();
-        for (const [k, v] of Object.entries(params)) if (v) next.set(k, v);
-        for (const [k, v] of Object.entries(changes)) {
-            if (v) next.set(k, v); else next.delete(k);
+    const push = (changes: Record<string, string>) => editQuery(next => {
+        for (const [key, value] of Object.entries(changes)) {
+            if (value) next.set(key, value); else next.delete(key);
         }
-        router.push(`${pathname}?${next.toString()}`);
-    }, [params, pathname, router]);
+    });
 
     // `id` — то, чем пункт отличается от соседа В СПИСКЕ, а не значение поля.
     // У слоёв устава это не одно и то же: «без знака» есть и у никоновского,
@@ -37,7 +32,7 @@ const Controls = ({ services, options, params }: Props) => {
                     options: { key: string | number; label: string; id?: string }[]) => (
         <select className={SELECT} value={params[name] || ""}
                 onChange={e => push({ [name]: e.target.value })}>
-            {empty !== null && <option value="">{empty}</option>}
+            {(empty !== null || !params[name]) && <option value="">{empty ?? "По умолчанию"}</option>}
             {options.map(o => (
                 <option key={o.id ?? o.key} value={String(o.key)}>{o.label}</option>
             ))}

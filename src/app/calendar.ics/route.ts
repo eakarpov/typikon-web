@@ -6,6 +6,7 @@ import { DEFAULT_BIBLE_LANGUAGE } from "@/utils/bibleLanguage";
 import {reportError} from "@/lib/reportError";
 import { ICS_UID_DOMAIN, SITE_HOST, SITE_URL } from "@/utils/site";
 import { migrationEvent } from "@/lib/migration";
+import { TIPIKON_READINGS_REVISION } from "@/lib/tipikonReadings";
 
 // Подписной календарь: чтения и памяти дня приезжают в тот календарь, которым человек
 // уже пользуется, без захода на сайт и без приложения.
@@ -29,7 +30,7 @@ const DAYS_AHEAD = 90;
 // (дата, язык) и сбрасывается тем же тегом, что и правки дней в админке.
 const calcDayCached = cached(
     (dateStr: string, lang: string) => calcDay(dateStr, lang),
-    ["calendar-ics-day"],
+    ["calendar-ics-day", TIPIKON_READINGS_REVISION],
     [CacheTag.DAYS, CacheTag.TEXTS, CacheTag.SIGNS],
 );
 

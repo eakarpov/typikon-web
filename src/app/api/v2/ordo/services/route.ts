@@ -24,15 +24,14 @@ export async function GET(request: Request) {
 
     try {
         const [pkg, rules] = await Promise.all([
-            // язык и прочие личные параметры публичный контракт не принимает;
-            // тела — всегда gated: скачивает/читает третье лицо.
             ordoDayPackage({
                 date: parsed.value.date,
                 ustav: parsed.value.ustav ?? undefined,
                 variant: parsed.value.variant ?? undefined,
                 lang: parsed.value.lang ?? undefined,
+                rubricLang: parsed.value.rubricLang ?? undefined,
                 psalms: parsed.value.psalms ?? undefined,
-            }),
+            }, request.signal, "free"),
             ordoViewRules(),
         ]);
         if (pkg.error || !pkg.data || !rules) {

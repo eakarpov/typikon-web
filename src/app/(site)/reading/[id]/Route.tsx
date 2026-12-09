@@ -11,6 +11,8 @@ import {Metadata} from "next";
 import {breadcrumbs, pageMetadata} from "@/lib/seo/metadata";
 import {contentSchema, readingTitle, readingDescription} from "@/lib/seo/content";
 import JsonLd from "@/app/components/JsonLd";
+import Link from "next/link";
+import { dayReturnHref } from "@/utils/dayLinks";
 
 type Props = {
     params: { id: string }
@@ -47,9 +49,11 @@ const ReadingItem = async ({ params: { id }, searchParams, idRoute = false }: Pr
     const fragment = searchParams.statia === undefined ? null : selectedStatia(item?.content || '', searchParams.statia);
     if(searchParams.statia !== undefined && !fragment)notFound();
     const itemPromise = Promise.resolve(result);
+    const back = dayReturnHref(searchParams.day, searchParams.ustav);
 
     return (
       <div className={myFont.variable}>
+          {back && <Link className="font-serif text-sm underline" href={back}>К выбранному дню</Link>}
           {item.content?.trim() && item.public !== false && item.bookPublic !== false && <>
               <JsonLd data={contentSchema("reading", item, readingDescription(item))} />
               <JsonLd data={breadcrumbs([

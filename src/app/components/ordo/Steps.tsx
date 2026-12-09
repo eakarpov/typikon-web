@@ -27,9 +27,6 @@ const LANG_SHORT: Record<string, string> = {
     "ar": "араб.", "ja": "яп.", "zh_wy": "кит.", "la": "лат.",
 };
 
-/** Язык самой службы: его не метим, метим отличия от него. */
-const BASE_LANG = "cu_gr";
-
 /**
  * Чем оправдана вторая строка. Один адрес значит «то же место службы под тем
  * же номером», а НЕ «перевод»: под одним адресом славянская книга печатает
@@ -68,9 +65,8 @@ const repeatLabel = (count: number): string => {
 const Speaker = ({ name }: { name?: string | null }) =>
     name ? <span className="text-red-900 mr-1">{name}:</span> : null;
 
-/** Пометка языка — там, где он не язык самой службы: подменять молча нельзя. */
 const Lang = ({ lang }: { lang?: string | null }) =>
-    lang && lang !== BASE_LANG && LANG_SHORT[lang]
+    lang && LANG_SHORT[lang]
         ? <span className="text-[10px] text-slate-400 ml-1">· {LANG_SHORT[lang]}</span>
         : null;
 
@@ -91,7 +87,7 @@ const Line = ({ text, lang }: { text?: string | null; lang?: string | null }) =>
 
 /** Откуда взята единица: книга и место в ней. Мелким — это подпись, не текст. */
 const Cite = ({ item }: { item: any }) => {
-    const cite = item.cite || item.book_label;
+    const cite = item.cite || item.book_label || item.edition;
     if (!cite) return null;
     return <span className="text-[11px] text-slate-400 ml-2 whitespace-nowrap">{cite}</span>;
 };
@@ -313,6 +309,7 @@ const StepBody = ({ step }: { step: OrdoStep }) => {
                 <Speaker name={step.speaker} />
                 <Line text={body} lang={step.language} />
                 <Lang lang={step.language} />
+                <Cite item={step} />
                 {step.voiced === "secret" && (
                     <span className="text-[10px] text-slate-400 ml-1">[тайно]</span>
                 )}
