@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { calculateTipikonReadings, displacedForefathersWeek, getTipikonMemoryReadings, tipikonRegularWeeks } from "./tipikonReadings";
+import { calculateTipikonReadings, displacedForefathersWeek, getTipikonMemoryReadings, tipikonRegularWeeks, type ReadingAssignment } from "./tipikonReadings";
 import { parseCivilDate } from "@/lib/menology";
 import { SIGN } from "@/types/dto/days";
+import snapshot from "@/data/bible/tipikon-readings.json";
 import { computeLectionaryYear } from "@/utils/lectionaryCycle";
 
 const jdn = (date: string) => parseCivilDate(date)!;
@@ -170,7 +171,12 @@ test("Навечерия берут зачала будничной литург
     assert.deepEqual(numbers(theophany, "gospelLiturgy"), [9]);
     assert.deepEqual(numbers(await run("2026-01-18"), "gospelLiturgy"), [1, undefined]);
     assert.deepEqual(numbers(await run("2026-01-06"), "gospelLiturgy"), [5]);
-    assert.deepEqual(numbers(await run("2024-01-06"), "gospelLiturgy"), [72]);
+    const saturday = await run("2024-01-06");
+    assert.deepEqual(numbers(saturday, "apostleLiturgy"), [207]);
+    assert.deepEqual(numbers(saturday, "gospelLiturgy"), [53]);
+    const sunday = await run("2019-01-06");
+    assert.deepEqual(numbers(sunday, "apostleLiturgy"), [328]);
+    assert.deepEqual(numbers(sunday, "gospelLiturgy"), [1]);
 });
 
 test("Чтения трясения и Димитрия Мироточца адресуются разным памятям", async () => {
@@ -211,4 +217,102 @@ test("Знамение, Иаков и Стефан получают полные
     assert.deepEqual(numbers(sunday, "apostleLiturgy"), [undefined, 320]);
     assert.deepEqual(numbers(sunday, "gospelLiturgy"), [undefined, 54]);
     assert.deepEqual(kinds(sunday, "gospelMatins"), ["sunday"]);
+});
+
+const liturgySlots = ["apostleLiturgy", "gospelLiturgy"] as const;
+
+const memoryIds = (assignment?: ReadingAssignment) =>
+    assignment?.memories?.map(memory => memory.id) ?? (assignment?.memoryId ? [assignment.memoryId] : []);
+
+test("Сверенные пары присутствуют в карточках памятей и календаре", async () => {
+    const cases = [
+        ["2025-02-25", "mineya-02-12-3", 335, 24],
+        ["2026-07-01", "mineya-06-18-2", 29, 52],
+        ["2026-07-18", "mineya-07-05-1", 213, 24],
+        ["2026-07-18", "mineya-07-05-2", 213, 24],
+        ["2026-08-14", "mineya-08-01-1-2", 330, 38],
+        ["2026-10-14", "mineya-10-01-2", 21, 51],
+        ["2026-11-24", "mineya-11-11-4", 29, 52],
+        ["2026-01-02", "mineya-12-20-1-2", 311, 41],
+    ] as const;
+    for (const [date, memory, apostle, gospel] of cases) {
+        const [, month, day] = memory.split("-");
+        const card = getTipikonMemoryReadings(memory, Number(month), Number(day));
+        const result = await run(date);
+        for (const [slot, number] of [[liturgySlots[0], apostle], [liturgySlots[1], gospel]] as const) {
+            assert.deepEqual(card.filter(reading => reading.slot === slot).map(reading => reading.pericope.number), [number], memory);
+            assert.deepEqual(result[slot]?.items?.filter(item => memoryIds(item.readingAssignment).includes(memory))
+                .map(item => item.pericope?.number), [number], date + " " + memory);
+        }
+    }
+    const combined = await run("2026-11-24");
+    for (const [slot, number, memories] of [
+        ["apostleLiturgy", 213, ["mineya-11-11-2", "mineya-11-11-3"]],
+        ["gospelLiturgy", 10, ["mineya-11-11-1", "mineya-11-11-2"]],
+    ] as const) {
+        const readings = combined[slot]?.items?.filter(item => item.pericope?.number === number);
+        assert.equal(readings?.length, 1);
+        assert.deepEqual(memoryIds(readings?.[0]?.readingAssignment), memories);
+    }
+});
+
+test("Переходящие литургийные пары идут вместе при совпадениях", async () => {
+    for (const date of ["2022-12-31", "2023-12-30", "2026-01-03"]) {
+        const readings = await run(date, {[date]: SIGN.VIGIL});
+        assert.equal(numbers(readings, "apostleLiturgy")[0], 205);
+        assert.equal(numbers(readings, "gospelLiturgy")[0], 72);
+        for (const slot of liturgySlots) {
+            assert.equal(readings[slot]?.items?.[1]?.readingAssignment?.underSameReading, true);
+        }
+    }
+    for (const date of ["2024-02-04", "2026-02-08"]) {
+        const readings = await run(date);
+        assert.deepEqual(numbers(readings, "apostleLiturgy"), [undefined, 99]);
+        assert.deepEqual(numbers(readings, "gospelLiturgy"), [undefined, 105]);
+        assert.match(readings.gospelLiturgy?.items?.[1]?.pericope?.label ?? "", /105–106$/);
+    }
+    assert.ok(!numbers(await run("2026-02-01"), "gospelLiturgy").includes(105));
+    const fathers = await run("2028-01-02");
+    assert.deepEqual(numbers(fathers, "apostleLiturgy"), [328]);
+    assert.deepEqual(numbers(fathers, "gospelLiturgy"), [1]);
+    const protection = await run("2029-10-14");
+    assert.deepEqual(numbers(protection, "apostleLiturgy"), [undefined, 320]);
+    assert.deepEqual(numbers(protection, "gospelLiturgy"), [undefined, 54]);
+});
+
+test("Годовой снимок содержит оба литургийных зачала во всех адресованных назначениях", () => {
+    type Ref = { memoryId?: string; memories?: { id: string }[]; variant?: string; requiresSelection?: boolean };
+    type Slots = Partial<Record<typeof liturgySlots[number], Ref[]>>;
+    const compare = (key: string, slots: Slots) => {
+        const assignments = liturgySlots.map(slot => new Set(slots[slot]?.flatMap(ref => {
+            const ids = ref.memories?.map(memory => memory.id) ?? (ref.memoryId ? [ref.memoryId] : []);
+            return ids.map(id => JSON.stringify([id, ref.variant ?? "", ref.requiresSelection ?? false]));
+        })));
+        assert.deepEqual(assignments[0], assignments[1], key);
+    };
+    for (const [date, slots] of Object.entries(snapshot.fixed)) compare(date, slots);
+    for (const [id, service] of Object.entries(snapshot.services)) compare(id, service.slots);
+
+    const numbered = new Map<string, Set<string>>();
+    for (const entry of Object.values(snapshot.movable)) {
+        const key = entry.rule.join(":");
+        const slots = numbered.get(key) ?? new Set<string>();
+        for (const slot of Object.keys(entry.slots)) slots.add(slot);
+        numbered.set(key, slots);
+    }
+    for (const [key, slots] of numbered) {
+        assert.equal(slots.has(liturgySlots[0]), slots.has(liturgySlots[1]), key);
+    }
+});
+
+test("В календаре за 2024–2039 годы литургийные чтения каждой выведенной памяти имеют обе части", async () => {
+    for (let day = jdn("2024-01-01"); day < jdn("2040-01-01"); day++) {
+        const readings = await calculateTipikonReadings({
+            jdn: day, ranks: new Map(), movable: regular, loadRegular: async () => regular,
+        });
+        const memories = liturgySlots.map(slot => new Set(
+            readings[slot]?.items?.flatMap(item => memoryIds(item.readingAssignment)),
+        ));
+        assert.deepEqual(memories[0], memories[1], `Юлианский день ${day}`);
+    }
 });

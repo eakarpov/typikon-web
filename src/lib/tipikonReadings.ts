@@ -11,7 +11,7 @@ import { gospelBeforeBlock, type ILectionaryYear } from "@/utils/lectionaryCycle
 const APOSTLE = TextType.APOSTLE_LITURGY;
 const GOSPEL = TextType.GOSPEL_LITURGY;
 const MATINS = TextType.GOSPEL_MATINS;
-export const TIPIKON_READINGS_REVISION = "tipikon-scripture-v7";
+export const TIPIKON_READINGS_REVISION = "tipikon-scripture-v8";
 export const TIPIKON_SCRIPTURE_SLOTS = [APOSTLE, GOSPEL, MATINS] as const;
 type Slot = typeof TIPIKON_SCRIPTURE_SLOTS[number];
 const liturgySlots = [APOSTLE, GOSPEL] as const;
@@ -21,6 +21,7 @@ const polyeleos = new Set<string>([...vigil, SIGN.POLYELEOS]);
 interface Reference {
     address: string;
     number: number;
+    numberEnd?: number;
     letter: string | null;
     half: boolean;
     title: string;
@@ -128,7 +129,7 @@ function fromReference(ref: Reference, slot: Slot): Item[] {
     const book = bibleBook(first.bookSlug)!;
     return [{pericope: {...first, number: ref.number,
         source: slot === APOSTLE ? "apostle" : "gospel",
-        label: `${book.abbr} ${ref.number}${ref.letter ?? ""}${ref.half ? " от полу" : ""}`}}];
+        label: `${book.abbr} ${ref.number}${ref.numberEnd ? `–${ref.numberEnd}` : ""}${ref.letter ?? ""}${ref.half ? " от полу" : ""}`}}];
 }
 
 export function getTipikonMemoryReadings(memoryId: string, month: number, day: number) {
@@ -149,6 +150,7 @@ function hasMemory(ref: Reference, memoryId: string) {
 function isAppointed(ref: Reference, jdn: number) {
     const wd = weekday(jdn);
     if (ref.variant === "meetingLeaveTaking") return wd === 0 && paschalOffset(jdn) <= -63;
+    if (ref.variant === "nativityEveSaturday") return wd === 6;
     if (ref.variant === "theophanyEve" || ref.variant === "nativityEveWeekday") return wd > 0 && wd < 6;
     return true;
 }
@@ -230,22 +232,29 @@ function numberedFeastReadings(jdn: number) {
     const candidates = movableReadings.filter(entry => {
         const saturday = entry.rule.startsWith("subbota");
         if (saturday !== (wd === 6)) return false;
+        if (entry.month === 12 && entry.rule === "subbota_pred") return isSaturdayBeforeNativity(jdn);
         const span = saturday && !(entry.month === 1 && entry.rule === "subbota_po") ? 6 : 7;
         return [year - 1, year, year + 1].some(anchorYear => {
             const diff = jdn - julianToJdn({year: anchorYear, month: entry.month, day: entry.day});
             if (entry.rule.endsWith("_pred")) return diff >= -span && diff < 0;
             if (entry.rule === "sunday_in") return diff >= 0 && diff <= 6;
+            if (entry.rule === "sunday_near") return Math.abs(diff) <= 3;
             return diff > 0 && diff <= span;
         });
     });
     return candidates;
 }
 
+function isSaturdayBeforeNativity(jdn: number) {
+    const {month, day} = jdnToJulian(jdn);
+    return weekday(jdn) === 6 && month === 12 && day >= 17 && day <= 23;
+}
+
 function replacesRegular(jdn: number, rank?: DayRank) {
     const offset = paschalOffset(jdn);
     if (movablePriority(offset)) return false;
     const key = fixedKey(jdn);
-    if (key === "11-27") return false;
+    if (key === "11-27" || isSaturdayBeforeNativity(jdn)) return false;
     return lordFeasts.has(key) || (weekday(jdn) !== 0
         && (key === INDICTION || majorWeekdays.has(key) || vigil.has(rank?.sign ?? "")));
 }
@@ -379,10 +388,23 @@ export async function calculateTipikonReadings(input: {
         // supply a missing appointment where the printed index has none.
         const refs = (printed.length ? printed : individual)
             .filter(ref => (memoryId ? hasMemory(ref, memoryId) : !ref.requiresSelection) && isAppointed(ref, jdn));
-        const seen = new Set<string>();
-        const items = refs.flatMap(ref => {
-            if (seen.has(ref.address)) return [];
-            seen.add(ref.address);
+        const unique = new Map<string, Reference>();
+        for (const ref of refs) {
+            const previous = unique.get(ref.address);
+            if (!previous) {
+                unique.set(ref.address, ref);
+            } else if (slot !== MATINS && !memoryId) {
+                const memoriesOf = (entry: Reference) => entry.memories
+                    ?? (entry.memoryId ? [{id: entry.memoryId, title: entry.title}] : []);
+                const memories = [...new Map([...memoriesOf(previous), ...memoriesOf(ref)]
+                    .map(memory => [memory.id, memory])).values()];
+                if (memories.length > 1) {
+                    unique.set(ref.address, {...previous, memoryId: undefined, memories,
+                        title: memories.map(memory => memory.title).join(" / ")});
+                }
+            }
+        }
+        const items = [...unique.values()].flatMap(ref => {
             const indiction = key === INDICTION && (slot === APOSTLE ? ref.number === 282 : ref.number === 13);
             return withAssignment(fromReference(ref, slot), {
                 kind: lord || ref.variant || ["02-02", "03-25"].includes(sourceKey) || indiction ? "feast" : "saint", date: civilAt(origin),
@@ -421,14 +443,15 @@ export async function calculateTipikonReadings(input: {
         const saintFirst = weekday(jdn) === 6 && (offset < -70 || offset > 56);
         const specialRows = numbered.flatMap(entry => (entry.slots[slot] ?? []).flatMap(ref =>
             withAssignment(fromReference(ref, slot), {kind: "feast", date, title: ref.title,
-                sourceUrl: entry.month === 1 || entry.month === 12 ? CHAPTER_48 : ref.source ?? CHAPTER_48})));
-        const council = numbered.some(entry => entry.month === 7 || entry.month === 10);
+                sourceUrl: entry.rule !== "sunday_near" && (entry.month === 1 || entry.month === 12) ? CHAPTER_48 : ref.source ?? CHAPTER_48})));
+        const council = numbered.some(entry => entry.month === 7 || entry.month === 10 || entry.rule === "sunday_near");
         const elevation = numbered.some(entry => entry.month === 9);
         // Гл. 48: при особом чтении Воздвиженского окна оно идёт первым.
         // В субботу пред ним ряд присоединяется под зачало. В Неделю по
         // Воздвижении читается святому, а если собственного нет — ряд.
         const elevationBefore = numbered.some(entry => entry.month === 9 && entry.rule.endsWith("_pred"));
-        const includeRow = !displaced && (!specialRows.length || council
+        const beforeNativity = isSaturdayBeforeNativity(jdn) && specialRows.length > 0;
+        const includeRow = !displaced && (!specialRows.length || council || beforeNativity
             || (elevation && (elevationBefore || !saint.length)));
         const row = includeRow ? [...regular, ...carried] : [];
         let items: Item[] = forefathers && specialRows.length
@@ -439,8 +462,18 @@ export async function calculateTipikonReadings(input: {
             : saintFirst ? [...saint, ...row, ...specialRows] : [...row, ...specialRows, ...saint];
         const afterNativity = numbered.some(entry => entry.month === 12 && entry.rule === "nedelya_po");
         if (afterNativity && ["12-26", "12-31"].includes(key)) items = specialRows;
+        if (beforeNativity) {
+            items = [...specialRows, ...withAssignment(regular, {kind: "regular", date, underSameReading: true}), ...carried, ...saint];
+        }
+        // Гл. 48: в воскресное соединение с Покровом зачала Анании снимаются.
+        if (key === "10-01" && sunday) {
+            items = [...regular, ...saint.filter(item => item.readingAssignment?.memoryId === "mineya-10-01-1")];
+        }
+        if (key === "12-20" && numbered.some(entry => entry.month === 12 && entry.rule === "nedelya_pred")) {
+            items = specialRows;
+        }
         if (key === "01-01" && !sunday && weekday(jdn) === 6 && specialRows.length) items = [...saint, ...specialRows];
-        if (key === "12-24" && weekday(jdn) > 0 && weekday(jdn) < 6) items = saint;
+        if (key === "12-24") items = sunday ? specialRows : saint;
         if (key === "01-05" && (sunday || weekday(jdn) === 6) && specialRows.length) items = [...specialRows, ...regular];
         if (key === "01-05" && weekday(jdn) > 0 && weekday(jdn) < 6) items = saint;
         if (key === "10-26" && sunday) {

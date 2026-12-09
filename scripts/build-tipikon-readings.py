@@ -172,10 +172,12 @@ def memory_review(fixed, labels, dates):
                 continue
             if len(memories) == 1:
                 row["memoryId"] = memories[0]
-                row["title"] = decision.get("title", labels[memories[0]])
+                row["title"] = labels[memories[0]]
             else:
                 row.pop("memoryId", None)
                 row["memories"] = [{"id": memory, "title": labels[memory]} for memory in memories]
+            if "title" in decision:
+                row["title"] = decision["title"]
             if entry["basis"] == "typikon":
                 row["source"] = tipikon_day_source(month, day)
             if entry.get("source"):
@@ -302,24 +304,60 @@ def build(db, rules_source):
             raise ValueError("2 Timothy 292 did not resolve")
         october.append(dict(row, memoryId=memory))
 
-    # The Sobornik preserves one half of each pair. Chapter 48, November
-    # 27 and 28, gives both halves under the corresponding saint.
-    for key, memory, slot, book, scripture, number, address in (
-        ("11-27", "mineya-11-27-2", "apostleLiturgy", "apostol", "Ко ефесеем", 233,
-         "bible:efesyanam.6.10-17"),
-        ("11-28", "mineya-11-28-1", "gospelLiturgy", "evangelie", "Матфея", 37,
-         "bible:matfeya.10.23-31"),
+    # Зачала, которые Соборник опустил в статьях с несколькими памятями.
+    # Число, начало и адрес сверены по соответствующему дню главы 48.
+    for memory, slot, scripture, number, half, address in (
+        ("mineya-02-12-3", "apostleLiturgy", "ко евреем", 335, False, "bible:evreyam.13.17-21"),
+        ("mineya-06-18-2", "apostleLiturgy", "Деяний", 29, False, "bible:deyaniya.12.1-11"),
+        ("mineya-08-01-1-2", "apostleLiturgy", "ко евреем", 330, False, "bible:evreyam.11.33-12.2"),
+        ("mineya-10-01-2", "apostleLiturgy", "Деяний", 21, True, "bible:deyaniya.9.10-19"),
+        ("mineya-11-27-2", "apostleLiturgy", "ко ефесеем", 233, False, "bible:efesyanam.6.10-17"),
+        ("mineya-11-28-1", "gospelLiturgy", "Матфея", 37, False, "bible:matfeya.10.23-31"),
+        ("mineya-12-20-1-2", "gospelLiturgy", "Марка", 41, False, "bible:marka.9.33-41"),
     ):
-        month, day = map(int, key.split("-"))
-        if memory_dates.get(memory) != (month, day):
-            raise ValueError(f"{memory} is outside {key}")
-        row = reading(book, scripture, number, None, False, None, memory_labels[memory],
-                      tipikon_day_source(month, day), address)
+        month, day = memory_dates[memory]
+        key = f"{month:02}-{day:02}"
+        assert memory.startswith(f"mineya-{key}-"), memory
+        book = "apostol" if slot == "apostleLiturgy" else "evangelie"
+        row = reading(book, scripture, number, None, half, None,
+                      memory_labels[memory], tipikon_day_source(month, day), address)
         if not row or row["address"] != address:
             raise ValueError(f"{key}: {book} {scripture} {number} did not resolve to {address}")
         refs = fixed[key].setdefault(slot, [])
         if not any(r["address"] == address and r.get("memoryId") == memory for r in refs):
             refs.append(dict(row, memoryId=memory))
+
+    # Субботнее навечерие: Соборник ставит Гал. 207 и Мф. 53 на
+    # литургию, а главная рубрика Типикона оставляет ту же пару на вечерне.
+    memory = "mineya-12-24-1"
+    for slot, book, scripture, number, address in (
+        ("apostleLiturgy", "apostol", "к галатом", 207, "bible:galatam.3.15-22"),
+        ("gospelLiturgy", "evangelie", "Матфея", 53, "bible:matfeya.13.31-36"),
+    ):
+        source = "https://liturgikon.com/bu/2024-01-06"
+        row = reading(book, scripture, number, None, False, None, memory_labels[memory], source, address)
+        assert row and row["address"] == address
+        fixed["12-24"][slot].append(dict(row, memoryId=memory, variant="nativityEveSaturday"))
+
+    # Гл. 48, 18 декабря: Гал. 205 вместе с Лк. 72.
+    nativity_saturday = next(entry for entry in movable.values() if tuple(entry["rule"]) == ("subbota_pred", 12, 25))
+    row = reading("apostol", "к галатом", 205, None, False, None,
+                  "Суббота пред Рождеством Христовым", tipikon_day_source(12, 18), "bible:galatam.3.8-12")
+    assert row and row["address"] == "bible:galatam.3.8-12"
+    nativity_saturday["slots"].setdefault("apostleLiturgy", [row])
+
+    # Это дополнение к Соборнику, отсутствующее в историческом тексте главы 48.
+    # Дата по определению 2013 года, зачала по утверждённому последованию.
+    martyrs = movable["Неделя от 23-го месяца сего,"]
+    martyrs["rule"] = ("sunday_near", 1, 25)
+    title = "Собор новомучеников и исповедников Церкви Русской"
+    source = "https://patriarchia.ru/bu/2025-02-09"
+    row = reading("apostol", "к римляном", 99, None, False, None,
+                  title, source, "bible:rimlyanam.8.28-39")
+    assert row and row["address"] == "bible:rimlyanam.8.28-39"
+    martyrs["slots"]["apostleLiturgy"] = [row]
+    gospel, = martyrs["slots"]["gospelLiturgy"]
+    gospel.update(title=title, source=source, numberEnd=106, address="bible:luki.21.8-19")
 
     unlinked = {
         key: sorted(titles) for key, slots in fixed.items()
@@ -343,6 +381,14 @@ def build(db, rules_source):
                     row["memoryId"] = memory
                     service = services.setdefault(memory, dict(month=month, day=day, title=title, slots={}))
                     service["slots"].setdefault(positions[position], []).append(row)
+
+    # В Минее прямое «Апостол Деяний» без предлога пропущено в снимке SQLite.
+    stephen = services["mineya-11-11-4"]
+    row = reading("apostol", "Деяний", 29, None, False, None, stephen["title"],
+                  "https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/mineja-nojabr/11_4",
+                  "bible:deyaniya.12.1-11")
+    assert row and row["address"] == "bible:deyaniya.12.1-11"
+    stephen["slots"].setdefault("apostleLiturgy", [dict(row, memoryId="mineya-11-11-4")])
 
     regular = {}
     for week, weekday, book, scripture, number, letter, half, end, source in db.execute("""
