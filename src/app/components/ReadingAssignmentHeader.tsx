@@ -3,6 +3,18 @@ import React from "react";
 import Link from "next/link";
 import { BookOpenIcon } from "@heroicons/react/24/outline";
 import { readingStatia } from "@/lib/readingParts";
+import type { ReadingAssignment } from "@/lib/tipikonReadings";
+import { readingAssignmentLabel } from "@/utils/readingAssignment";
+
+export function ReadingMemoryLinks({assignment}: {assignment: ReadingAssignment}) {
+    const href = (id: string) => `/memories/${encodeURIComponent(id)}#scripture`;
+    const label = readingAssignmentLabel(assignment);
+    if (assignment.memoryId) return <Link className="underline" href={href(assignment.memoryId)}>{label}</Link>;
+    if (!assignment.memories?.length) return label;
+    return <>Общее чтение{assignment.memories.map(memory => <React.Fragment key={memory.id}>
+        {" · "}<Link className="underline" href={href(memory.id)}>{memory.title}</Link>
+    </React.Fragment>)}</>;
+}
 
 export function ReadingAssignmentNote({ cite, title }: { cite?: string; title: string }) {
     if (!cite?.trim()) return null;

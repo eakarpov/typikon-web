@@ -7,12 +7,14 @@ import type { OrdoTextResult } from "@/lib/ordoWeb";
 import { followQuery, useWebQuery } from "@/lib/webQuery";
 import { civilLabel } from "./params";
 import ServiceLoader from "./ServiceLoader";
+import ContentToday from "@/app/ContentToday";
+import { DEFAULT_USTAV } from "@/lib/menology";
 
 const PART_CLOCK = { noch: 0, utro: 1, den: 2, vecher: 3 };
 
-export default function ServicesBlock({ variant, query, rules, defaultView, razdelno }: {
+export default function ServicesBlock({ variant, query, rules, defaultView, razdelno, ustav }: {
     variant?: OrdoVariant; query: URLSearchParams; rules?: OrdoViewRules;
-    defaultView: string; razdelno: boolean;
+    defaultView: string; razdelno: boolean; ustav: string;
 }) {
     const params = useSearchParams() ?? new URLSearchParams();
     const slots = [...(variant?.stoyaniya ?? [])]
@@ -39,6 +41,11 @@ export default function ServicesBlock({ variant, query, rules, defaultView, razd
 
     const result = useWebQuery<OrdoTextResult>(rules && activeService ? `/api/ordo/web/service?${textQuery}` : null, undefined, 6);
     if (!activeService) return null;
+    const date = query.get("date");
+    const showMatinsReadings = ustav === DEFAULT_USTAV && date
+        && (activeService.key === "matins" || activeService.key === "vsenoshchnoe")
+        && variant?.key === "ustavny"
+        && !["memories", "perenos", "prestoly", "service_sign"].some(key => query.has(key));
     return <>
         <nav aria-label="Службы суточного круга">
             {slots.map(slot => <section key={slot.key} className="mt-4">
@@ -64,6 +71,12 @@ export default function ServicesBlock({ variant, query, rules, defaultView, razd
         {activeService && <section id="service-text" className="mt-4" aria-label={activeService.label} aria-busy={result.pending}>
             <QueryStatus {...result} label={`Загрузка службы «${activeService.label}»…`} />
             {result.data && rules && <ServiceLoader data={result.data.service} rules={rules} defaultView={defaultView} />}
+            {showMatinsReadings && (
+                <section className="my-4 space-y-2 border-l pl-3 font-serif text-sm">
+                    <h2 className="font-bold">Положенные чтения утрени</h2>
+                    <ContentToday key={date} matinsOnly dayContext={{date, ustav}} />
+                </section>
+            )}
             <div className="my-2 flex flex-wrap gap-3 text-sm">
                 <a className="underline" href={`/companion?${textQuery}`}>Понять эту службу</a>
                 <a download className="underline" href={`/api/ordo/package?${textQuery}`}>Скачать службу (.ordo)</a>

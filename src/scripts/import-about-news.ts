@@ -58,6 +58,14 @@ interface Release {
 
 const RELEASES: Release[] = [
     {
+        version: "6.9",
+        date: "2026-12-09",
+        publishNow: true,
+        text: readFileSync(join(process.cwd(), "docs/release-6.9-news.md"), "utf8").trim()
+            .replace(/^# [^\n]+\n+/, ""),
+        items: [],
+    },
+    {
         version: "6.8",
         date: "2026-12-07",
         publishNow: true,

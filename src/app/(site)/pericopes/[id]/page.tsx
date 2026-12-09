@@ -9,6 +9,7 @@ import DayPartReading from "@/app/components/DayPartReading";
 import { TextType } from "@/utils/texts";
 import { getPublicPericopes, pericopeBookName, pericopeRangeHref, pericopeRangeLabel } from "@/lib/publicPericopes";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { chineseNtMarkers, matchingMarkerParts, printedMarkerHref } from "@/lib/bible/chineseNtMarkers";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +37,8 @@ export default async function Pericope({ params }: { params: { id: string } }) {
     if (!row) notFound();
     const language = cookies().get(BIBLE_LANGUAGE_COOKIE)?.value || DEFAULT_BIBLE_LANGUAGE;
     const resolved = await resolvePericopeVersesWithFallback(db, row, language);
+    const printed = chineseNtMarkers(row.bookSlug).filter(mark =>
+        mark.number === row.number && matchingMarkerParts(mark, row.ranges ?? []).length > 0);
     // Pass only serializable reading data to the client renderer.
     const pericope = { id: row._id.toString(), label: row.label, bookSlug: row.bookSlug, ranges: row.ranges,
         source: row.source, ...resolved };
@@ -44,6 +47,11 @@ export default async function Pericope({ params }: { params: { id: string } }) {
         <h1 className="font-bold text-xl">{row.label}</h1>
         <nav aria-label="Границы зачала">{(row.ranges ?? []).map((range: any, i: number) =>
             <Link key={i} className="underline mr-3 inline-block py-2" href={pericopeRangeHref(row.bookSlug, range, resolved?.editionCode ?? undefined)}>{pericopeRangeLabel(range)}</Link>)}</nav>
+        {printed.length > 0 && <nav aria-label="Печатные метки китайского издания">
+            {printed.map(mark => <Link className="underline mr-3 inline-block py-2" key={mark.occurrence} href={printedMarkerHref(mark)}>
+                Китайское издание 1910 · {mark.chapter}:{mark.verse}
+            </Link>)}
+        </nav>}
         <DayPartReading readingOnly valueName={row.source === "gospel" ? TextType.GOSPEL_LITURGY : TextType.APOSTLE_LITURGY} value={{ items: [{ pericope }] }} />
     </main>;
 }

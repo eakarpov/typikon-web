@@ -7,6 +7,7 @@ import { MONTH_OF } from "@/utils/chantLabels";
 import { DAY_KEYS, TEXT_KEYS, pickQuery, type OrdoDayResult, type OrdoReference } from "@/lib/ordoWeb";
 import { UKAZANIYA, viewChoices } from "@/lib/ordoView";
 import { useWebQuery } from "@/lib/webQuery";
+import { dayReturnHref } from "@/utils/dayLinks";
 import { civilLabel, dateOf } from "./params";
 import Calendar from "./Calendar";
 import Controls from "./Controls";
@@ -25,6 +26,7 @@ export default function DayReader({ initialDate }: { initialDate: string }) {
     const day = result.data?.day;
     const options = reference.data?.options;
     const ustav = params.get("ustav") || options?.ustavy[0]?.ustav || "";
+    const back = params.has("day") ? dayReturnHref(date, ustav) : null;
     const lang = params.get("lang") || options?.languages[0]?.key || "";
     const inferredRubric = options?.rubricLangByText[params.get("lang") ?? ""] ?? options?.rubricLangDefault;
     const rubricLang = options?.rubricLanguages.find(item => item.key === params.get("rubric_lang"))?.key
@@ -53,6 +55,7 @@ export default function DayReader({ initialDate }: { initialDate: string }) {
         </aside>
 
         <div className="min-w-0 flex-1">
+            {back && <Link className="font-serif text-sm underline" href={back}>К выбранному дню</Link>}
             <PackageMode>
                 <div className="mb-4 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-slate-700" role="note">
                     Сборка последования ещё проверяется. Сверяйте порядок и тексты с богослужебными книгами.
@@ -72,7 +75,7 @@ export default function DayReader({ initialDate }: { initialDate: string }) {
                     {!variant && <p>Уставу нечего предложить на этот день.</p>}
                 </>}
                 <ServicesBlock variant={variant} query={textQuery} rules={reference.data?.rules}
-                    defaultView={defaultView} razdelno={razdelno} />
+                    defaultView={defaultView} razdelno={razdelno} ustav={ustav} />
             </PackageMode>
         </div>
     </div>;

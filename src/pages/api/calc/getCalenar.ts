@@ -3,7 +3,7 @@ import {aggregationTextWithBook, getAggregationAddField} from "@/utils/database"
 import {TextType} from "@/utils/texts";
 import {reportError} from "@/lib/reportError";
 
-export const getCalendarItem = async (date: Date) => {
+export const getCalendarItem = async (month: number, day: number) => {
     try {
         const client = await clientPromise;
         const db = client.db("typikon");
@@ -18,7 +18,7 @@ export const getCalendarItem = async (date: Date) => {
                     pipeline: [
                         {
                             $match: {
-                                value: date.getMonth() + 1,
+                                value: month,
                             },
                         },
                     ],
@@ -38,7 +38,7 @@ export const getCalendarItem = async (date: Date) => {
         const days = await db
             .collection("days")
             .aggregate([
-                { $match: { monthIndex: date.getDate() } },
+                { $match: { monthIndex: day } },
                 {
                     $addFields: {
                         id: { $toString: "$_id" }

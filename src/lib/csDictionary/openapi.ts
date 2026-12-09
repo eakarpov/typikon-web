@@ -1,5 +1,7 @@
 import {installDictionaryProfiles} from './profileOpenapi';
+import { csExtraPaths } from './extraOpenapi';
 export const csPaths = {
+  ...csExtraPaths,
   "/api/v2/cs/search": {
     "get": {
       "summary": "Поиск словоформ и русских эквивалентов",

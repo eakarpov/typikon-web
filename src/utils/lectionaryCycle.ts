@@ -129,7 +129,7 @@ const oldStyleToNewStyle = (year: number, month: number, day: number): Date =>
     addDays(new Date(year, month - 1, day), OLD_STYLE_OFFSET_DAYS);
 
 /** Евангельская седмица до крещенского блока: счёт со сдвигом Лукина ряда. */
-const gospelBeforeBlock = (count: number, elevationWeekNumber: number): number => {
+export const gospelBeforeBlock = (count: number, elevationWeekNumber: number): number => {
     if (count <= Math.min(elevationWeekNumber, NO_SHIFT_ELEVATION_WEEK)) return count;
     if (count <= elevationWeekNumber) {
         // Отступка: седмицы 18…S читают Матфея, кончая 11-й седмицей.

@@ -59,13 +59,13 @@ const fetchOk = async (url: URL, timeoutMs: number, signal?: AbortSignal): Promi
 const transferParam = (t: OrdoTransfer): [string, string] =>
     ["add_memory", t.primary ? `${t.memoryId}:primary` : t.memoryId];
 
-const request = async (query: OrdoDayPackageQuery, signal?: AbortSignal): Promise<Asked<OrdoDayPackage>> => {
+const request = async (query: OrdoDayPackageQuery, signal?: AbortSignal, bodies: "internal" | "free" = "internal"): Promise<Asked<OrdoDayPackage>> => {
     const root = base();
     if (!root) return { data: null, error: "служба устава не настроена (ORDO_SERVICE_URL)", version: null };
 
     const url = new URL("/package", root);
     url.searchParams.set("date", query.date);
-    url.searchParams.set("bodies", "internal");
+    url.searchParams.set("bodies", bodies);
     for (const [k, v] of Object.entries({
         ustav: query.ustav, variant: query.variant, lang: query.lang, service: query.service, part: query.part,
         rubric_lang: query.rubricLang, parallel: query.parallel, psalms: query.psalms, service_sign:query.serviceSign,
@@ -171,8 +171,8 @@ export const ordoManualPackage = async (query: OrdoManualQuery, signal?: AbortSi
 };
 
 /** Суточный круг дня одним пакетом: службы с телами и указаниями, без подачи. */
-export const ordoDayPackage = (query: OrdoDayPackageQuery, signal?: AbortSignal): Promise<Asked<OrdoDayPackage>> =>
-    request(query, signal);
+export const ordoDayPackage = (query: OrdoDayPackageQuery, signal?: AbortSignal, bodies?: "internal" | "free"): Promise<Asked<OrdoDayPackage>> =>
+    request(query, signal, bodies);
 
 /** Публичный контракт /api/v2/ordo/services — из разобранного пакета.
  *  Форма ответа прежняя (OrdoSutki), источник теперь один с просмотрщиком:

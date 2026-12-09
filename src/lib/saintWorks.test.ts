@@ -66,3 +66,35 @@ test('web can request full troparion and kontakion without changing the default 
         assert.equal(saintWorks(db,['a'],[]).items.find(w=>w.genre==='troparion')?.text,undefined);
     }finally{db.close();}
 });
+
+test('Synclitike and the martyrs share the Forefeast without sharing each other’s chants', () => {
+    const db = corpus();
+    try {
+        db.exec(`
+            INSERT INTO memories VALUES
+                ('mineya-01-05-1', 'Предпразднство', 'menaion', 1, 5, NULL),
+                ('mineya-01-05-1-2', 'Феопемпт и Феона', 'menaion', 1, 5, '8804'),
+                ('mineya-01-05-1-3', 'Синклитикия', 'menaion', 1, 5, '2796');
+            INSERT INTO groups VALUES
+                (11,'mineya-01-05-1','cu_gr',4,'vespers','Тропарь'),
+                (12,'mineya-01-05-1-2','cu_gr',1,'matins','Седален мучеников'),
+                (13,'mineya-01-05-1-3','cu_gr',5,'matins','Седален преподобной');
+            INSERT INTO content_items VALUES
+                (11,11,NULL,'troparion','cu_gr','Предпразднства',NULL,NULL,1,NULL,NULL),
+                (12,12,NULL,'sedalen','cu_gr','Мученикам',NULL,NULL,1,NULL,NULL),
+                (13,13,NULL,'sedalen','cu_gr','Преподобной',NULL,NULL,1,NULL,NULL);
+            UPDATE content_items SET marker='bogorodicen' WHERE item_id=4;
+        `);
+        const synclitike = saintWorks(db, [], ['2796']);
+        assert.deepEqual(synclitike.memoryIds, ['mineya-01-05-1-3']);
+        assert.deepEqual(synclitike.items.map(work => work.title), ['Синклитикия', 'Предпразднство']);
+        assert.match(synclitike.items[0].subtitle ?? '', /Песнопения памяти/);
+        assert.match(synclitike.items[1].subtitle ?? '', /Общие тексты службы дня/);
+        const martyrs = saintWorks(db, [], ['8804']).items;
+        assert.deepEqual(martyrs.map(work => work.title), ['Феопемпт и Феона', 'Предпразднство']);
+        assert.match(martyrs[0].subtitle ?? '', /совместной памяти/);
+        assert.match(saintWorks(db, [], ['7974']).items.find(work => work.id === '4')?.subtitle ?? '', /Общие тексты службы дня.*богородичен/);
+    } finally {
+        db.close();
+    }
+});

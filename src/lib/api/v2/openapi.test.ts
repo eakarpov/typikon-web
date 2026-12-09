@@ -150,9 +150,21 @@ test("всякая ручка v2 описана в схеме", () => {
     const shape = (route: string) => route.replace(/\{[^}]*}/g, "{}");
     const documented = new Set(Object.keys(document.paths).map(shape));
     // Корень описания сам себя не описывает, и это не пропуск.
+    // The reader dispatcher serves concrete operations documented in its two
+    // contracts. An arbitrary segment is not a public operation.
+    const readerPrefix = "/api/v2/study/reader/v1";
+    for (const [verb, suffix] of [
+        ["get", "/openapi"], ["get", "/capabilities"], ["get", "/catalog"],
+        ["get", "/passport/{sourceId}"], ["get", "/search"],
+        ["post", "/resolve"], ["post", "/read"], ["post", "/lookup"],
+        ["get", "/index/capabilities"], ["get", "/index/search"], ["get", "/index/occurrences"],
+    ]) {
+        const key = Object.keys(document.paths).find(path => shape(path) === shape(readerPrefix + suffix));
+        assert.ok(key && document.paths[key][verb], `${verb} ${readerPrefix}${suffix}`);
+    }
     const undocumented = routes
         .filter((route) => !documented.has(shape(route)))
-        .filter((route) => !["/api/v2", "/api/v2/openapi.json"].includes(route));
+        .filter((route) => !["/api/v2", "/api/v2/openapi.json", readerPrefix + "/{path}"].includes(route));
 
     assert.deepEqual(undocumented, []);
 });

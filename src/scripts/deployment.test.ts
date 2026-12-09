@@ -26,6 +26,8 @@ function fixture(t: { after: (fn: () => void) => void }) {
     write(join(source, "package.json"), '{}');
     write(join(source, "app.txt"), 'new');
     write(join(source, "fixture-next.cjs"), nextStub);
+    write(join(source, "scripts/preserve-reader-publication.mjs"),
+        readFileSync(resolve("scripts/preserve-reader-publication.mjs"), "utf8"));
     git("add", ".");
     git("-c", "commit.gpgsign=false", "-c", "user.name=Deployment Test", "-c", "user.email=test@example.invalid", "commit", "-m", "fixture");
     git("remote", "add", "origin", source);
@@ -227,7 +229,7 @@ test("неудачный откат возвращает работавшую в
 test("клиент отката передаёт цель и работает без локального ENV_FILE и новых загрузок", t => {
     const f = fixture(t);
     const scripts = join(f.source, "scripts");
-    mkdirSync(scripts);
+    mkdirSync(scripts, { recursive: true });
     for (const name of ["release.sh", "release-target.sh", "rebuild-remote.sh"]) {
         writeFileSync(join(scripts, name), readFileSync(resolve("scripts", name)));
     }
@@ -300,7 +302,7 @@ test("пароль sudo используется и для перезапуск�
 
 test("клиент setup доставляет отдельный пароль sudo по SSH stdin без аргументов и экспорта", t => {
     const f = fixture(t);
-    mkdirSync(join(f.source, "scripts"));
+    mkdirSync(join(f.source, "scripts"), { recursive: true });
     for (const name of ["release.sh", "release-target.sh", "rebuild-remote.sh"]) {
         writeFileSync(join(f.source, "scripts", name), readFileSync(resolve("scripts", name)));
     }
@@ -327,7 +329,7 @@ exec bash -c "\${@: -1}"
 });
 
 
-test("успешная выкладка оставляет три готовых релиза и защищает current/previous", t => {
+test("успешная выкладка сохраняет локальные копии без проверенной ротации S3", t => {
     const f=fixture(t);
     const releases=join(f.deploy,"releases");
     for (const name of ["20270101-old-a","20270102-old-b","20270103-old-c"]) {
@@ -339,11 +341,12 @@ test("успешная выкладка оставляет три готовых
     const result=f.run();
     assert.equal(result.status,0,result.stderr);
     const dirs=readdirSync(releases,{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name);
-    assert.equal(dirs.length,3);
+    assert.equal(dirs.length,6);
     assert.ok(existsSync(f.current()));
     assert.equal(readlinkSync(join(f.deploy,"previous")),f.old);
     assert.ok(dirs.includes("20270103-old-c"));
-    assert.ok(!existsSync(join(releases,"20990101-failed")));
+    assert.ok(existsSync(join(releases,"20990101-failed")));
+    assert.match(result.stdout, /локальные копии сохранены/);
     assert.ok(existsSync(join(f.source,"app.txt")),"общий checkout не удаляется через ссылку");
     f.stopped();
 });

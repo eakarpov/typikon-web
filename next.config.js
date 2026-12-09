@@ -13,7 +13,10 @@ const nextConfig = {
     return config;
   },
   async redirects() {
-    return [{ source: "/opyty/kruczie", destination: "/kruczie", permanent: true }];
+    return [
+      { source: "/opyty/kruczie", destination: "/kruczie", permanent: true },
+      { source: "/memories/trop-02-05-1", destination: "/memories/mineya-02-05-theodosius", permanent: true },
+    ];
   },
   async rewrites() {
     return {
