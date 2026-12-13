@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-14",
+  "database": "typikon",
+  "source": {
+    "docx": "Православноје_исповједаније_Могила_1.docx",
+    "sha256": "f419d6748f210ce879dd5eae809ade1ab3896811cf98f433ac680413c80331a9",
+    "wordCommentsExcluded": 313,
+    "illustrationOccurrencesExcluded": 15
+  },
+  "book": {
+    "id": "ea3312db0e04a3cea923e20e",
+    "alias": "pravoslavnoe-ispovedanie-petra-mogily",
+    "category": "Учительная",
+    "language": "cu",
+    "sections": [
+      {
+        "id": "1b0aabd4fe0a37703fc3569e",
+        "alias": "pravoslavnoe-ispovedanie-petra-mogily-titul",
+        "name": "Титульный лист и вступительное извещение",
+        "footnotes": 0
+      },
+      {
+        "id": "82741172ba0ecb57ca3f4afe",
+        "alias": "pravoslavnoe-ispovedanie-petra-mogily-adrian",
+        "name": "Предисловие патриарха Адриана",
+        "footnotes": 6
+      },
+      {
+        "id": "93b59ac1f908b6dc4f01280d",
+        "alias": "pravoslavnoe-ispovedanie-petra-mogily-nektariy",
+        "name": "Предисловие патриарха Нектария",
+        "footnotes": 8
+      },
+      {
+        "id": "2fd00299f3e3024823d0c6a8",
+        "alias": "pravoslavnoe-ispovedanie-petra-mogily-parfeniy",
+        "name": "Соборное утверждение при патриархе Парфении",
+        "footnotes": 2
+      },
+      {
+        "id": "d2b51a12b9d429cdf5967869",
+        "alias": "pravoslavnoe-ispovedanie-petra-mogily-oglavlenie",
+        "name": "Оглавление издания",
+        "footnotes": 4
+      },
+      {
+        "id": "b0482273801e0c8162d99a08",
+        "alias": "pravoslavnoe-ispovedanie-petra-mogily-vvedenie",
+        "name": "Введение. Вопросы 1–3",
+        "footnotes": 7
+      },
+      {
+        "id": "515512eac7c1497f40cf5fcb",
+        "alias": "pravoslavnoe-ispovedanie-petra-mogily-vera",
+        "name": "Часть первая. О вере",
+        "footnotes": 450
+      },
+      {
+        "id": "af9926a71f6fb41c38d8c607",
+        "alias": "pravoslavnoe-ispovedanie-petra-mogily-nadezhda",
+        "name": "Часть вторая. О надежде",
+        "footnotes": 158
+      },
+      {
+        "id": "0b6f61c97e2d8d999f86d039",
+        "alias": "pravoslavnoe-ispovedanie-petra-mogily-lyubov",
+        "name": "Часть третья. О любви",
+        "footnotes": 256
+      },
+      {
+        "id": "604d37b2c0ac07c58a048767",
+        "alias": "pravoslavnoe-ispovedanie-petra-mogily-ob-ikonah",
+        "name": "Из третьего слова о святых иконах",
+        "footnotes": 68
+      },
+      {
+        "id": "401f8f6fd412725d99ddb8b6",
+        "alias": "pravoslavnoe-ispovedanie-petra-mogily-izlozhenie-very",
+        "name": "Изложение веры Григория Неокесарийского",
+        "footnotes": 10
+      },
+      {
+        "id": "fc6e2bd59e0cb9d4b0dab9a3",
+        "alias": "pravoslavnoe-ispovedanie-petra-mogily-pinaks",
+        "name": "Алфавитный указатель (Пинакс)",
+        "footnotes": 6
+      }
+    ]
+  },
+  "hagiography": {
+    "bookId": "655f0478a17467ae88787e05",
+    "texts": [
+      {
+        "id": "6b1f1e5f20e5aaf084133f28",
+        "alias": "hagiographic-zhitie-prepodobnogo-simeona-i-svyatitelya-savvy-serbskih",
+        "name": "Житие преподобного Симеона и святителя Саввы сербских"
+      },
+      {
+        "id": "6b1f1f1520e5aaf084133f29",
+        "alias": "hagiographic-skazanie-o-petre-i-fevronii-muromskih",
+        "name": "Сказание о Петре и Февронии муромских"
+      }
+    ]
+  },
+  "payloadSha256": "9e97370c8f820fc7d3b6b45bcea554170227cf1e943f793919fb40eec96f1ca6"
+}
