@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-14",
   "scope_note": "Рабочий расширяемый перечень языков православных общин, исторических переводов и направлений поиска. Наличие колонки не утверждает существования перевода каждой книги. Включены также языки древневосточных традиций для учёта источников; традиция и издание уточняются в ячейке. Изводы и графики учитываются внутри языка.",
   "stages": [
     {
@@ -710,6 +710,14 @@
     {
       "id": "chrysostom-genesis",
       "label": "Иоанн Златоуст. Беседы на Бытие"
+    },
+    {
+      "id": "pravoslavnoe-ispovedanie-petra-mogily",
+      "label": "Пётр Могила. Православное исповедание"
+    },
+    {
+      "id": "zhitiya-svyatyh",
+      "label": "Жития святых"
     }
   ],
   "cells": [
@@ -9463,6 +9471,82 @@
         "../typikon-web/docs/release-6.9-chinese-nt.md"
       ],
       "updated_at": "2026-12-08"
+    },
+    {
+      "book": "pravoslavnoe-ispovedanie-petra-mogily",
+      "language": "cu",
+      "edition": "Церковнославянский текст из DOCX владельца",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "done",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "На сайте опубликованы 12 разделов, включая три части, предисловия, приложения и указатель. К исходному DOCX сверены состав разделов и все 975 сносок. Сверка с печатным экземпляром и межъязыковые связи не проводились. Иллюстрации и рецензентские комментарии Word в текстовый корпус не входят."
+      },
+      "evidence": [
+        "../typikon-su/Православноје_исповједаније_Могила_1.docx",
+        "../typikon-web/docs/audits/books-publication-2026-12-14-mohyla-lives.json",
+        "https://www.typikon.info/library/pravoslavnoe-ispovedanie-petra-mogily"
+      ],
+      "updated_at": "2026-12-14",
+      "alias": "pravoslavnoe-ispovedanie-petra-mogily"
+    },
+    {
+      "book": "zhitiya-svyatyh",
+      "language": "cu",
+      "edition": "Житие преподобного Симеона и святителя Саввы сербских",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "done",
+        "pending",
+        "done",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Церковнославянский текст перенесён из локальной MongoDB и опубликован в сборнике «Жития святых». Доступность страницы проверена. Печатный источник, полнота и межъязыковые связи не проверялись."
+      },
+      "evidence": [
+        "../typikon-web/docs/audits/books-publication-2026-12-14-mohyla-lives.json",
+        "https://www.typikon.info/reading/hagiographic-zhitie-prepodobnogo-simeona-i-svyatitelya-savvy-serbskih"
+      ],
+      "updated_at": "2026-12-14",
+      "alias": "hagiographic-zhitie-prepodobnogo-simeona-i-svyatitelya-savvy-serbskih"
+    },
+    {
+      "book": "zhitiya-svyatyh",
+      "language": "cu",
+      "edition": "Сказание о Петре и Февронии муромских",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "done",
+        "pending",
+        "done",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Церковнославянский текст перенесён из локальной MongoDB и опубликован в сборнике «Жития святых». Доступность страницы проверена. Печатный источник, полнота и межъязыковые связи не проверялись."
+      },
+      "evidence": [
+        "../typikon-web/docs/audits/books-publication-2026-12-14-mohyla-lives.json",
+        "https://www.typikon.info/reading/hagiographic-skazanie-o-petre-i-fevronii-muromskih"
+      ],
+      "updated_at": "2026-12-14",
+      "alias": "hagiographic-skazanie-o-petre-i-fevronii-muromskih"
     }
   ],
   "references": [

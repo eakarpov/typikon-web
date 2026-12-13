@@ -102,5 +102,13 @@
       }
     ]
   },
-  "payloadSha256": "9e97370c8f820fc7d3b6b45bcea554170227cf1e943f793919fb40eec96f1ca6"
+  "payloadSha256": "9e97370c8f820fc7d3b6b45bcea554170227cf1e943f793919fb40eec96f1ca6",
+  "verification": {
+    "server": "MongoDB readback matched the uploaded book, 12 sections, 975 footnotes and both life texts",
+    "public": "Book contents, all 12 reading pages, all footnote anchors, and both links from Lives of Saints verified",
+    "revalidatedTags": [
+      "books",
+      "texts"
+    ]
+  }
 }
