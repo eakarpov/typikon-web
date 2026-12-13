@@ -11,12 +11,16 @@ import type { Capability } from "@/lib/rights";
 // Теперь открыта всякому, у кого есть хоть одна возможность, и показывает
 // ровно то, что ему можно. Не имеющий ни одной по-прежнему не видит ничего.
 
-interface Section { cap: Capability; title: string; links: [string, string][] }
+interface Section { cap: Capability; title: string; links: [string, string, Capability?][] }
 
 const SECTIONS: Section[] = [
     { cap: "dictionary.review", title: "Словарь", links: [["/admin/cs-dictionary", "Редакторская очередь"]] },
     { cap: "dictionary.release", title: "Публикации словаря", links: [["/admin/cs-dictionary", "Принятые правки"]] },
-    { cap: "commemoration.claims", title: "Поминовения", links: [["/admin/commemorators", "Священники и заявки на приём записок"], ["/admin/note-limits", "Лимит подачи имён"]] },
+    { cap: "commemoration.claims", title: "Поминовения", links: [
+        ["/admin/commemoration-notes", "Поданные записки", "commemoration.notes"],
+        ["/admin/commemorators", "Священники и заявки на приём записок"],
+        ["/admin/note-limits", "Лимит подачи имён"],
+    ] },
     {
         cap: "parish.claims",
         title: "Приходы",
@@ -90,7 +94,9 @@ const Admin = async () => {
 
     const { userId, caps } = await viewer();
     const dev = process.env.NODE_ENV === "development";
-    const mine = SECTIONS.filter(s => dev || caps.has(s.cap));
+    const mine = SECTIONS.map(s => ({
+        ...s, links: s.links.filter(([, , cap]) => dev || caps.has(cap ?? s.cap)),
+    })).filter(s => s.links.length);
 
     if (!dev && !userId) return <div className="p-4">Войдите</div>;
     if (!mine.length) return <div className="p-4">Нет доступа</div>;

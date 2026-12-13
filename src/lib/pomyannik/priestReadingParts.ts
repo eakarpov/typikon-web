@@ -23,12 +23,24 @@ export function pendingView(note: any) {
         namesCount:phases.reduce((n,p)=>n+counts[p]!,0)};
 }
 export function hydrateEntry(entry: Reservation, note: any): Reservation {
-    if (entry.parts) return {...entry,sourceNoteId:sourceId(entry)};
+    if (entry.parts) return applyAdminRead({...entry,sourceNoteId:sourceId(entry)},note);
     const parts: Reservation['parts'] = {};
     const counts = noteCounts(note);
-    for (const phase of READING_PHASES) if (counts[phase] && (entry.readAt || !notePartReadAt(note,phase)))
+    for (const phase of READING_PHASES) if (counts[phase] && (entry.readAt ||
+        !(note.readByAdmin ? note.readParts?.[phase] : notePartReadAt(note,phase))))
         parts[phase]={namesCount:counts[phase]!,readAt:entry.readAt};
-    return {...entry,sourceNoteId:sourceId(entry),parts};
+    return applyAdminRead({...entry,sourceNoteId:sourceId(entry),parts},note);
+}
+// The admin write is atomic on the original note. It also covers reservations
+// created by an allocator that was already running when the note was marked.
+function applyAdminRead(entry: Reservation, note: any): Reservation {
+    if (!note.readByAdmin || !note.readAt || entry.readAt) return entry;
+    const parts = {...entry.parts};
+    for (const phase of READING_PHASES) {
+        const part = parts[phase];
+        if (part && !part.readAt) parts[phase] = {...part,readAt:note.readParts?.[phase] ?? note.readAt};
+    }
+    return {...entry,parts:entry.parts ? parts : undefined,readAt:note.readAt};
 }
 export const unreadPart = (entry: Reservation, phase: ReadingPhase) => !!entry.parts?.[phase] && !entry.parts[phase]!.readAt;
 export const partsReadAt = (parts: Reservation['parts']) => {
@@ -87,6 +99,8 @@ export function archiveReadEntry(entry: Reservation, slotId: string): Reservatio
 
 export async function readableEntries(db: Db, slot: ServiceSlot): Promise<Reservation[]> {
     const ids=[...new Set(slot.entries.map(sourceId))].filter(id=>/^[a-f0-9]{24}$/i.test(id));
-    const notes=await db.collection('zapiski').find({_id:{$in:ids.map(id=>new ObjectId(id))},sweptAt:null},{projection:{_id:1}}).toArray();
-    const available=new Set(notes.map(n=>String(n._id)));return slot.entries.filter(e=>available.has(sourceId(e)));
+    const notes=await db.collection('zapiski').find({_id:{$in:ids.map(id=>new ObjectId(id))},sweptAt:null},
+        {projection:{readByAdmin:1,readAt:1,readParts:1}}).toArray();
+    const available=new Map(notes.map(n=>[String(n._id),n]));
+    return slot.entries.filter(e=>available.has(sourceId(e))).map(e=>applyAdminRead(e,available.get(sourceId(e))));
 }

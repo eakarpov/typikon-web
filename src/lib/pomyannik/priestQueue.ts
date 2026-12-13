@@ -74,7 +74,8 @@ export async function saveQueueSettings(db: Db, userId: string, body: any, now =
         return [];
     }
     const col = slotsOf(db);
-    const current = await col.find({ userId, active: true }).toArray();
+    const stored = await col.find({ userId, active: true }).toArray();
+    const current = await Promise.all(stored.map(async slot => ({...slot, entries: await hydrateEntries(db, slot)})));
     // Validate all cards before writing any of them. Each update also uses a
     // revision check, so concurrent reservations cannot be overwritten.
     for (const setting of parsed) {
@@ -270,6 +271,8 @@ export async function markQueued(db: Db, userId: string, noteId: string, now = n
     for(let attempt=0;attempt<8;attempt++){
         const found=await slotsOf(db).findOne({userId,$or:[{'entries.noteId':noteId},{'entries.sourceNoteId':noteId}]},{sort:{active:-1,startsAt:-1}});
         if(!found)return false;
+        const original=await notesOf(db).findOne({_id:new ObjectId(noteId)});
+        if(original?.readByAdmin && original.readAt)return true;
         const slot=await hydrateStoredSlot(db,found),entry=slot.entries.find(e=>sourceId(e)===noteId)!;
         const phase=slot.flowVersion===2?(requestedPart??slot.readingPhase):undefined;
         if(slot.flowVersion===2 && !phase)throw new QueueError('Этап службы не определён','conflict');
@@ -278,8 +281,7 @@ export async function markQueued(db: Db, userId: string, noteId: string, now = n
         if(slot.status && slot.status!=='reading')throw new QueueError('Сначала начните поминовение','conflict');
         if(phase && (phase!==slot.readingPhase || !entry.parts?.[phase]))throw new QueueError('Эта часть записки относится к другому этапу','conflict');
         if(phase && entry.extra && slot.readingMode!=='extra')throw new QueueError('Сначала выберите дополнительное поминовение','conflict');
-        const original=await notesOf(db).findOne({_id:new ObjectId(noteId),sweptAt:null});
-        if(!original)throw new QueueError('Имена удалены по сроку хранения. Записку нельзя отметить помянутой','conflict');
+        if(!original || original.sweptAt)throw new QueueError('Имена удалены по сроку хранения. Записку нельзя отметить помянутой','conflict');
         const parts={...entry.parts};
         for(const p of READING_PHASES)if(parts[p]&&(!phase||p===phase))parts[p]={...parts[p]!,readAt:parts[p]!.readAt??now};
         const updatedEntry={...entry,parts,readAt:partsReadAt(parts)};

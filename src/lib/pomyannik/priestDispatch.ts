@@ -1,6 +1,7 @@
 import type { Db } from 'mongodb';
 import { slotsOf, dispatchWaiting } from './priestQueue';
 import { reminderDue } from './priestQueueRules';
+import { readableEntries } from './priestReadingParts';
 
 /** Run every minute. Dry run never changes assignments or delivery state. */
 export async function dispatchPriestQueue(db: Db, now: Date,
@@ -12,7 +13,7 @@ export async function dispatchPriestQueue(db: Db, now: Date,
         startsAt: { $gt: now, $lte: new Date(+now + 3600000) }, reminderSentAt: null }).toArray();
     let due = 0, sent = 0, failed = 0;
     for (const slot of upcoming) {
-        if (!reminderDue(slot, now)) continue;
+        if (!reminderDue(slot, now) || !(await readableEntries(db, slot)).some(e => !e.readAt)) continue;
         if (!await db.collection('commemorators').findOne({ userId: slot.userId })) continue;
         due++;
         if (dryRun) continue;
@@ -25,7 +26,8 @@ export async function dispatchPriestQueue(db: Db, now: Date,
         for (const device of devices) {
             // Recheck immediately before sending, including rescheduling/read completion.
             const fresh = await slots.findOne({ _id: slot._id });
-            if (!fresh || +fresh.startsAt! !== +slot.startsAt! || !reminderDue(fresh, new Date())) break;
+            if (!fresh || +fresh.startsAt! !== +slot.startsAt! || !reminderDue(fresh, new Date())
+                || !(await readableEntries(db, fresh)).some(e => !e.readAt)) break;
             try {
                 const outcome = await send(device.token, { kind: 'priest-queue', serviceId: slot._id });
                 if (outcome === 'sent') { sent++; delivered = true; }

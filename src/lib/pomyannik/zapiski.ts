@@ -42,7 +42,7 @@ export interface Zapiska {
     /** Срок длящегося поминовения. У разового null. */
     span: { from: string; to: string } | null;
     createdAt: Date;
-    /** Прочитана священником. */
+    /** Отметка о прочтении. */
     readAt: Date | null;
     /** Длящееся поминовение окончено — отмечает он же. */
     finishedAt: Date | null;
@@ -51,7 +51,7 @@ export interface Zapiska {
 }
 
 const out = (doc: any): Zapiska => {
-    const { _id, ...rest } = doc;
+    const { _id, readByAdmin, ...rest } = doc;
     return { ...rest, id: String(_id) } as Zapiska;
 };
 
@@ -107,8 +107,8 @@ export const notesFor = async (toUserId: string): Promise<Zapiska[]> => {
         .toArray();
     const database = (await clientPromise).db('typikon-users');
     const slots = await slotsOf(database).find({ userId: toUserId }).toArray();
-    const queued = (await Promise.all(slots.map(s => queueNotes(database, s)))).flat() as any[];
-    return [...docs.map(out), ...queued].sort((a, b) => Number(!!a.readAt) - Number(!!b.readAt));
+    const queued = (await Promise.all(slots.map(s => queueNotes(database, s)))).flat();
+    return [...docs.map(out), ...queued.map(out)].sort((a, b) => Number(!!a.readAt) - Number(!!b.readAt));
 };
 
 /** Что подавал этот человек. После чистки останется запись без имён. */
