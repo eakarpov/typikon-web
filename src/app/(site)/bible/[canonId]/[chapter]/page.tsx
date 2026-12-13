@@ -9,7 +9,6 @@ import { bibleBook } from "@/utils/bibleBooks";
 import { referenceChapterCount } from "@/utils/bibleVersification";
 import { getBibleIndex, getChapter, neighbourBooks, resolveEditionCodes } from "@/app/bible/api";
 import Chapter from "@/app/bible/[canonId]/[chapter]/Chapter";
-import { echoCountsForChapter } from "@/lib/citations";
 import { chapterPlaces } from "@/lib/places/query";
 import { CHINESE_NT_EDITION, CHINESE_NT_SOURCE, chineseNtMarkers, markerCanonRef, matchingMarkerParts, printedMarkerHref } from "@/lib/bible/chineseNtMarkers";
 import {pageMetadata} from "@/lib/seo/metadata";
@@ -22,7 +21,7 @@ import { dayReturnHref } from "@/utils/dayLinks";
 
 type Props = {
     params: { canonId: string; chapter: string };
-    searchParams: { v?: string; base?: string; day?: string; ustav?: string };
+    searchParams: { v?: string; base?: string; day?: string; ustav?: string; highlight?: string };
 };
 
 const parseChapter = (raw: string): number | null => {
@@ -67,7 +66,8 @@ const ChapterPage = async ({ params, searchParams }: Props) => {
     if (!chapter || !bibleBook(params.canonId)) notFound();
 
     const lang = (await cookies()).get(BIBLE_LANGUAGE_COOKIE)?.value || DEFAULT_BIBLE_LANGUAGE;
-    const codes = await resolveEditionCodes(searchParams.v, lang);
+    const requested = await resolveEditionCodes(searchParams.v, lang);
+    const codes = [...new Set(requested.split(","))].join(",");
 
     // База — это издание, чей счёт ведёт страницу. Пустая строка означает
     // канонический вид; чужой код отбрасывается в api.ts, а не здесь.
@@ -78,11 +78,6 @@ const ChapterPage = async ({ params, searchParams }: Props) => {
     // Полный список изданий — для выбора: `data.editions` содержит только
     // выбранные, а снятую галочку надо ещё уметь поставить обратно.
     const { editions } = await getBibleIndex();
-
-    // Отзвуки берутся не из Монги, а из корпуса typikon-rules, и в кэш главы
-    // не идут: главу кэширует CacheTag.BIBLE, а корпус пересобирается своим
-    // чередом, и связывать их сроки жизни незачем.
-    const echoes = echoCountsForChapter(params.canonId, chapter) ?? {};
 
     // Места главы — в каноническом счёте стихов. В счёте базового издания номера
     // другие, и ссылка на стих вела бы не туда, поэтому там блока нет.
@@ -126,7 +121,7 @@ const ChapterPage = async ({ params, searchParams }: Props) => {
                 allEditions={editions}
                 previous={step(params.canonId, chapter, data.chapters, false)}
                 next={step(params.canonId, chapter, data.chapters, true)}
-                echoes={echoes}
+                queryHighlight={searchParams.highlight}
                 places={places}
             />
         </div>

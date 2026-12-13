@@ -1,196 +1,66 @@
-import VerseFocus from './VerseFocus';
-import verseStyles from './VerseFocus.module.css';
 import Link from "next/link";
-import { csFontVariables } from "@/utils/font";
-import { needsChurchFont } from "@/utils/bookLanguages";
+import type { ReactNode } from "react";
+import type { ReaderColumn, ReaderRow } from "@znamenica/parallel-reader";
+import "@znamenica/parallel-reader/styles.css";
 import type { ChapterData, EditionView } from "@/app/bible/api";
 import EditionPicker from "@/app/bible/EditionPicker";
+import { parseCanonRef } from "@/lib/bible/refs";
+import { echoCountsForChapter } from "@/lib/citations";
 import type { ChapterPlace } from "@/lib/places/query";
-
-// Церковнославянское и валашское начертания обычным шрифтом не показать — в нём нет
-// ни титла, ни юса, и текст осыплется квадратами. Решает язык издания, а не догадка
-// по содержимому.
-const fontOf = (edition: EditionView) =>
-    needsChurchFont(edition.language)
-        ? { wrapper: csFontVariables, text: "font-sans-serif" }
-        : { wrapper: "", text: "font-serif" };
+import { needsChurchFont } from "@/utils/bookLanguages";
+import { csFontVariables } from "@/utils/font";
+import BibleReader from "./BibleReader";
 
 const chapterHref = (canonId: string, chapter: number, codes: string, base: string | null) =>
     `/bible/${canonId}/${chapter}?v=${codes}${base ? `&base=${base}` : ""}`;
 
-// Стих, которого в самом издании нет. Показывается приглушённо и с крестиком:
-// молча пропустить его нельзя (читатель сочтёт это нашей недоработкой), но и
-// выдавать за напечатанное — тоже. Что именно не так, сказано под текстом.
-const ABSENT_MARK = "†";
+function ChapterText({ data, queryHighlight }: { data: ChapterData; queryHighlight?: string }) {
+    const columns: ReaderColumn[] = data.editions.map((edition) => ({
+        id: edition.code,
+        title: edition.title,
+        shortTitle: edition.shortTitle,
+        lang: edition.langCode === "cs" ? "cu" : edition.langCode,
+        dir: "auto",
+        className: needsChurchFont(edition.language) ? `${csFontVariables} font-sans-serif` : "font-serif",
+    }));
+    const rows: ReaderRow[] = data.rows.map((row) => ({
+        id: row.canonRef,
+        label: String(row.number),
+        anchor: String(row.number),
+        cells: Object.fromEntries(columns.map(({ id }, index) => {
+            const cell = row.cells[index];
+            if (!cell) return [id, null];
+            const shifted = cell.chapter !== data.chapter || cell.verse !== row.number;
+            return [id, {
+                text: cell.content,
+                label: shifted ? `${cell.chapter}:${cell.verse}` : undefined,
+                sourceNote: cell.absent
+                    ? `Этого стиха в издании нет: ${cell.absent.why} Здесь он показан по традиции, ${cell.absent.supplied}.`
+                    : undefined,
+            }];
+        })),
+    }));
 
-/**
- * Сколько песнопений отзывается на этот стих — ссылкой на сам отзвук.
- *
- * При нуле не рисуем ничего: пустая пометка у каждого второго стиха читается
- * как поломка, а не как «здесь ничего нет». Слоя цитат в выложенном корпусе
- * может не быть вовсе — тогда counts пуст, и глава выглядит как прежде.
- */
-const Echoes = ({
-    canonId, chapter, verse, count,
-}: { canonId: string; chapter: number; verse: number; count: number | undefined }) => {
-    if (!count) return null;
-    return (
-        <Link
-            href={`/bible/${canonId}/${chapter}/${verse}`}
-            className="align-super text-[10px] font-serif text-sky-700 hover:underline ml-0.5"
-            title={`Звучит в песнопениях: ${count}`}
-        >
-            ♪{count}
-        </Link>
-    );
-};
+    // A chapter in the base edition can span several canonical chapters.
+    const counts = new Map<string, Record<number, number>>();
+    const rowNotes: Record<string, ReactNode> = {};
+    for (const row of rows) {
+        const ref = parseCanonRef(row.id);
+        if (!ref) continue;
+        const key = `${ref.canonId}/${ref.chapter}`;
+        if (!counts.has(key)) counts.set(key, echoCountsForChapter(ref.canonId, ref.chapter) ?? {});
+        const count = counts.get(key)?.[ref.verse];
+        if (count) {
+            rowNotes[row.id] = <Link href={`/bible/${key}/${ref.verse}`}
+                className="align-super text-[10px] font-serif text-sky-700 hover:underline ml-0.5"
+                title={`Звучит в песнопениях: ${count}`}>♪{count}</Link>;
+        }
+    }
 
-const AbsentNote = ({
-    absent,
-    number,
-}: {
-    absent: { supplied: string; why: string };
-    number: string;
-}) => (
-    <p className="font-serif text-sm text-slate-500 mt-2">
-        {ABSENT_MARK} {number} — этого стиха в издании нет: {absent.why} Здесь он показан
-        по традиции, {absent.supplied}.
-    </p>
-);
-
-/** Одно издание — сплошным текстом, как читают книгу. */
-const SingleColumn = ({ data, edition, echoes }: {
-    data: ChapterData; edition: EditionView; echoes: Record<number, number>;
-}) => {
-    const font = fontOf(edition);
-
-    const absent = data.rows
-        .map((row) => (row.cells[0]?.absent ? { row, absent: row.cells[0]!.absent! } : null))
-        .filter(Boolean) as Array<{ row: typeof data.rows[0]; absent: { supplied: string; why: string } }>;
-
-    return (
-        <>
-            <p className={`${font.wrapper} ${font.text} text-justify text-lg whitespace-pre-wrap`}>
-                {data.rows.map((row) => {
-                    const cell = row.cells[0];
-                    if (!cell) return null;
-                    return (
-                        <span key={row.canonRef} id={`v${row.number}`} data-bible-verse={row.number}>
-                            <sup className="text-red-600 font-bold">{row.number}</sup>
-                            <Echoes canonId={data.canonId} chapter={data.chapter}
-                                    verse={row.number} count={echoes[row.number]} />{" "}
-                            {cell.absent ? (
-                                <span className="text-slate-500">
-                                    {cell.content}
-                                    <sup className="text-slate-500">{ABSENT_MARK}</sup>
-                                </span>
-                            ) : cell.content}{" "}
-                        </span>
-                    );
-                })}
-            </p>
-            {absent.map(({ row, absent: mark }) => (
-                <AbsentNote
-                    key={row.canonRef}
-                    absent={mark}
-                    number={`${data.chapter}:${row.number}`}
-                />
-            ))}
-        </>
-    );
-};
-
-/**
- * Несколько изданий — таблицей, строка на стих канона.
- *
- * Пустая ячейка означает, что у издания такого стиха нет: у румынской Псалтири в
- * девятом псалме на стих меньше, чем у славянской. Показываем пробел, а не сдвигаем
- * соседние строки — иначе весь псалом ниже поехал бы на строку, и разъехавшуюся
- * параллель заметил бы только тот, кто читает оба столбца сразу.
- *
- * Родной номер стиха подписан там, где он расходится с каноническим: по нему стих
- * ищут в бумажной книге, и молча показывать один номер вместо другого нельзя.
- */
-const ParallelColumns = ({ data, echoes }: {
-    data: ChapterData; echoes: Record<number, number>;
-}) => {
-    const notes = data.rows.flatMap((row) => row.cells
-        .map((cell, index) => (cell?.absent
-            ? { key: `${row.canonRef}:${index}`, edition: data.editions[index], number: row.number, absent: cell.absent }
-            : null))
-        .filter(Boolean) as Array<{ key: string; edition: EditionView; number: number; absent: { supplied: string; why: string } }>);
-
-    return (
-    <div className="overflow-x-auto">
-        <table className="w-full table-fixed border-collapse">
-            <thead>
-                <tr>
-                    <th className="w-8" />
-                    {data.editions.map((edition) => (
-                        <th
-                            key={edition.code}
-                            className="font-serif text-sm text-red-900 text-left align-bottom pb-1 px-2"
-                        >
-                            {edition.shortTitle}
-                        </th>
-                    ))}
-                </tr>
-            </thead>
-            <tbody>
-                {data.rows.map((row) => (
-                    <tr key={row.canonRef} id={`v${row.number}`} data-bible-verse={row.number} className="align-top">
-                        <td className="text-red-600 font-bold font-serif text-sm pt-1 whitespace-nowrap">
-                            {row.number}
-                            <Echoes canonId={data.canonId} chapter={data.chapter}
-                                    verse={row.number} count={echoes[row.number]} />
-                        </td>
-                        {row.cells.map((cell, index) => {
-                            const edition = data.editions[index];
-                            const font = fontOf(edition);
-                            if (!cell) {
-                                return (
-                                    <td key={edition.code} className="px-2 py-1 text-slate-300 font-serif">
-                                        —
-                                    </td>
-                                );
-                            }
-                            const shifted = cell.chapter !== data.chapter || cell.verse !== row.number;
-                            return (
-                                <td
-                                    key={edition.code}
-                                    className={`px-2 py-1 text-justify ${font.wrapper} ${font.text}`}
-                                >
-                                    {shifted && (
-                                        <span
-                                            className="text-slate-400 text-xs font-serif mr-1"
-                                            title="Как этот стих пронумерован в самом издании"
-                                        >
-                                            [{cell.chapter}:{cell.verse}]
-                                        </span>
-                                    )}
-                                    {cell.absent ? (
-                                        <span className="text-slate-500">
-                                            {cell.content}
-                                            <sup className="text-slate-500">{ABSENT_MARK}</sup>
-                                        </span>
-                                    ) : cell.content}
-                                </td>
-                            );
-                        })}
-                    </tr>
-                ))}
-            </tbody>
-        </table>
-        {notes.map((note) => (
-            <AbsentNote
-                key={note.key}
-                absent={note.absent}
-                number={`${note.edition.shortTitle}, ${data.chapter}:${note.number}`}
-            />
-        ))}
-    </div>
-    );
-};
+    return <BibleReader bookId={data.canonId} chapter={data.chapter} base={data.base} columns={columns}
+        rows={rows} rowNotes={rowNotes} label={`${data.name}, глава ${data.chapter}`}
+        queryHighlight={queryHighlight} />;
+}
 
 /**
  * Места, названные в главе, — свёрнутым списком под текстом: у стиха пометок нет,
@@ -230,7 +100,7 @@ const Chapter = ({
     allEditions,
     previous,
     next,
-    echoes,
+    queryHighlight,
     places = [],
 }: {
     data: ChapterData;
@@ -239,13 +109,11 @@ const Chapter = ({
     allEditions: EditionView[];
     previous: { canonId: string; chapter: number; label: string } | null;
     next: { canonId: string; chapter: number; label: string } | null;
-    /** Сколько песнопений отзывается на каждый стих; пусто — слоя цитат нет. */
-    echoes: Record<number, number>;
+    queryHighlight?: string;
     /** Места, названные в главе (канонический счёт); пусто — блока нет. */
     places?: ChapterPlace[];
 }) => (
-    <div id="bible-chapter" className={`${verseStyles.root} pt-2 space-y-3`}>
-        <VerseFocus chapterKey={`${data.canonId}/${data.chapter}/${codes}/${data.base}`} />
+    <div id="bible-chapter" className="pt-2 space-y-3">
         <div className="font-serif text-sm">
             <Link href="/bible" className="text-red-900">← к Библии</Link>
         </div>
@@ -279,15 +147,7 @@ const Chapter = ({
             </p>
         )}
 
-        {!data.rows.length ? (
-            <p className="font-serif text-slate-500">
-                В выбранных изданиях этой главы нет.
-            </p>
-        ) : data.editions.length === 1 ? (
-            <SingleColumn data={data} edition={data.editions[0]} echoes={echoes} />
-        ) : (
-            <ParallelColumns data={data} echoes={echoes} />
-        )}
+        <ChapterText data={data} queryHighlight={queryHighlight} />
 
         <ChapterPlaces places={places} />
 
