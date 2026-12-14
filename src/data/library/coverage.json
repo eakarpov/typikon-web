@@ -9547,6 +9547,40 @@
       ],
       "updated_at": "2026-12-14",
       "alias": "hagiographic-skazanie-o-petre-i-fevronii-muromskih"
+    },
+    {
+      "book": "prologue",
+      "language": "cu",
+      "edition": "Сентябрь: читательская редакция typikon-su, синодальная графика",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "done",
+        "done",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Опубликованы 30 из 30 дней сентября, 294 абзаца стихов и 142 сноски. Финальная пользовательская вычитка продолжается. Это сентябрьская часть, не полный годовой Пролог."
+      },
+      "tags": [
+        "Сентябрь",
+        "Синодальная графика",
+        "Сноски сохранены"
+      ],
+      "alias": "prolog-dlya-chteniya-cs-shrift",
+      "evidence": [
+        "https://www.typikon.info/library/prolog-dlya-chteniya-cs-shrift",
+        "../typikon-web/docs/prolog-september-publication-2026-12-14.md",
+        "../typikon-web/data/library/prolog-september-2026-12-14.json",
+        "Источник: typikon-su/Пролог/Сентябрь/Редакция-DOCX/Пролог-сентябрь-чистовой.docx; SHA-256 754f653e68cc8a4c7e7be437ad17ce16872c78dff38dd9680366b4d05ef94ea9",
+        "2026-12-14: сверены все 30 публичных чтений, 142 сноски и csSource=true; контрольные суммы дневных текстов и сносок локальной и боевой MongoDB совпадают.",
+        "ЦС графика с сохранением старой лексики и форм; сопоставления с синодальным Прологом, ВМЧ и греческими источниками; исходные и греческие чтения сохранены в сносках."
+      ],
+      "updated_at": "2026-12-14"
     }
   ],
   "references": [
