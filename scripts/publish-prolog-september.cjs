@@ -20,8 +20,12 @@ const assert = (test, message) => { if (!test) throw new Error(message); };
 const wire = value => BSON.EJSON.stringify(value, { relaxed: false });
 async function main() {
     assert(['check', 'apply', 'verify'].includes(mode), 'Unknown mode');
-    process.loadEnvFile(envPath);
-    assert(process.env.MONGODB_URI, 'MONGODB_URI missing');
+    const uriLine = fs.readFileSync(envPath, 'utf8').split(/\r?\n/).find(line => /^MONGODB_URI\s*=/.test(line));
+    assert(uriLine, 'MONGODB_URI missing');
+    let uri = uriLine.slice(uriLine.indexOf('=') + 1).trim();
+    if (uri.startsWith('\"')) uri = JSON.parse(uri);
+    else if (uri.startsWith("'") && uri.endsWith("'")) uri = uri.slice(1, -1);
+    assert(!uri.includes('${'), 'Interpolated MongoDB URI is not supported');
     const source = JSON.parse(fs.readFileSync(payloadPath, 'utf8'));
     assert(source.days.length === 30 && source.days.every((d, i) => d.day === i + 1), 'Expected 30 ordered days');
     assert(source.days.reduce((n, d) => n + d.footnotes.length, 0) === 142, 'Expected 142 footnotes');
@@ -30,7 +34,7 @@ async function main() {
         const refs = [...d.content.matchAll(/\{(\d+)\}/g)].map(m => +m[1]);
         assert(refs.length === d.footnotes.length && refs.every((n, i) => n === i + 1), `Note map: ${d.day}`);
     }
-    const client = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 });
+    const client = new MongoClient(uri, { serverSelectionTimeoutMS: 10000 });
     await client.connect();
     try {
         const db = client.db('typikon'), books = db.collection('books'), texts = db.collection('texts');
