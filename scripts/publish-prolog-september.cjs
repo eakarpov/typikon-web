@@ -52,7 +52,8 @@ async function main() {
             const fields = {
                 name: d.name, description: '', start: '', fileId: null, link: [], ruLink: [], bookId,
                 content: d.content, poems: '', footnotes: d.footnotes, author: '', translator: '',
-                bookIndex: d.day, csSource: true, language: 'cu', public: true, readiness: 'ready',
+                // Texts inherit cu from the book: MongoDB's text-index language override rejects cu.
+                bookIndex: d.day, csSource: true, public: true, readiness: 'ready',
                 type: 'Synaxarion', newUi: false, initialPriestExclamation: null, startPhrase: null,
                 saintId: '', dneslovId: '', dneslovEventId: '', dneslovType: null,
                 images: [], info: '', adminInfo: '', quotes: [], mentionIds: [], mentions: [], mentionSaintIds: [],
