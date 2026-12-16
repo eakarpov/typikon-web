@@ -7,7 +7,7 @@ export const FULL_BOOK_ALIASES = new Set([
     "typikon-violakis-grc",
     "typikon-constantine-cs",
     "psalter-cs", "psalter-cs-oldrite",
-    "menaion-02-cs-oldrite", "menaion-03-cs-oldrite", "menaion-11-cs-oldrite", "menaion-12-cs-oldrite",
+    "menaion-01-cs-oldrite", "menaion-02-cs-oldrite", "menaion-03-cs-oldrite", "menaion-05-cs-oldrite", "menaion-06-cs-oldrite", "menaion-07-cs-oldrite", "menaion-04-cs-oldrite", "menaion-10-cs-oldrite", "menaion-11-cs-oldrite", "menaion-12-cs-oldrite",
     "sluzhebnik-en",
     "festal-menaion-cs-oldrite",
     "prayer-book-ja", "prayer-book-zh", "prayer-book-et-1843",
