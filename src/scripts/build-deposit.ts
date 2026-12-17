@@ -57,7 +57,6 @@ interface Manifest {
     source: string;
     builtAt: string;
     version: string;
-    versionUrl: string;
     doi: string | null;
     citation: string;
     licenseUrl: string;
@@ -65,28 +64,26 @@ interface Manifest {
     excluded: Record<string, string>;
 }
 
-const citationCff = (record: DepositRecord, version: string): string => [
+const citationCff = (record: DepositRecord, version: string, versionDoi?: string): string => [
     "cff-version: 1.2.0",
     'message: "Если эти данные пригодились в работе, сошлитесь на них так."',
     "type: dataset",
     `title: "${record.title}"`,
     `version: "${version}"`,
-    `date-released: "${version}"`,
-    ...(record.doi?.version ? [`doi: "${record.doi.version}"`] : []),
+    ...(versionDoi ? [`doi: "${versionDoi}"`] : []),
     "authors:",
     "  - family-names: Карпов",
     "    given-names: Егор",
     '    orcid: "https://orcid.org/0000-0002-2394-3373"',
     `url: "${SITE_URL}"`,
-    `repository-artifact: "${SITE_URL}/dump/${version}/"`,
     `license: ${record.license.id}`,
     "",
 ].join("\n");
 
-const readme = (record: DepositRecord, manifest: Manifest, description: string): string => [
+const readme = (record: DepositRecord, version: string, description: string, versionDoi?: string): string => [
     `# ${record.title}`,
     "",
-    `Версия ${manifest.version}. Условия: ${record.license.name} (${record.license.id}) — ${record.license.url}`,
+    `Версия ${version}. Условия: ${record.license.name} (${record.license.id}) — ${record.license.url}`,
     "",
     description,
     "",
@@ -97,9 +94,9 @@ const readme = (record: DepositRecord, manifest: Manifest, description: string):
     "",
     "## Как ссылаться",
     "",
-    record.doi?.version
-        ? `DOI этой версии: ${record.doi.version}`
-        : `Постоянный адрес версии: ${manifest.versionUrl}`,
+    versionDoi
+        ? `DOI этой версии: ${versionDoi}`
+        : "Для ссылки на этот выпуск используйте DOI версии, присвоенный в Zenodo.",
     "",
     `Полный состав выгрузки и прежние версии: ${SITE_URL}/data`,
     "",
@@ -126,7 +123,10 @@ const run = () => {
         console.error(`Нет ${manifestPath} — сперва соберите выгрузку: npm run corpus:dump`);
         process.exit(1);
     }
-    const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as Manifest;
+    // URL общей выгрузки не является адресом отдельного архива Zenodo.
+    const { versionUrl: _siteDumpUrl, ...manifest } = JSON.parse(readFileSync(manifestPath, "utf8")) as Manifest & {
+        versionUrl?: string;
+    };
 
     rmSync(OUT, { recursive: true, force: true });
     mkdirSync(OUT, { recursive: true });
@@ -134,6 +134,7 @@ const run = () => {
     console.log(`Выгрузка версии ${manifest.version} → ${OUT}/\n`);
 
     for (const record of DEPOSITS) {
+        const versionDoi = record.doi?.release === manifest.version ? record.doi.version : undefined;
         const layers = manifest.layers.filter((layer) => record.layers.includes(layer.id));
         if (layers.length !== record.layers.length) {
             console.error(`В выгрузке нет слоёв записи «${record.id}» — пересоберите выгрузку`);
@@ -150,9 +151,10 @@ const run = () => {
         // Манифест записи — только её слои. Общий сюда класть нельзя: он
         // перечисляет файлы, которых в этом архиве нет, и опись перестала бы
         // сходиться с содержимым.
-        const own: Manifest & { partOf?: unknown } = {
+        const own = {
             ...manifest,
             doi: record.doi?.concept ?? null,
+            ...(versionDoi ? { versionDoi } : {}),
             layers,
             partOf: {
                 what: "Часть выгрузки корпуса; условия у частей разные, поэтому они выложены отдельно.",
@@ -181,8 +183,8 @@ const run = () => {
                 })),
         })));
 
-        writeFileSync(join(stage, "README.md"), readme(record, manifest, description));
-        writeFileSync(join(stage, "CITATION.cff"), citationCff(record, manifest.version));
+        writeFileSync(join(stage, "README.md"), readme(record, manifest.version, description, versionDoi));
+        writeFileSync(join(stage, "CITATION.cff"), citationCff(record, manifest.version, versionDoi));
 
         // Архив собирается zip-ом, а не в Node: пакета для этого в проекте нет, а
         // zip есть на всякой машине, где идёт выкладка (им же едет сама выгрузка).
@@ -197,11 +199,15 @@ const run = () => {
             "",
             "Поля для формы архива. Числа — по сборке " + manifest.version + ".",
             "",
+            record.doi?.concept
+                ? `Запись Zenodo для обновления: https://doi.org/${record.doi.concept}`
+                : "Новая запись Zenodo.",
+            "",
             "**Resource type:** Dataset",
             "",
-            `**Title:** ${record.title}`,
+            `**Title:** ${record.titleEn}`,
             "",
-            `**Title (en):** ${record.titleEn}`,
+            `**Alternative title (ru):** ${record.title}`,
             "",
             "**Authors:** Карпов Егор Андреевич — ORCID 0000-0002-2394-3373",
             "",
@@ -213,7 +219,6 @@ const run = () => {
             "",
             "**Related identifiers:**",
             `- is supplement to → https://github.com/eakarpov/typikon-web`,
-            `- is identical to → ${manifest.versionUrl}`,
             "",
             "**Description:**",
             "",

@@ -22,6 +22,8 @@ export interface DepositDoi {
     concept?: string;
     /** DOI этой версии. Им ссылаются в работах. */
     version?: string;
+    /** Версия выгрузки, которой присвоен version DOI. */
+    release?: string;
 }
 
 export interface DepositRecord {
@@ -72,6 +74,7 @@ export const DEPOSITS: DepositRecord[] = [
         doi: {
             concept: "10.5281/zenodo.22883964",
             version: "10.5281/zenodo.22883965",
+            release: "2026-09-21",
         },
     },
     {
@@ -101,7 +104,8 @@ export const DEPOSITS: DepositRecord[] = [
             + "сканы; сводка готовности по книгам прилагается (readiness).",
         doi: {
             concept: "10.5281/zenodo.22982514",
-            version: "10.5281/zenodo.22982515"
+            version: "10.5281/zenodo.22982515",
+            release: "2026-09-26",
         }
     },
     {
@@ -122,6 +126,7 @@ export const DEPOSITS: DepositRecord[] = [
         doi: {
             concept: "10.5281/zenodo.22884107",
             version: "10.5281/zenodo.22884108",
+            release: "2026-09-21",
         },
     },
     {
@@ -206,7 +211,7 @@ export const depositDescription = (record: DepositRecord, layers: LayerNumbers[]
     if (others.length) {
         lines.push(
             "",
-            "Остальное из той же выгрузки выложено отдельными записями — условия у них другие: "
+            "Другие части выгрузки подготовлены отдельными записями со своими условиями: "
             + others.map((other) => `«${other.title}» (${other.license.id})`).join(", ")
             + `. Вся выгрузка целиком и её прежние версии: ${SITE_URL}/data`,
         );
