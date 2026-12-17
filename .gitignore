@@ -120,6 +120,7 @@ scratch/
 data-dump/
 deposit/
 data-dump.zip
+/dumps/
 
 # Rebuildable HTTP cache; original source books and extracted witnesses are retained.
 data/chant-corpus/**/cache/
