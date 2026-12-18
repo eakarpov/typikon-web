@@ -4,9 +4,9 @@
 # release-*: тут лежат доступы к серверу (.env.release.<ключ>) и весь порядок выкладки.
 #
 # Едут src/, rules/ и spec/registry/ — код сборки, правила устава и словари
-# адресов, которые сборка читает на ходу. Разобранные
-# книги (parsed/) и сырые выгрузки (raw/) на сервере не нужны: всё, что из них
-# получилось, уже лежит в корпусе, а его везёт release:rules-db.
+# адресов, которые сборка читает на ходу. Опубликованные файлы читалок
+# из Git также читаются на сервере. Сырые выгрузки и промежуточный разбор
+# обрабатываются при подготовке корпуса для release:rules-db.
 #
 # Порядок: сперва корпус (npm run release:rules-db), потом эта служба.
 #
@@ -58,6 +58,13 @@ else
     echo "  Псалтири нет в raw/ — «тексты псалмов» на сервере останутся пустыми"
 fi
 
+# Файлы выпущенных читалок явно добавлены в Git. Локальные черновики,
+# старые сборки и исходные PDF в этот список не попадают.
+LIBRARY_FILES=()
+while IFS= read -r -d '' file; do
+    LIBRARY_FILES+=("$file")
+done < <(git -C "$RULES_SRC" ls-files -z -- parsed/library)
+
 rm -f ordo.zip
 # spec/registry — словари адресов (координаты книг, роли, места): их читает
 # сборка на ходу (src/address.py, formula.py, memory_address.py), и без них
@@ -66,7 +73,7 @@ rm -f ordo.zip
 # VERSION — номер версии: служба читает его один раз на старте и отдаёт
 # в /health и заголовке X-Ordo-Version. Без файла она смиренно называется
 # 0.0.0, и контроль не отличит свежую выкладку от прежней.
-(cd "$RULES_SRC" && zip -rX - src rules spec/registry VERSION "${PSALTER[@]}" \
+(cd "$RULES_SRC" && zip -rX - src rules spec/registry VERSION "${PSALTER[@]}" "${LIBRARY_FILES[@]}" \
     --exclude 'src/__pycache__/*' 'src/data.db' 'src/viewer/*') > ordo.zip
 echo "поехало: $(du -h ordo.zip | cut -f1)"
 
