@@ -10006,12 +10006,12 @@
         "done",
         "pending",
         "partial",
-        "pending",
+        "partial",
         "pending"
       ],
       "quality": {
         "percent": null,
-        "label": "В локальном манифесте 409 статей разных жанров; в SQLite 2738 групп на 103 идентификаторах памятей и 977 отдельных песнопений из этой серии. Полнота по редакциям и датам не проверена."
+        "label": "В локальном манифесте 409 статей разных жанров; в SQLite 2738 групп на 103 идентификаторах памятей и 977 отдельных песнопений из этой серии. Полнота по редакциям и датам не проверена. В текстовой Библиотеке опубликована первая партия из четырёх решений Синода: 19 пар тропарей и кондаков, 6 полных служб и 5 отдельных молитв. Содержимое карточек сверено с абзацами исходных DOC/DOCX. Остальные публикации серии предстоит проверить."
       },
       "tags": [
         "Церковнославянский в гражданской графике"
@@ -10020,7 +10020,8 @@
         "raw/patriarchia/manifest.json",
         "parsed/patriarchia/sluzhby.yaml",
         "src/data.db",
-        "https://patriarchia.ru/documents/holy-texts"
+        "https://patriarchia.ru/documents/holy-texts",
+        "spec/new-saints-coverage.md"
       ],
       "updated_at": "2026-12-19"
     },
@@ -10423,6 +10424,38 @@
       ],
       "updated_at": "2026-12-19",
       "alias": "supplementary-menaion-cs-2018"
+    },
+    {
+      "book": "troparion",
+      "language": "cu",
+      "edition": "patriarchia-tropari-i-kondaki",
+      "edition_title": "Тропари и кондаки · первая партия утверждённых текстов Патриархии",
+      "status": "published",
+      "alias": "tropari-i-kondaki",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "done",
+        "done",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "19 пар тропарей и кондаков из четырёх решений Священного Синода, с оглавлением по датам памятей старого стиля. Дополнительные молитвы опубликованы в «Молитвах». Объём указан для первой партии."
+      },
+      "tags": [
+        "Церковнославянский в гражданской графике",
+        "Текстовая книга"
+      ],
+      "evidence": [
+        "raw/patriarchia/manifest.json",
+        "scripts/prepare_patriarchal_library.py",
+        "spec/new-saints-coverage.md",
+        "https://www.typikon.info/library/tropari-i-kondaki"
+      ],
+      "updated_at": "2026-12-19"
     }
   ],
   "references": [
