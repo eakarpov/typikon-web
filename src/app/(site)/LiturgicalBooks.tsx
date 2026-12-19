@@ -67,6 +67,9 @@ export default function LiturgicalBooks() {
                             </li>
                         ))}
                     </ul>
+                    <Link href="/library/supplementary-menaion-cs-2018" className={linkClass}>
+                        Дополнительная Минея
+                    </Link>
                 </div>
                 <div>
                     <h3 className="mb-1 font-bold">Типиконы</h3>
