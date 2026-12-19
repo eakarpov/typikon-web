@@ -11,10 +11,11 @@ export const FULL_BOOK_ALIASES = new Set([
     "sluzhebnik-en",
     "festal-menaion-cs-oldrite",
     "prayer-book-ja", "prayer-book-zh", "prayer-book-et-1843",
-    "prayer-book-ro", "prayer-book-cs", "prayer-book-cs-gr", "prayer-book-ka-2014",
+    "prayer-book-ro", "prayer-book-cs", "prayer-book-cs-gr",
     "prayer-book-grc-zigabinos-1888",
-    "prayer-book-cv",
+    "prayer-book-cv", "prayer-book-ka-2014",
     "prayer-book-en-st-tikhon-1982", "prayer-book-fr-stourdza-1852",
+    "supplementary-menaion-cs-2018",
 ]);
 export type BookSearch = Record<string, string | string[] | undefined>;
 export function fullBookQuery(search: BookSearch = {}): string {

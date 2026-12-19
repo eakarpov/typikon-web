@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "scope_note": "Рабочий расширяемый перечень языков православных общин, исторических переводов и направлений поиска. Наличие колонки не утверждает существования перевода каждой книги. Включены также языки древневосточных традиций для учёта источников; традиция и издание уточняются в ячейке. Изводы и графики учитываются внутри языка.",
   "stages": [
     {
@@ -2986,13 +2986,16 @@
       ],
       "quality": {
         "percent": null,
-        "label": "Собрание служб; есть церковнославянские файлы, язык каждого источника требует проверки"
+        "label": "В описи 434 сохранённых PDF и 21 HTML-страница; адреса ещё 98 сканов сохранены в манифесте. Сербские, церковнославянские и русские части предстоит различить по документам; полнота собрания не установлена."
       },
       "tags": [],
       "evidence": [
-        "raw/serbian-srbljak/README.md"
+        "raw/serbian-srbljak/README.md",
+        "raw/serbian-srbljak/manifest.json"
       ],
-      "updated_at": "2026-11-16"
+      "updated_at": "2026-12-19",
+      "edition": "serbian-srbljak",
+      "edition_title": "Нови Србљак · электронное собрание"
     },
     {
       "book": "western-rite",
@@ -9959,6 +9962,467 @@
         "Старомосковский извод"
       ],
       "updated_at": "2026-12-17"
+    },
+    {
+      "book": "new-saints",
+      "language": "cu",
+      "edition": "mineja-dopolnitelnaja",
+      "edition_title": "Минея дополнительная, части 1–2",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "partial",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "В локальном разборе 195 глав; в SQLite 1436 групп на 84 идентификаторах памятей. Состав и отличающиеся редакции требуют выверки по изданию. Собрана локальная читалка 65 сохранённых страниц. Опись из 195 глав не охватывает все приложения электронного издания. Условия Отечника ограничивают распространение этого источника."
+      },
+      "tags": [
+        "Церковнославянский в гражданской графике"
+      ],
+      "evidence": [
+        "raw/menaion-dop/manifest.json",
+        "parsed/menaion-dop/sluzhby.yaml",
+        "rules/texts/mineja-dop-sverka.yaml",
+        "src/data.db",
+        "https://azbyka.ru/otechnik/rules"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "cu",
+      "edition": "patriarchia-holy-texts",
+      "edition_title": "Богослужебные тексты Патриархии",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "partial",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "В локальном манифесте 409 статей разных жанров; в SQLite 2738 групп на 103 идентификаторах памятей и 977 отдельных песнопений из этой серии. Полнота по редакциям и датам не проверена."
+      },
+      "tags": [
+        "Церковнославянский в гражданской графике"
+      ],
+      "evidence": [
+        "raw/patriarchia/manifest.json",
+        "parsed/patriarchia/sluzhby.yaml",
+        "src/data.db",
+        "https://patriarchia.ru/documents/holy-texts"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "cu",
+      "edition": "nbt-rop",
+      "edition_title": "Новые богослужебные тексты · НБТ",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "390 сохранённых HTML-карточек с текстовыми выжимками, из них 155 в разделе служб, 31 в разделе тропарей. Состав, редакции, тексты решений и соответствие публикациям Патриархии требуют проверки по карточкам."
+      },
+      "tags": [
+        "Церковнославянский в гражданской графике",
+        "Смешанное собрание"
+      ],
+      "evidence": [
+        "raw/nbt-rop/manifest.json",
+        "raw/nbt-rop/README.md",
+        "https://nbt.rop.ru/documents/resolutions?page=0"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "troparion",
+      "language": "cu",
+      "edition": "polnyj-troparion",
+      "edition_title": "Полный тропарион, тома 1–2",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "done",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "4258 строк издания в локальной таблице tropari. В числе строк есть другие виды текстов и отсылки. Сплошная выверка, покрытие по святцам и полнота привязок не установлены. Собрана локальная читалка 197 разделов двух томов. По адресу словаря первого тома сохранено оглавление, словарь второго тома доступен. Условия Отечника ограничивают распространение."
+      },
+      "tags": [
+        "Церковнославянский в гражданской графике"
+      ],
+      "evidence": [
+        "raw/troparion/polnyj-troparion",
+        "raw/troparion/polnyj-troparion-tom-2",
+        "rules/editions.yaml",
+        "src/data.db",
+        "https://azbyka.ru/otechnik/rules"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "troparion",
+      "language": "cu",
+      "edition": "cherepovets-moisei-belozerskii",
+      "edition_title": "Тропарь и кондак Моисею Белоезерскому",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Страница епархиальной комиссии содержит оба песнопения, сведения о дате памяти и отметку о решении комиссии в 2025 году. Страница найдена; точная редакция и документальная область употребления требуют сверки."
+      },
+      "tags": [
+        "Местночтимая память"
+      ],
+      "evidence": [
+        "raw/ustavschik/links.tsv",
+        "https://kanonizacia.cerkov.ru/prepodobnyj-moisej-beloezerskij/"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "grc",
+      "edition": "greek-akolouthies",
+      "edition_title": "Ακολουθίες Ορθοδόξων",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "1249 сохранённых страниц. Есть последования, параклисы и каноны; состав служб и привязки к памятям не проверены. Извлечены кандидаты на авторство."
+      },
+      "tags": [
+        "Смешанное собрание"
+      ],
+      "evidence": [
+        "raw/greek-akolouthies/manifest.json",
+        "raw/greek-akolouthies/README.md"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "grc",
+      "edition": "greek-proseyxi",
+      "edition_title": "Προσευχή",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "1446 сохранённых страниц. Смешанный корпус последований, параклисов и акафистов; количество полных служб не установлено. Извлечены кандидаты на авторство."
+      },
+      "tags": [
+        "Смешанное собрание"
+      ],
+      "evidence": [
+        "raw/greek-proseyxi/manifest.json",
+        "raw/greek-proseyxi/README.md"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "fr",
+      "edition": "french-acathistes",
+      "edition_title": "Acathistes et offices orthodoxes",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "817 сохранённых страниц. Службы и акафисты, в том числе западным святым; состав, церковная принадлежность и условия показа по текстам не установлены."
+      },
+      "tags": [
+        "Смешанное собрание"
+      ],
+      "evidence": [
+        "raw/french-acathistes/manifest.json",
+        "raw/french-acathistes/README.md"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "en",
+      "edition": "english-orthodoxengland",
+      "edition_title": "Orthodox England · корпус западных памятей",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "В локальном снимке 2628 HTML-страниц и 374 PDF, включая журнал и другие материалы. Служебные разделы требуют пофайловой классификации."
+      },
+      "tags": [
+        "Смешанное собрание"
+      ],
+      "evidence": [
+        "raw/english-orthodoxengland/manifest.json",
+        "raw/english-orthodoxengland/README.md"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "ka",
+      "edition": "georgian-orthodoxy-ge",
+      "edition_title": "Orthodoxy.ge · богослужение и молитвословия",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "33 HTML-страницы и 3 PDF. Смешанное собрание молитвословий и служб; принадлежность и состав отдельных текстов не сверены."
+      },
+      "tags": [
+        "Смешанное собрание"
+      ],
+      "evidence": [
+        "raw/georgian-orthodoxy-ge/manifest.json",
+        "raw/georgian-orthodoxy-ge/README.md"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "ro",
+      "edition": "romanian-doxologia",
+      "edition_title": "Doxologia · службы и молитвословия",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "163 сохранённые страницы. Состав последований, редакции и местные решения требуют проверки по каждой памяти."
+      },
+      "tags": [
+        "Смешанное собрание"
+      ],
+      "evidence": [
+        "raw/romanian-doxologia/manifest.json",
+        "raw/romanian-doxologia/README.md"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "ro",
+      "edition": "eibmo-16-new-romanian-saints",
+      "edition_title": "Slujbele celor 16 sfinți români · издание Библейского института",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Официально объявлен печатный том служб 16 святым. Известны решение об утверждении текстов и библиографический источник; локального снимка тома и сверки его состава нет."
+      },
+      "tags": [
+        "Румынская Православная Церковь"
+      ],
+      "evidence": [
+        "https://basilica.ro/noi-hotarari-ale-sfantului-sinod-al-bisericii-ortodoxe-romane-octombrie-2024/",
+        "https://basilica.ro/editura-institutului-biblic-a-publicat-un-volum-cu-slujbele-celor-16-sfinti-recent-canonizati/"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "en",
+      "edition": "oca-st-olga-service-2025",
+      "edition_title": "Service to Righteous Olga of Kwethluk · OCA",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Найдены служебный PDF и сообщение OCA об одобрении текстов. Состав, календарные указания и редакции для разных форматов требуют сверки."
+      },
+      "tags": [
+        "Православная церковь в Америке"
+      ],
+      "evidence": [
+        "https://www.oca.org/files/PDF/Music/Nasts/2025-0527-Service-StOlga.pdf",
+        "https://www.oca.org/liturgics/music-downloads/north-american-saints"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "grc",
+      "edition": "goarch-paisios-dcs-2026",
+      "edition_title": "Digital Chant Stand · литургия 12 июля 2026 года",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Найден двуязычный выпуск переменных частей литургии с песнопением Паисию Святогорцу. Выверка текста, параллели и покрытие полного последования не проверены."
+      },
+      "tags": [
+        "Греческая православная архиепископия Америки",
+        "Служебный выпуск"
+      ],
+      "evidence": [
+        "https://digitalchantstand.goarch.org/goa/dcs/p/s/2026/07/12/li7/gr-en/se.m07.d12.li7.pdf"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "en",
+      "edition": "goarch-paisios-dcs-2026",
+      "edition_title": "Digital Chant Stand · литургия 12 июля 2026 года",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Найден двуязычный выпуск переменных частей литургии с песнопением Паисию Святогорцу. Выверка текста, параллели и покрытие полного последования не проверены."
+      },
+      "tags": [
+        "Греческая православная архиепископия Америки",
+        "Служебный выпуск"
+      ],
+      "evidence": [
+        "https://digitalchantstand.goarch.org/goa/dcs/p/s/2026/07/12/li7/gr-en/se.m07.d12.li7.pdf"
+      ],
+      "updated_at": "2026-12-19"
+    },
+    {
+      "book": "new-saints",
+      "language": "cu",
+      "edition": "supplementary-menaion-ponomar-2018",
+      "edition_title": "Минея дополнительная · 2018 · набор «Пономаря»",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "done",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "79 разделов двух томов в манифесте «Пономаря». Церковнославянский OCR с киноварью и страницами сканов. Сплошная вычитка и сверка полного печатного состава не выполнены. В читалке 8921 абзац с адресами БД и 1185 переходов к страницам скана."
+      },
+      "tags": [
+        "Церковная графика",
+        "OCR"
+      ],
+      "evidence": [
+        "raw/cu-md-sandbox/MineyaDopolnitelnaya2018/manifest.xml",
+        "https://github.com/slavonic/cu-md-sandbox/blob/e92e8d19f7a2e418dba011cc70028601df645a0f/LICENSE",
+        "https://ponomar.net/maktabah/MineyaDopolnitelnaya2018/index.html"
+      ],
+      "updated_at": "2026-12-19",
+      "alias": "supplementary-menaion-cs-2018"
     }
   ],
   "references": [
