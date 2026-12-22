@@ -1,3 +1,4 @@
+import { enabled as topicsEnabled } from "../topics/model";
 const target = {
   type: "object",
   required: ["kind", "id"],
@@ -40,6 +41,7 @@ export function studyPaths(personal: any) {
     catalog: "Каталог книг и оглавление",
     material: "Исходный текст со стабильными фрагментами",
     related: "Подтверждённые связи выбранного места",
+    topics: "Тематический указатель и проверенные места",
     routes: "Проверенные редакционные маршруты",
     package: "Офлайн-пакет выбранных источников без личных записей",
     personal: "Существующие заметки, подборки и точные позиции пользователя",
@@ -49,6 +51,7 @@ export function studyPaths(personal: any) {
     plan: "Явное создание личного плана из источников подборки",
   };
   for (const [name, summary] of Object.entries(summaries)) {
+    if (name === "topics" && !topicsEnabled) continue;
     const privateRoute = ["personal", "change", "publish", "plan"].includes(
       name,
     );
@@ -72,6 +75,7 @@ export function studyPaths(personal: any) {
         "catalog",
         "material",
         "related",
+        "topics",
         "routes",
         "personal",
         "shared",
@@ -80,7 +84,7 @@ export function studyPaths(personal: any) {
       paths["/api/v2/study/" + name].get = {
         ...operation,
         parameters:
-          name === "catalog"
+          name === "topics" ? ["concept","subtopics","place","text","q"].map(name=>({name,in:"query",schema:{type:"string"}})) : name === "catalog"
             ? [{ name: "book", in: "query", schema: { type: "string" } }]
             : name === "shared"
               ? [

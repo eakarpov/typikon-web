@@ -1,0 +1,77 @@
+.editor {
+  max-width: 65rem;
+  margin: auto;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+.editor h1,
+.editor h2,
+.editor h3 {
+  font-weight: bold;
+  margin: 1rem 0;
+}
+.editor h1 {
+  font-size: 1.75rem;
+}
+.editor section {
+  padding: 0.75rem 0;
+  border-top: 1px solid #aa936b77;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0;
+}
+.editor fieldset {
+  min-width: 0;
+}
+.editor button,
+.editor select,
+.editor input:not([type="checkbox"]),
+.editor textarea {
+  background: transparent;
+  max-width: 100%;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #aa936b88;
+  border-radius: 0.35rem;
+}
+.editor button:hover,
+.editor button[aria-pressed="true"],
+.editor button.primary {
+  background: #83401e;
+  color: white;
+}
+.editor button:disabled {
+  opacity: 0.5;
+}
+.card {
+  padding: 1rem 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.card label {
+  display: block;
+  margin: 0.5rem 0;
+}
+.card input:not([type="checkbox"]),
+.card textarea {
+  display: block;
+  width: 100%;
+}
+.choices,
+.source {
+  max-height: 14rem;
+  overflow: auto;
+  padding: 0.75rem;
+  background: #ab88300d;
+}
+.source {
+  max-height: 24rem;
+  font-family: var(--font-old-standard), serif;
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+.source p {
+  margin-bottom: 0.75rem;
+}

@@ -1,4 +1,5 @@
 "use client";
+import {Margin,TopicsAt,useTopicMargins} from "./TopicMargins";
 import ReaderPassport from "./ReaderPassport";
 import FootnoteScope, { useFootnoteNumbers } from "@/app/components/FootnoteScope";
 import { footnoteNumbers, orderedFootnotes } from "@/lib/markup/footnoteNumbers";
@@ -144,6 +145,7 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
     [rebind, setRebind] = useState<RecordDoc | null>(null),
     [planDraft, setPlanDraft] = useState<any>(null),
     [planDate, setPlanDate] = useState(new Date().toLocaleDateString("en-CA"));
+  const margins = useTopicMargins(material);
   const active = useRef("guest"),
     generation = useRef(0),
     working = useRef<Personal>(emptyPersonal()),
@@ -1072,6 +1074,8 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
               >
                 Материалы к выбранному месту
               </button>
+              {margins.toggle}
+              {margins.show && <TopicsAt items={margins.marks.get("heading")}/>}
               <h2 className="text-xl">{material.title}</h2>
               <p>
                 {material.reader?.passport.fields.authorship?.display ?? material.author} · {material.edition} ·{" "}
@@ -1097,7 +1101,7 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
                         key={b.id}
                         id={"study-" + b.id}
                         className={
-                          "p-2 rounded " +
+                          "p-2 rounded " + (margins.show && margins.marks.has(b.id) ? "flow-root " : "") +
                           (selected?.blockId === b.id
                             ? "border-l-4 border-amber-700"
                             : "")
@@ -1125,6 +1129,7 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
                             Мои записи к этому месту
                           </button>
                         )}
+                        {margins.show && margins.marks.has(b.id) && <Margin items={margins.marks.get(b.id)!}/>}
                         <div data-source-body>
                           <PlainSource text={b.text} onFootnote={setFootnote} />
                         </div>

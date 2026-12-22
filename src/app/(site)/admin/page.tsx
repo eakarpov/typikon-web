@@ -61,7 +61,7 @@ const SECTIONS: Section[] = [
     {
         cap: "content",
         title: "Состояние собрания",
-        links: [["/admin/library-coverage", "Покрытие книг и языков"], ["/admin/health", "Здоровье собрания: что не доделано"]],
+        links: [["/admin/topics", "Тематический указатель"], ["/admin/library-coverage", "Покрытие книг и языков"], ["/admin/health", "Здоровье собрания: что не доделано"]],
     },
     {
         cap: "content",

@@ -1,3 +1,4 @@
+import {enabled as topicsEnabled} from "@/lib/topics/model";
 import Content from "@/app/library/Content";
 import {Suspense} from "react";
 import {getItems} from "@/app/library/api";
@@ -23,7 +24,7 @@ const Library = async ({ searchParams }: { searchParams: Record<string, string |
     setMeta();
 
     return (
-        <div className="pt-2"><nav aria-label="Разделы библиотеки" className="flex gap-4 py-3"><Link href="/study">Каталог</Link><Link href="/study?tab=mine">Моё чтение</Link><Link href="/study?tab=topics">Изучить тему</Link></nav>
+        <div className="pt-2"><nav aria-label="Разделы библиотеки" className="flex flex-wrap gap-4 py-3"><Link href="/study">Каталог</Link><Link href="/study?tab=mine">Моё чтение</Link><Link href="/study?tab=topics">Изучить тему</Link>{topicsEnabled && <Link href="/topics">Тематический указатель</Link>}</nav>
             <div className={myFont.variable}>
                 <h1 className="font-serif font-bold mb-2">Библиотека текстов</h1>
                 <p className="font-serif">

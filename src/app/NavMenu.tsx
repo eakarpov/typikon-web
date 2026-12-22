@@ -19,6 +19,7 @@ import {useCallback, useState} from "react";
 import {useAppDispatch, useAppSelector} from "@/lib/hooks";
 import {AuthSlice} from "@/lib/store/auth";
 import {WithRights} from "@/lib/admin/client";
+import {enabled as topicsEnabled} from "@/lib/topics/model";
 import NewsLink from "@/app/NewsLink";
 import NavGroup from "@/app/NavGroup";
 import NavPopover from "@/app/NavPopover";
@@ -118,6 +119,7 @@ const NavMenu = ({ showButton, showAdmin, isDevelopment }: {
                 >
                     {messages.dailyReadings}
                 </Link>
+                {topicsEnabled && <Link href="/topics" className={`min-w-fit font-serif ${pathname === "/topics" ? "text-red-600" : ""}`}>Тематический указатель</Link>}
                 <NavGroup
                     title={messages.collections}
                     items={[

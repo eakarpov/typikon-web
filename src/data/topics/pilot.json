@@ -1,0 +1,1451 @@
+{
+  "concepts": [
+    {
+      "id": "renounce",
+      "title": "Отречение от мира",
+      "sections": [
+        "Духовная жизнь",
+        "Монашеская жизнь"
+      ],
+      "basis": "Лествица, слово 1",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "detachment",
+      "title": "Беспристрастие",
+      "sections": [
+        "Духовная жизнь",
+        "Монашеская жизнь"
+      ],
+      "basis": "Лествица, слово 2",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "stranger",
+      "title": "Странничество",
+      "sections": [
+        "Монашеская жизнь"
+      ],
+      "basis": "Лествица, слово 3",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "obedience",
+      "title": "Послушание",
+      "sections": [
+        "Духовная жизнь",
+        "Монашеская жизнь"
+      ],
+      "basis": "Лествица, слово 4",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "repent",
+      "title": "Покаяние",
+      "sections": [
+        "Духовная жизнь",
+        "Таинства"
+      ],
+      "basis": "Лествица, слово 5",
+      "parents": [],
+      "aliases": [
+        "Покаѧніе"
+      ],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "death",
+      "title": "Память смертная",
+      "sections": [
+        "Духовная жизнь"
+      ],
+      "basis": "Лествица, слово 6",
+      "parents": [],
+      "aliases": [
+        "Память о смерти"
+      ],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "tears",
+      "title": "Покаянный плач",
+      "sections": [
+        "Духовная жизнь"
+      ],
+      "basis": "Лествица, слово 7",
+      "parents": [
+        "repent"
+      ],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "anger",
+      "title": "Безгневие",
+      "sections": [
+        "Добродетели и страсти",
+        "Отношения с ближними"
+      ],
+      "basis": "Лествица, слово 8",
+      "parents": [],
+      "aliases": [],
+      "related": [
+        "meek"
+      ],
+      "kind": "topic"
+    },
+    {
+      "id": "resentment",
+      "title": "Памятозлобие",
+      "sections": [
+        "Добродетели и страсти",
+        "Отношения с ближними"
+      ],
+      "basis": "Лествица, слово 9",
+      "parents": [],
+      "aliases": [
+        "Злопамятность"
+      ],
+      "related": [
+        "anger"
+      ],
+      "kind": "topic"
+    },
+    {
+      "id": "slander",
+      "title": "Клевета",
+      "sections": [
+        "Добродетели и страсти",
+        "Отношения с ближними"
+      ],
+      "basis": "Лествица, слово 10",
+      "parents": [],
+      "aliases": [],
+      "related": [
+        "lies"
+      ],
+      "kind": "topic"
+    },
+    {
+      "id": "speech",
+      "title": "Многословие и молчание",
+      "sections": [
+        "Духовная жизнь",
+        "Отношения с ближними"
+      ],
+      "basis": "Лествица, слово 11",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "lies",
+      "title": "Ложь",
+      "sections": [
+        "Добродетели и страсти",
+        "Отношения с ближними"
+      ],
+      "basis": "Лествица, слово 12",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "despondency",
+      "title": "Уныние",
+      "sections": [
+        "Духовная жизнь",
+        "Добродетели и страсти"
+      ],
+      "basis": "Лествица, слово 13",
+      "parents": [],
+      "aliases": [
+        "Акедия"
+      ],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "gluttony",
+      "title": "Чревоугодие",
+      "sections": [
+        "Добродетели и страсти"
+      ],
+      "basis": "Лествица, слово 14",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "purity",
+      "title": "Целомудрие",
+      "sections": [
+        "Добродетели и страсти"
+      ],
+      "basis": "Лествица, слово 15",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "money",
+      "title": "Сребролюбие",
+      "sections": [
+        "Добродетели и страсти"
+      ],
+      "basis": "Лествица, слово 16",
+      "parents": [],
+      "aliases": [],
+      "related": [
+        "poverty"
+      ],
+      "kind": "topic"
+    },
+    {
+      "id": "poverty",
+      "title": "Нестяжание",
+      "sections": [
+        "Духовная жизнь",
+        "Монашеская жизнь"
+      ],
+      "basis": "Лествица, слово 17",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "numbness",
+      "title": "Нечувствие",
+      "sections": [
+        "Добродетели и страсти"
+      ],
+      "basis": "Лествица, слово 18",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "common",
+      "title": "Общая молитва",
+      "sections": [
+        "Духовная жизнь",
+        "Богослужение и праздники"
+      ],
+      "basis": "Лествица, слово 19",
+      "parents": [
+        "prayer"
+      ],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "vigil",
+      "title": "Бдение",
+      "sections": [
+        "Духовная жизнь",
+        "Монашеская жизнь"
+      ],
+      "basis": "Лествица, слово 20",
+      "parents": [],
+      "aliases": [],
+      "related": [
+        "prayer"
+      ],
+      "kind": "topic"
+    },
+    {
+      "id": "fear",
+      "title": "Страх",
+      "sections": [
+        "Добродетели и страсти"
+      ],
+      "basis": "Лествица, слово 21",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "vanity",
+      "title": "Тщеславие",
+      "sections": [
+        "Добродетели и страсти"
+      ],
+      "basis": "Лествица, слово 22",
+      "parents": [],
+      "aliases": [],
+      "related": [
+        "pride"
+      ],
+      "kind": "topic"
+    },
+    {
+      "id": "pride",
+      "title": "Гордость",
+      "sections": [
+        "Добродетели и страсти"
+      ],
+      "basis": "Лествица, слово 23",
+      "parents": [],
+      "aliases": [],
+      "related": [
+        "humility"
+      ],
+      "kind": "topic"
+    },
+    {
+      "id": "meek",
+      "title": "Кротость",
+      "sections": [
+        "Добродетели и страсти",
+        "Отношения с ближними"
+      ],
+      "basis": "Лествица, слово 24",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "humility",
+      "title": "Смирение",
+      "sections": [
+        "Духовная жизнь",
+        "Добродетели и страсти"
+      ],
+      "basis": "Лествица, слово 25. Ср. указатель к словам Исаака Сирина, «Смирение, смиренномудрие».",
+      "parents": [],
+      "aliases": [
+        "Смиренномудрие"
+      ],
+      "related": [
+        "prayer"
+      ],
+      "kind": "topic"
+    },
+    {
+      "id": "discern",
+      "title": "Рассуждение",
+      "sections": [
+        "Духовная жизнь"
+      ],
+      "basis": "Лествица, слово 26",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "silence",
+      "title": "Безмолвие",
+      "sections": [
+        "Духовная жизнь",
+        "Монашеская жизнь"
+      ],
+      "basis": "Лествица, слово 27",
+      "parents": [],
+      "aliases": [],
+      "related": [
+        "prayer"
+      ],
+      "kind": "topic"
+    },
+    {
+      "id": "prayer",
+      "title": "Молитва",
+      "sections": [
+        "Духовная жизнь",
+        "Богослужение и праздники"
+      ],
+      "basis": "Лествица, слово 28. Ср. алфавитный указатель к Лествице, раздел «М».",
+      "parents": [],
+      "aliases": [
+        "Моление"
+      ],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "freedom",
+      "title": "Бесстрастие",
+      "sections": [
+        "Духовная жизнь",
+        "Добродетели и страсти"
+      ],
+      "basis": "Лествица, слово 29",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "three",
+      "title": "Вера, надежда и любовь",
+      "sections": [
+        "Духовная жизнь",
+        "Учение веры"
+      ],
+      "basis": "Лествица, слово 30",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "renew",
+      "title": "Покаяние как перемена жизни",
+      "sections": [
+        "Духовная жизнь"
+      ],
+      "basis": "Лествица, слово 5, фрагмент 2",
+      "parents": [
+        "repent"
+      ],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "confess",
+      "title": "Таинство Покаяния",
+      "sections": [
+        "Таинства"
+      ],
+      "basis": "Уточнение значения для поиска материалов об исповеди",
+      "parents": [
+        "repent"
+      ],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "thanks",
+      "title": "Благодарение",
+      "sections": [
+        "Духовная жизнь",
+        "Богослужение и праздники"
+      ],
+      "basis": "Лествица, слово 28, фрагмент 8",
+      "parents": [
+        "prayer"
+      ],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "attention",
+      "title": "Внимание в молитве",
+      "sections": [
+        "Духовная жизнь"
+      ],
+      "basis": "Лествица, слово 19, фрагмент 5",
+      "parents": [
+        "prayer"
+      ],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "baptism",
+      "title": "Крещение",
+      "sections": [
+        "Таинства"
+      ],
+      "basis": "Лествица, слово 5. Толкование на Мф. 4:1",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "trial",
+      "title": "Искушения и испытания",
+      "sections": [
+        "Духовная жизнь"
+      ],
+      "basis": "Толковый Апостол, зачало 50",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "patience",
+      "title": "Терпение",
+      "sections": [
+        "Духовная жизнь",
+        "Добродетели и страсти"
+      ],
+      "basis": "Толкование на Иак. 1:12",
+      "parents": [],
+      "aliases": [],
+      "related": [
+        "trial"
+      ],
+      "kind": "topic"
+    },
+    {
+      "id": "mercy",
+      "title": "Милосердие Божие",
+      "sections": [
+        "Учение веры"
+      ],
+      "basis": "Толковый Апостол, зачало 50, толкование Златоуста",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "doubt",
+      "title": "Сомнение",
+      "sections": [
+        "Духовная жизнь"
+      ],
+      "basis": "Толкование о двоедушии",
+      "parents": [],
+      "aliases": [],
+      "related": [
+        "prayer"
+      ],
+      "kind": "topic"
+    },
+    {
+      "id": "conscience",
+      "title": "Совесть",
+      "sections": [
+        "Духовная жизнь"
+      ],
+      "basis": "Толковый Апостол, зачало 50. Лествица, слово 5",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "wisdom",
+      "title": "Премудрость",
+      "sections": [
+        "Учение веры"
+      ],
+      "basis": "Толкование о прошении премудрости свыше",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "pascha",
+      "title": "Пасха",
+      "sections": [
+        "Богослужение и праздники"
+      ],
+      "basis": "Огласительное слово Иоанна Златоуста",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "resurrection",
+      "title": "Воскресение Христово",
+      "sections": [
+        "Учение веры",
+        "Богослужение и праздники"
+      ],
+      "basis": "Толкование на Деян. 1:2–3",
+      "parents": [],
+      "aliases": [],
+      "related": [
+        "pascha"
+      ],
+      "kind": "topic"
+    },
+    {
+      "id": "fast",
+      "title": "Пост",
+      "sections": [
+        "Духовная жизнь",
+        "Богослужение и праздники"
+      ],
+      "basis": "Огласительное слово на Пасху",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "logos",
+      "title": "Бог Слово",
+      "sections": [
+        "Учение веры"
+      ],
+      "basis": "Толкование на Ин. 1:1",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "id": "virtues",
+      "title": "Добродетели",
+      "sections": [
+        "Добродетели и страсти"
+      ],
+      "basis": "Толковый Апостол, зачало 50, толкование Максима",
+      "parents": [],
+      "aliases": [],
+      "related": [],
+      "kind": "topic"
+    },
+    {
+      "kind": "question",
+      "id": "q-what",
+      "title": "Что такое молитва?",
+      "parents": [
+        "prayer"
+      ],
+      "basis": "Лествица, слово 28"
+    },
+    {
+      "kind": "question",
+      "id": "q-simple",
+      "title": "Как молиться простыми словами?",
+      "parents": [
+        "prayer"
+      ],
+      "basis": "Пример мытаря, слово 28"
+    },
+    {
+      "kind": "question",
+      "id": "q-start",
+      "title": "С чего начать молитву?",
+      "parents": [
+        "prayer",
+        "thanks"
+      ],
+      "basis": "Порядок молитвы в слове 28"
+    },
+    {
+      "kind": "question",
+      "id": "q-focus",
+      "title": "Как удержать внимание на общей молитве?",
+      "parents": [
+        "attention",
+        "common"
+      ],
+      "basis": "Лествица, слово 19"
+    },
+    {
+      "kind": "question",
+      "id": "q-repent",
+      "title": "Что значит начать новую жизнь после греха?",
+      "parents": [
+        "repent",
+        "renew"
+      ],
+      "basis": "Лествица, слово 5"
+    },
+    {
+      "kind": "question",
+      "id": "q-help",
+      "title": "Можно ли просить Бога о помощи, если много согрешил?",
+      "parents": [
+        "prayer",
+        "doubt",
+        "mercy"
+      ],
+      "basis": "Зачало 50, толкование о двоедушии"
+    },
+    {
+      "kind": "question",
+      "id": "q-trial",
+      "title": "Как переносить испытания?",
+      "parents": [
+        "trial",
+        "patience"
+      ],
+      "basis": "Толкование на Иак. 1:12"
+    },
+    {
+      "kind": "question",
+      "id": "q-evil",
+      "title": "Всякое ли испытание ведёт ко злу?",
+      "parents": [
+        "trial"
+      ],
+      "basis": "Зачало 50, толкование Оригена"
+    },
+    {
+      "kind": "question",
+      "id": "q-feast",
+      "title": "Можно ли радоваться Пасхе, если не постился?",
+      "parents": [
+        "pascha",
+        "fast"
+      ],
+      "basis": "Огласительное слово"
+    },
+    {
+      "kind": "question",
+      "id": "q-after",
+      "title": "Почему после Крещения бывают искушения?",
+      "parents": [
+        "trial",
+        "baptism"
+      ],
+      "basis": "Беседа на Мф. 4:1"
+    },
+    {
+      "kind": "question",
+      "id": "q-resent",
+      "title": "Как перестать помнить обиду?",
+      "parents": [
+        "resentment",
+        "anger"
+      ],
+      "basis": "Лествица, слово 9"
+    },
+    {
+      "kind": "question",
+      "id": "q-fear",
+      "title": "Как бороться со страхом?",
+      "parents": [
+        "fear"
+      ],
+      "basis": "Лествица, слово 21. Монашеское наставление"
+    }
+  ],
+  "fragments": [
+    {
+      "id": "ladder-1",
+      "links": [
+        "renounce"
+      ],
+      "reason": "Лествица · Слово 1. О отречении жития (мира) (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69537b0dc8b9c9425def3a0c",
+          "version": "d649a39b"
+        }
+      ]
+    },
+    {
+      "id": "ladder-2",
+      "links": [
+        "detachment"
+      ],
+      "reason": "Лествица · Слово 2. О безпристрастии сиречь печали (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "695397eac8b9c9425def3a12",
+          "version": "86d2f184"
+        }
+      ]
+    },
+    {
+      "id": "ladder-3",
+      "links": [
+        "stranger"
+      ],
+      "reason": "Лествица · Слово 3. О странничестве (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69539b8fc8b9c9425def3a14",
+          "version": "45fb24ec"
+        }
+      ]
+    },
+    {
+      "id": "ladder-4",
+      "links": [
+        "obedience"
+      ],
+      "reason": "Лествица · Слово 4. О блаженнем и приснопамятнем послушании (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "6953a0eec8b9c9425def3a16",
+          "version": "115dcf41"
+        }
+      ]
+    },
+    {
+      "id": "ladder-5",
+      "links": [
+        "repent"
+      ],
+      "reason": "Лествица · Слово 5. О покаянии попеченне и явственне, в немже и житие святых онех осужденник и о темнице. (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "6956c835c8b9c9425def3a20",
+          "version": "4cc62a4e"
+        }
+      ]
+    },
+    {
+      "id": "ladder-6",
+      "links": [
+        "death"
+      ],
+      "reason": "Лествица · Слово 6. О памяти смерти (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "6956cdecc8b9c9425def3a22",
+          "version": "65291a50"
+        }
+      ]
+    },
+    {
+      "id": "ladder-7",
+      "links": [
+        "tears"
+      ],
+      "reason": "Лествица · Слово 7. О радостотворнем плачи (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "6956cfd9c8b9c9425def3a24",
+          "version": "31f9f621"
+        }
+      ]
+    },
+    {
+      "id": "ladder-8",
+      "links": [
+        "anger",
+        "meek"
+      ],
+      "reason": "Лествица · Слово 8. О безгневии и кротости (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "6956d2fec8b9c9425def3a26",
+          "version": "a85a0662"
+        }
+      ]
+    },
+    {
+      "id": "ladder-9",
+      "links": [
+        "resentment",
+        "q-resent"
+      ],
+      "reason": "Лествица · Слово 9. О памятозлобии (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69581bf4c8b9c9425def3a28",
+          "version": "7340f140"
+        }
+      ]
+    },
+    {
+      "id": "ladder-10",
+      "links": [
+        "slander"
+      ],
+      "reason": "Лествица · Слово 10. О клевете (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69581d02c8b9c9425def3a2a",
+          "version": "7b466a47"
+        }
+      ]
+    },
+    {
+      "id": "ladder-11",
+      "links": [
+        "speech"
+      ],
+      "reason": "Лествица · Слово 11. О многословии и молчании (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69581df0c8b9c9425def3a2c",
+          "version": "a44f54fc"
+        }
+      ]
+    },
+    {
+      "id": "ladder-12",
+      "links": [
+        "lies"
+      ],
+      "reason": "Лествица · Слово 12. О лжи (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69581ee4c8b9c9425def3a2e",
+          "version": "f42b6616"
+        }
+      ]
+    },
+    {
+      "id": "ladder-13",
+      "links": [
+        "despondency"
+      ],
+      "reason": "Лествица · Слово 13. О унынии (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69581f6ec8b9c9425def3a30",
+          "version": "52fed3d4"
+        }
+      ]
+    },
+    {
+      "id": "ladder-14",
+      "links": [
+        "gluttony"
+      ],
+      "reason": "Лествица · Слово 14. О всем любезном и владыце лукавом чреве (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69582136c8b9c9425def3a32",
+          "version": "1fa22865"
+        }
+      ]
+    },
+    {
+      "id": "ladder-15",
+      "links": [
+        "purity"
+      ],
+      "reason": "Лествица · Слово 15. О нетленней в тленных от трудов и потом чистоте и целомудрии (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "6958233ec8b9c9425def3a34",
+          "version": "fe92cb71"
+        }
+      ]
+    },
+    {
+      "id": "ladder-16",
+      "links": [
+        "money"
+      ],
+      "reason": "Лествица · Слово 16. О сребролюбии (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "695828c6c8b9c9425def3a36",
+          "version": "59cf4426"
+        }
+      ]
+    },
+    {
+      "id": "ladder-17",
+      "links": [
+        "poverty"
+      ],
+      "reason": "Лествица · Слово 17. О к небеси текущем нестяжании (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "695828c8c8b9c9425def3a37",
+          "version": "3ceae72c"
+        }
+      ]
+    },
+    {
+      "id": "ladder-18",
+      "links": [
+        "numbness"
+      ],
+      "reason": "Лествица · Слово 18. О нечувстве, сиречь умерщвлении души и смерти ума, прежде смерти тела (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69582a0fc8b9c9425def3a3a",
+          "version": "75a817be"
+        }
+      ]
+    },
+    {
+      "id": "ladder-19",
+      "links": [
+        "common"
+      ],
+      "reason": "Лествица · Слово 19. О сне и молитве, и еже о дружине псалмопению (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69582aeec8b9c9425def3a3c",
+          "version": "4ab573e0"
+        }
+      ]
+    },
+    {
+      "id": "ladder-20",
+      "links": [
+        "vigil"
+      ],
+      "reason": "Лествица · Слово 20. О бдении телеснем, како тем бывает духовное, и како подобает то проходити (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69582ba6c8b9c9425def3a3e",
+          "version": "67d47ab9"
+        }
+      ]
+    },
+    {
+      "id": "ladder-21",
+      "links": [
+        "fear",
+        "q-fear"
+      ],
+      "reason": "Лествица · Слово 21. О немужественнем страховании (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69582cc5c8b9c9425def3a40",
+          "version": "ff39c14f"
+        }
+      ]
+    },
+    {
+      "id": "ladder-22",
+      "links": [
+        "vanity"
+      ],
+      "reason": "Лествица · Слово 22. О многообразнем тщеславии (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "695971f8c8b9c9425def3a42",
+          "version": "06712e61"
+        }
+      ]
+    },
+    {
+      "id": "ladder-23",
+      "links": [
+        "pride"
+      ],
+      "reason": "Лествица · Слово 23. О безглавней гордыни, в немже и о нечистых помыслех хульных (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69597561c8b9c9425def3a44",
+          "version": "159920c5"
+        }
+      ]
+    },
+    {
+      "id": "ladder-24",
+      "links": [
+        "meek"
+      ],
+      "reason": "Лествица · Слово 24. О кротости, и простоте, и незлобии, и лукавсве, ухищренных, а не естественных (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "6959774ac8b9c9425def3a46",
+          "version": "433fc417"
+        }
+      ]
+    },
+    {
+      "id": "ladder-25",
+      "links": [
+        "humility"
+      ],
+      "reason": "Лествица · Слово 25. О погублении страстей вышнейшем смиренномудрии, в невидимом чувстве бывающем: иже восхождением сим возможе, да дерзает: учителя бо Христа подражав, спасен бысть (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "695978a6c8b9c9425def3a48",
+          "version": "5679e291"
+        }
+      ]
+    },
+    {
+      "id": "ladder-26",
+      "links": [
+        "discern"
+      ],
+      "reason": "Лествица · Слово 26. О разсуждении помысл, и страстей, и добродетелей (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69597bd8c8b9c9425def3a4a",
+          "version": "ef560ea2"
+        }
+      ]
+    },
+    {
+      "id": "ladder-27",
+      "links": [
+        "silence"
+      ],
+      "reason": "Лествица · Слово 27. О священнем тела и души безмолвии (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "695ac1d1c8b9c9425def3a4c",
+          "version": "105526ce"
+        }
+      ]
+    },
+    {
+      "id": "ladder-28",
+      "links": [
+        "prayer"
+      ],
+      "reason": "Лествица · Слово 28. О священней и матери добродетелей, блаженней молитве: и о умнем в ней и чувственнем предстоянии (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "695ac532c8b9c9425def3a4e",
+          "version": "8b2ae669"
+        }
+      ]
+    },
+    {
+      "id": "ladder-29",
+      "links": [
+        "freedom"
+      ],
+      "reason": "Лествица · Слово 29. О наземнем небеси: богоподражательнем безстрастии, и совершенстве: и воскресении души, прежде общаго воскресения (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "695ac75fc8b9c9425def3a50",
+          "version": "f33030ad"
+        }
+      ]
+    },
+    {
+      "id": "ladder-30",
+      "links": [
+        "three"
+      ],
+      "reason": "Лествица · Слово 30. О союзе добродетельныя троицы в добродетелех (по заглавию)",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "695ac88ec8b9c9425def3a52",
+          "version": "f028d03c"
+        }
+      ]
+    },
+    {
+      "id": "study-0-2",
+      "links": [
+        "prayer",
+        "q-what"
+      ],
+      "reason": "Лествица: что называется молитвой. Определение молитвы у Иоанна Лествичника. Это авторское аскетическое объяснение, а не перевод евангельского текста.",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "695ac532c8b9c9425def3a4e",
+          "from": "b-6a227e8c-0",
+          "to": "b-6a227e8c-0",
+          "version": "8b2ae669"
+        }
+      ]
+    },
+    {
+      "id": "study-0-3",
+      "links": [
+        "prayer",
+        "q-simple"
+      ],
+      "reason": "Простота обращения. Краткий образ молитвы мытаря связывает предыдущее чтение с аскетическим наставлением.",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "695ac532c8b9c9425def3a4e",
+          "from": "b-84be3d9c-0",
+          "to": "b-84be3d9c-0",
+          "version": "8b2ae669"
+        }
+      ]
+    },
+    {
+      "id": "study-0-4",
+      "links": [
+        "thanks",
+        "q-start"
+      ],
+      "reason": "Благодарение, исповедание и просьба. Обратите внимание на последовательность молитвенного обращения; отрывок описывает монашеское наставление.",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "695ac532c8b9c9425def3a4e",
+          "from": "b-4bcb5a13-0",
+          "to": "b-4bcb5a13-0",
+          "version": "8b2ae669"
+        }
+      ]
+    },
+    {
+      "id": "study-0-5",
+      "links": [
+        "attention",
+        "common",
+        "q-focus"
+      ],
+      "reason": "Лествица: внимание в псалмопении. Сопоставьте личное обращение и участие в общем псалмопении. Практические указания относятся к исходной монашеской среде.",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "69582aeec8b9c9425def3a3c",
+          "from": "b-1cf5a40c-0",
+          "to": "b-1cf5a40c-0",
+          "version": "4ab573e0"
+        }
+      ]
+    },
+    {
+      "id": "study-1-2",
+      "links": [
+        "renew",
+        "baptism",
+        "conscience",
+        "q-repent"
+      ],
+      "reason": "Лествица: покаяние как начало новой жизни. Определения автора читаются в монашеском контексте. Описания подвигов далее в книге не являются назначением личного правила.",
+      "addresses": [
+        {
+          "book": "695268f3f86313eabc66f3da",
+          "text": "6956c835c8b9c9425def3a20",
+          "from": "b-40bee977-0",
+          "to": "b-40bee977-0",
+          "version": "4cc62a4e"
+        }
+      ]
+    },
+    {
+      "id": "study-2-1",
+      "links": [
+        "logos"
+      ],
+      "reason": "Златоуст: «В начале бе». Во втором слове на Иоанна автор объясняет выражение «В начале бе». Сопоставление относится к Ин 1:1.",
+      "addresses": [
+        {
+          "book": "63e0a13761c39059532d1f2d",
+          "text": "63ef3d0a8bf7f42e3df77df4",
+          "from": "b-53420e7a-0",
+          "to": "b-53420e7a-0",
+          "version": "73b14974"
+        }
+      ]
+    },
+    {
+      "id": "study-2-3",
+      "links": [
+        "resurrection"
+      ],
+      "reason": "Толковый апостол: свидетельство после Воскресения. Отрывок сборника сохраняет авторскую атрибуцию, напечатанную в тексте. Это толкование Деян 1:2–3.",
+      "addresses": [
+        {
+          "book": "63e0a18f61c39059532d1f2e",
+          "text": "63f50ec53f71d33cda1d9f3d",
+          "from": "b-d4bd2fb0-0",
+          "to": "b-d4bd2fb0-0",
+          "version": "64c91223"
+        }
+      ]
+    },
+    {
+      "id": "pascha-word",
+      "links": [
+        "pascha",
+        "fast",
+        "resurrection",
+        "q-feast"
+      ],
+      "reason": "Огласительное слово приглашает к пасхальной радости постившихся и не постившихся.",
+      "addresses": [
+        {
+          "book": "63cffe1fa0245854ba1d7914",
+          "text": "63cffe68111f4300dcdb4fbc",
+          "from": "b-c5106666-0",
+          "to": "b-c5106666-0",
+          "version": "afb11b9d"
+        }
+      ]
+    },
+    {
+      "id": "james-50-6",
+      "links": [
+        "trial",
+        "patience",
+        "q-trial"
+      ],
+      "reason": "Терпение и радость в испытаниях",
+      "addresses": [
+        {
+          "book": "63e0a18f61c39059532d1f2e",
+          "text": "6a830695bf9411b8a617d20f",
+          "from": "b-c73663a1-0",
+          "to": "b-74c6ee41-0",
+          "version": "c0231305"
+        }
+      ]
+    },
+    {
+      "id": "james-50-14",
+      "links": [
+        "wisdom",
+        "prayer"
+      ],
+      "reason": "Прошение премудрости свыше",
+      "addresses": [
+        {
+          "book": "63e0a18f61c39059532d1f2e",
+          "text": "6a830695bf9411b8a617d20f",
+          "from": "b-2beeb2c3-0",
+          "to": "b-2beeb2c3-0",
+          "version": "c0231305"
+        }
+      ]
+    },
+    {
+      "id": "james-50-18",
+      "links": [
+        "doubt",
+        "prayer",
+        "humility",
+        "mercy",
+        "q-help"
+      ],
+      "reason": "Златоуст о сомнении в милосердии Божием после греха",
+      "addresses": [
+        {
+          "book": "63e0a18f61c39059532d1f2e",
+          "text": "6a830695bf9411b8a617d20f",
+          "from": "b-758471bc-0",
+          "to": "b-758471bc-0",
+          "version": "c0231305"
+        }
+      ]
+    },
+    {
+      "id": "james-50-22",
+      "links": [
+        "trial",
+        "patience",
+        "q-trial"
+      ],
+      "reason": "Обетование претерпевшему искушение, Иак. 1:12",
+      "addresses": [
+        {
+          "book": "63e0a18f61c39059532d1f2e",
+          "text": "6a830695bf9411b8a617d20f",
+          "from": "b-7513b058-0",
+          "to": "b-7513b058-0",
+          "version": "c0231305"
+        }
+      ]
+    },
+    {
+      "id": "james-50-26",
+      "links": [
+        "trial",
+        "q-evil"
+      ],
+      "reason": "Ориген различает испытание на пользу и побуждение ко злу",
+      "addresses": [
+        {
+          "book": "63e0a18f61c39059532d1f2e",
+          "text": "6a830695bf9411b8a617d20f",
+          "from": "b-360f6bec-0",
+          "to": "b-360f6bec-0",
+          "version": "c0231305"
+        }
+      ]
+    },
+    {
+      "id": "james-50-28",
+      "links": [
+        "conscience",
+        "trial"
+      ],
+      "reason": "Тягота совести после совершённого греха",
+      "addresses": [
+        {
+          "book": "63e0a18f61c39059532d1f2e",
+          "text": "6a830695bf9411b8a617d20f",
+          "from": "b-e4263b58-0",
+          "to": "b-e4263b58-0",
+          "version": "c0231305"
+        }
+      ]
+    },
+    {
+      "id": "james-50-34",
+      "links": [
+        "virtues",
+        "meek",
+        "humility"
+      ],
+      "reason": "Максим различает благое даяние и совершенный дар",
+      "addresses": [
+        {
+          "book": "63e0a18f61c39059532d1f2e",
+          "text": "6a830695bf9411b8a617d20f",
+          "from": "b-81f7bf33-0",
+          "to": "b-81f7bf33-0",
+          "version": "c0231305"
+        }
+      ]
+    },
+    {
+      "id": "matthew-4",
+      "links": [
+        "trial",
+        "baptism",
+        "q-after"
+      ],
+      "reason": "Беседа начинается с Мф 4:1 и объясняет, почему искушение следует за Крещением.",
+      "addresses": [
+        {
+          "book": "6797627444236fa4ab11574c",
+          "text": "67d2a9de935c3ab817eba413",
+          "from": "b-1b3177c4-0",
+          "to": "b-1b3177c4-0",
+          "version": "90c73d52"
+        }
+      ]
+    }
+  ]
+}
