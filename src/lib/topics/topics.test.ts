@@ -114,3 +114,9 @@ test("Правка середины диапазона, повтор начал�
   other.set("b", { ...b, published: false });
   assert.deepEqual(project(terms, [row], other), { concepts: [], hits: [] });
 });
+
+test("В справочнике видны принятые темы без мест, вопросы без мест скрыты", () => {
+  const data = project(terms, [], new Map(), false, true);
+  assert.deepEqual(data.concepts.map(c => c.id), terms.filter(t => t.kind === "topic").map(t => t.id));
+  assert.deepEqual(data.hits, []);
+});

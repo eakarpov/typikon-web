@@ -133,6 +133,7 @@ export default function Index({
   const list = [...data.concepts].sort((a, b) =>
     a.title.localeCompare(b.title, "ru"),
   );
+  const hasQuestions = list.some((t) => t.kind === "question");
   const active = list.find((t) => t.id === id);
   const results = active ? lookup(data, active.id, sub) : [];
   const editions = data.hits.flatMap((h) => h.readings);
@@ -148,13 +149,13 @@ export default function Index({
     const restore = () => {
       const p = new URLSearchParams(location.search);
       search(p.get("q") || "");
-      setTab(p.get("tab") === "question" ? "question" : "topic");
+      setTab(hasQuestions && p.get("tab") === "question" ? "question" : "topic");
       filter(p.get("section") || "");
     };
     restore();
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
-  }, [preview]);
+  }, [preview, hasQuestions]);
   function go(next?: string, children = false) {
     pick(next);
     include(children);
@@ -243,7 +244,7 @@ export default function Index({
               Прямых привязок пока нет.{" "}
               {children.length
                 ? "Включите подтемы или выберите подтему выше."
-                : "Откройте связанный вопрос."}
+                : "Выберите другую тему."}
             </p>
           )}
           {results.map((h) => (
@@ -277,13 +278,13 @@ export default function Index({
           </details>
           <input
             type="search"
-            aria-label="Поиск по темам и вопросам"
-            placeholder="Тема, синоним или вопрос"
+            aria-label={hasQuestions ? "Поиск по темам и вопросам" : "Поиск по темам"}
+            placeholder={hasQuestions ? "Тема, синоним или вопрос" : "Тема или синоним"}
             value={q}
             onChange={(e) => search(e.target.value)}
           />
           <div className={styles.row}>
-            {["topic", "question"].map((k) => (
+            {(hasQuestions ? ["topic", "question"] : ["topic"]).map((k) => (
               <button
                 key={k}
                 aria-pressed={!q && tab === k}

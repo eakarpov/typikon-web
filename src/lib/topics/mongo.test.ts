@@ -97,7 +97,9 @@ test(
           { $set: { content: "Правка\n\nВторой абзац" } },
         );
       assert.deepEqual((await queue(db)).stale, ["f0"]);
-      assert.deepEqual(await catalog(db), { concepts: [], hits: [] });
+      const stale = await catalog(db);
+      assert.deepEqual(stale.hits, []);
+      assert.deepEqual(stale.concepts.map((t) => t.id), ["prayer"]);
     } finally {
       await db.dropDatabase();
       await client.close();

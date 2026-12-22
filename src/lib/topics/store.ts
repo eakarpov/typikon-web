@@ -150,6 +150,7 @@ export function project(
   rows: RecordItem[],
   map: Map<string, Source>,
   full = false,
+  directory = false,
 ): Catalog {
   const approved = terms.filter((t) => t.status === "accepted");
   const valid = new Set(
@@ -181,6 +182,9 @@ export function project(
       links.forEach((x) => used.add(x));
     }
   }
+  // The directory includes approved headings even before the first reading.
+  if (directory)
+    for (const t of approved) if (t.kind === "topic") used.add(t.id);
   const index = new Map(approved.map((t) => [t.id, t]));
   for (const id of used)
     for (const p of index.get(id)?.parents ?? []) if (valid.has(p)) used.add(p);
@@ -216,6 +220,7 @@ export async function catalog(
     rows,
     await sources(db, rows),
     !!filter.place,
+    !filter.place && !filter.text,
   );
   if (filter.text) {
     data.hits = data.hits.filter((h) =>

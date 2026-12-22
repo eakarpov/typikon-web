@@ -1,6 +1,6 @@
 import { normalize, type Target } from "../study/core";
 
-export const enabled = process.env.NEXT_PUBLIC_TOPICS_ENABLED === "1";
+export const enabled = process.env.NEXT_PUBLIC_TOPICS_ENABLED !== "0";
 export type Concept = {
   id: string;
   kind: "topic" | "question";
