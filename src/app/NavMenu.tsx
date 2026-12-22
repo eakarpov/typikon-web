@@ -119,11 +119,11 @@ const NavMenu = ({ showButton, showAdmin, isDevelopment }: {
                 >
                     {messages.dailyReadings}
                 </Link>
-                {topicsEnabled && <Link href="/topics" className={`min-w-fit font-serif ${pathname === "/topics" ? "text-red-600" : ""}`}>Тематический указатель</Link>}
                 <NavGroup
                     title={messages.collections}
                     items={[
                         { href: "/library", label: messages.library },
+                        ...(topicsEnabled ? [{ href: "/topics", label: messages.thematicIndex }] : []),
                         // Библия стоит здесь, а не в библиотеке: у неё своя навигация
                         // по канону и параллельное чтение изданий, которых у обычной
                         // книги собрания нет.

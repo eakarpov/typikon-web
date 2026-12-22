@@ -12,6 +12,7 @@ export const englishUi: UiMessages = {
     dailyReadings: "Daily readings",
     collections: "Collections",
     library: "Library",
+    thematicIndex: "Thematic index",
     bible: "Bible",
     menologion: "Calendar of saints",
     pericopes: "Pericopes",

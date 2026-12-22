@@ -10,6 +10,7 @@ export const russianUi = {
     dailyReadings: "Чтения на день",
     collections: "Собрание",
     library: "Библиотека",
+    thematicIndex: "Тематический указатель",
     bible: "Библия",
     menologion: "Месяцеслов",
     pericopes: "Зачала",
