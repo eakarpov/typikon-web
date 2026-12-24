@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-24",
   "scope_note": "Рабочий расширяемый перечень языков православных общин, исторических переводов и направлений поиска. Наличие колонки не утверждает существования перевода каждой книги. Включены также языки древневосточных традиций для учёта источников; традиция и издание уточняются в ячейке. Изводы и графики учитываются внутри языка.",
   "stages": [
     {
@@ -718,6 +718,14 @@
     {
       "id": "zhitiya-svyatyh",
       "label": "Жития святых"
+    },
+    {
+      "id": "kriny-selnyya",
+      "label": "Крины сельныя, или Цветы прекрасныя"
+    },
+    {
+      "id": "keleynyy-letopisets-tom-4",
+      "label": "Келейный летописец. Сочинения святителя Димитрия Ростовского. Том 4"
     }
   ],
   "cells": [
@@ -29370,6 +29378,66 @@
         "https://st.gimnasia-vtk.ru/073.pdf#page=21"
       ],
       "updated_at": "2026-12-21"
+    },
+    {
+      "book": "kriny-selnyya",
+      "language": "cu",
+      "edition": "РГБ, ф. 178.1, № 1385. Читательская редакция",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "done",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "58 разделов, в том числе 44 главы третьей части и сербское послесловие. Киноварь сохранена. Текст из DOCX без иллюстраций. Полная вычитка по сканам не подтверждена."
+      },
+      "tags": [
+        "Церковнославянский текст"
+      ],
+      "alias": "kriny-selnyya",
+      "evidence": [
+        "https://www.typikon.info/library/kriny-selnyya",
+        "../typikon-web/data/library/library-2026-12-24.json",
+        "Крины_сельныя_—_граматичка_и_лексичка_ревизија.docx SHA-256 b80dfa9aaa4a39fdb88b8c85459d79658f095c25ee135cdcd24558a3d558e0b8",
+        "Содержимое глав, порядок и сноски сверены с данными импорта в локальной и боевой MongoDB."
+      ],
+      "updated_at": "2026-12-24"
+    },
+    {
+      "book": "keleynyy-letopisets-tom-4",
+      "language": "cu",
+      "edition": "Москва, 1817. Часть четвёртая",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "pending",
+        "done",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "200 разделов, включая «Синопсис». 565 сносок. 96 таблиц переданы строками. Текст из DOCX без иллюстраций. Полная вычитка по сканам не подтверждена."
+      },
+      "tags": [
+        "Церковнославянский текст"
+      ],
+      "alias": "keleynyy-letopisets-tom-4",
+      "evidence": [
+        "https://www.typikon.info/library/keleynyy-letopisets-tom-4",
+        "../typikon-web/data/library/library-2026-12-24.json",
+        "Dimitrije_Rostovski_Tom_4.docx SHA-256 e95c35ac18d99c74afb3e6ad7c598f8b6e69bee722428ca43d0328a4b50f5eba",
+        "Содержимое глав, порядок и сноски сверены с данными импорта в локальной и боевой MongoDB."
+      ],
+      "updated_at": "2026-12-24"
     }
   ],
   "references": [
