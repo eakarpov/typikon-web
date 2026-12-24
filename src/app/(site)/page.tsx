@@ -16,6 +16,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {getTodayDate} from "@/utils/dates";
 import HelpBanner from "./HelpBanner";
+import PatristicBooks from "./PatristicBooks";
 import LiturgicalBooks from "./LiturgicalBooks";
 import RuStoreApp from "./RuStoreApp";
 
@@ -183,10 +184,13 @@ export default function Home() {
                       </Suspense>
                   </div>
                   <div className={myFont.variable}>
+                      <ContentToday today={today} />
+                  </div>
+                  <div className={myFont.variable}>
                       <LiturgicalBooks />
                   </div>
                   <div className={myFont.variable}>
-                      <ContentToday today={today} />
+                      <PatristicBooks />
                   </div>
                   <div className={`${myFont.variable} ${csFontVariables}`}>
                       <ContentRandom />

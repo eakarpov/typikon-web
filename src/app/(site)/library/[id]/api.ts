@@ -34,6 +34,7 @@ const loadBook = async (id: string): Promise<[any, any]> => {
                         localField: "texts",
                         foreignField: "_id",
                         pipeline: [
+                            { $match: { public: { $ne: false } } },
                             { $project: { alias: 1, name: 1, type: 1, readiness: 1, dneslovId: 1, bookIndex: 1 } },
                         ],
                         as: "texts"
@@ -44,7 +45,7 @@ const loadBook = async (id: string): Promise<[any, any]> => {
                         "texts": {
                             $sortArray: {
                                 input: "$texts",
-                                sortBy: { bookIndex: 1 }
+                                sortBy: { bookIndex: 1, _id: 1 }
                             },
                         },
                     },
@@ -64,7 +65,7 @@ const loadBook = async (id: string): Promise<[any, any]> => {
     }
 };
 
-export const getItem = cachedTuple(loadBook, ["library-book"], [CacheTag.BOOKS, CacheTag.TEXTS]);
+export const getItem = cachedTuple(loadBook, ["library-book-public-v2"], [CacheTag.BOOKS, CacheTag.TEXTS]);
 
 /**
  * Код издания Библии, если эта карточка библиотеки — издание.

@@ -1,3 +1,5 @@
+import {getItem as getBook} from "@/app/library/[id]/api";
+import {canonicalPath} from "@/lib/contentAliases";
 import FootnoteScope, { FootnoteList } from "@/app/components/FootnoteScope";
 import Poems from "@/app/components/Poems";
 import TextLinkList from "@/app/components/TextLinkList";
@@ -26,6 +28,25 @@ import {TextReadiness} from "@/utils/texts";
 
 import AccentedSwitch from "@/app/reading/[id]/AccentedSwitch";
 import {getAccentedView} from "@/app/reading/[id]/api";
+
+type Chapter = { _id: unknown; alias?: string; name?: string };
+
+function ChapterNavigation({ chapters, id, accents }: { chapters: Chapter[]; id: string; accents: boolean }) {
+    const index = chapters.findIndex(chapter => String(chapter._id) === id);
+    if (index < 0 || chapters.length < 2) return null;
+    const previous = chapters[index - 1];
+    const next = chapters[index + 1];
+    const href = (chapter: Chapter) => canonicalPath("reading", chapter) + (accents ? "?accents=1" : "");
+    return (
+        <nav data-reading-nav aria-label="Главы книги"
+            className="no-pdf grid grid-cols-2 gap-3 py-2 font-serif text-amber-800">
+            {previous && <Link rel="prev" href={href(previous)} title={previous.name}
+                className="min-h-11 py-2 underline underline-offset-4">← Предыдущая глава</Link>}
+            {next && <Link rel="next" href={href(next)} title={next.name}
+                className="col-start-2 min-h-11 py-2 text-right underline underline-offset-4">Следующая глава →</Link>}
+        </nav>
+    );
+}
 
 const Content = async ({ itemPromise, showAccents = false, statia }: { itemPromise: Promise<any>, showAccents?: boolean; statia?: number }) => {
 
@@ -56,6 +77,12 @@ const Content = async ({ itemPromise, showAccents = false, statia }: { itemPromi
             <Redirector alias={item.alias || item.id} />
         );
     }
+
+    const [book] = item.bookId && item.bookPublic !== false && item.public !== false
+        ? await getBook(String(item.bookId)) : [];
+    const navigation = book?.texts && (
+        <ChapterNavigation chapters={book.texts} id={String(item.id)} accents={showAccents} />
+    );
 
     return (
         <FootnoteScope content={item.content} poems={item.poems} footnotes={item.footnotes}>
@@ -115,6 +142,7 @@ const Content = async ({ itemPromise, showAccents = false, statia }: { itemPromi
                     </h1>
                 </div>
             </div>
+            {navigation}
             <Poems value={item.poems} footnotes={item.footnotes} markdown={item.newUi} />
 
             </>}>
@@ -125,6 +153,7 @@ const Content = async ({ itemPromise, showAccents = false, statia }: { itemPromi
                 {statia<parts.length&&<Link className="underline min-h-11 p-2" href={`/reading/${item.alias||item.id}?statia=${statia+1}`}>Следующая статия →</Link>}
             </nav>}
             <AccentedReading item={item} showAccents={showAccents} />
+            {navigation}
             <ReadingPlanStep textId={String(item.id)} statia={statia} />
             </ReadingFocus>
             {item.info && (
