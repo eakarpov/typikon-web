@@ -31,19 +31,43 @@ import {getAccentedView} from "@/app/reading/[id]/api";
 
 type Chapter = { _id: unknown; alias?: string; name?: string };
 
-function ChapterNavigation({ chapters, id, accents }: { chapters: Chapter[]; id: string; accents: boolean }) {
+function ChapterNavigation({ chapters, id, accents, bookHref }: {
+    chapters: Chapter[];
+    id: string;
+    accents: boolean;
+    bookHref: string;
+}) {
     const index = chapters.findIndex(chapter => String(chapter._id) === id);
-    if (index < 0 || chapters.length < 2) return null;
-    const previous = chapters[index - 1];
-    const next = chapters[index + 1];
-    const href = (chapter: Chapter) => canonicalPath("reading", chapter) + (accents ? "?accents=1" : "");
+    if (index < 0) return null;
+
+    const neighbor = (chapter: Chapter | undefined, direction: "prev" | "next") => {
+        if (!chapter) return null;
+        const previous = direction === "prev";
+        const href = canonicalPath("reading", chapter) + (accents ? "?accents=1" : "");
+        return (
+            <Link rel={direction} href={href}
+                className={`row-start-1 min-w-0 group ${previous ? "col-start-1" : "col-start-2 text-right sm:col-start-3"}`}>
+                <span className="block py-2 underline underline-offset-4">
+                    {previous && <span aria-hidden="true">← </span>}
+                    <span className="sr-only sm:not-sr-only">{previous ? "Предыдущая глава" : "Следующая глава"}</span>
+                    {!previous && <span aria-hidden="true"> →</span>}
+                </span>
+                <span className="block text-sm leading-snug [overflow-wrap:anywhere] group-hover:underline">
+                    {chapter.name || `Глава ${previous ? index : index + 2}`}
+                </span>
+            </Link>
+        );
+    };
+
     return (
         <nav data-reading-nav aria-label="Главы книги"
-            className="no-pdf grid grid-cols-2 gap-3 py-2 font-serif text-amber-800">
-            {previous && <Link rel="prev" href={href(previous)} title={previous.name}
-                className="min-h-11 py-2 underline underline-offset-4">← Предыдущая глава</Link>}
-            {next && <Link rel="next" href={href(next)} title={next.name}
-                className="col-start-2 min-h-11 py-2 text-right underline underline-offset-4">Следующая глава →</Link>}
+            className="no-pdf grid grid-cols-2 items-start gap-x-4 py-2 font-serif text-amber-800 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+            {neighbor(chapters[index - 1], "prev")}
+            <Link href={bookHref}
+                className="z-10 col-span-2 col-start-1 row-start-1 justify-self-center py-2 underline underline-offset-4 sm:col-span-1 sm:col-start-2">
+                Оглавление
+            </Link>
+            {neighbor(chapters[index + 1], "next")}
         </nav>
     );
 }
@@ -81,7 +105,8 @@ const Content = async ({ itemPromise, showAccents = false, statia }: { itemPromi
     const [book] = item.bookId && item.bookPublic !== false && item.public !== false
         ? await getBook(String(item.bookId)) : [];
     const navigation = book?.texts && (
-        <ChapterNavigation chapters={book.texts} id={String(item.id)} accents={showAccents} />
+        <ChapterNavigation chapters={book.texts} id={String(item.id)} accents={showAccents}
+            bookHref={canonicalPath("library", book)} />
     );
 
     return (
