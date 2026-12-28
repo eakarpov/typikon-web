@@ -1,3 +1,4 @@
+import { canonOptions } from "./canonComparison";
 import { chantHistorySql, inSeries, linkedHymns, supportedWitness, sameCommemoration } from "./chantHistorySql";
 import { rulesDb } from "./rulesDb";
 import { getCanon } from "./canons";
@@ -60,7 +61,7 @@ export function canonHistoryFlags(ids: string[]) {
         FROM canons c WHERE c.canon_id IN (${ids.map(() => "?").join(",")})`,
         )
         .all(...ids) as { id: string; people: number; related: number }[];
-    for (const r of rows) if (r.related || r.people) flags.set(r.id, r.people);
+    for (const r of rows) if (r.related || r.people || canonOptions(r.id).length) flags.set(r.id, r.people);
     return flags;
 }
 
@@ -89,6 +90,8 @@ export function canonHistory(id: string) {
 }
 
 type Hymn = {
+    edition: string | null;
+    role: string | null;
     id: number;
     text: string;
     groupId: number | null;
@@ -105,6 +108,7 @@ type Hymn = {
     model: string | null;
 };
 type Parallel = Pick<Hymn, "id" | "memory" | "service" | "kind" | "language" | "book"> & {
+    text: string;
     relation: string;
     method: string;
     edition: string | null;
@@ -115,12 +119,19 @@ type Parallel = Pick<Hymn, "id" | "memory" | "service" | "kind" | "language" | "
 export function chantHistory(id: number, dataset: string) {
     const db = rulesDb();
     if (!db || !Number.isSafeInteger(id) || !dataset || rules().datasetRevision !== dataset) return null;
+    // Some AGES canons predate edition_id. Their ids contain the edition key after en-.
+    const hasEditions = db.prepare("SELECT 1 FROM sqlite_master WHERE name='editions'").get();
+    const edition = (alias: "ci" | "p") =>
+        hasEditions
+            ? `(SELECT e.label FROM editions e WHERE e.source_book=g.source_book OR
+          (${alias}.language='en' AND e.source_book LIKE 'en-%' AND ${alias}.canon_id LIKE 'en-'||e.source_book||'-%') LIMIT 1)`
+            : "NULL";
     const chant = db
         .prepare(
             `SELECT ci.item_id id,ci.text,ci.content_unit unit,ci.canon_id canonId,ci.ode,
         g.group_id groupId,g.group_label label,g.source_url source,m.label memory,m.book,
         coalesce(g.service,c.service) service,coalesce(g.service_kind,c.service_kind) kind,
-        ci.language,g.podoben model
+        ci.language,g.podoben model,c.role,${edition("ci")} edition
         FROM content_items ci LEFT JOIN groups g USING(group_id) LEFT JOIN canons c USING(canon_id)
         LEFT JOIN memories m ON m.memory_id=coalesce(g.memory_id,c.memory_id)
         WHERE ci.item_id=? AND ${chantHistorySql(db)}`,
@@ -134,18 +145,13 @@ export function chantHistory(id: number, dataset: string) {
         )
         .all(id) as Pick<Hymn, "id" | "text" | "unit">[];
     const links = linkedHymns(db);
-    // Some AGES canons predate edition_id. Their ids contain the edition key after en-.
-    const edition = db.prepare("SELECT 1 FROM sqlite_master WHERE name='editions'").get()
-        ? `(SELECT e.label FROM editions e WHERE e.source_book=g.source_book OR
-          (p.language='en' AND e.source_book LIKE 'en-%' AND p.canon_id LIKE 'en-'||e.source_book||'-%') LIMIT 1)`
-        : "NULL";
     const related = links
         ? (db
               .prepare(
                   `WITH pairs AS (
-        SELECT peer.item_id id,peer.group_id,peer.canon_id,peer.ode,peer.language,l.kind relation,l.method
+        SELECT peer.item_id id,peer.group_id,peer.canon_id,peer.ode,peer.language,peer.text,l.kind relation,l.method
         FROM content_items ci, ${links} AND ci.item_id=?
-    ) SELECT p.id,p.language,p.relation,p.method,m.label memory,m.book,p.canon_id canonId,p.ode,${edition} edition,
+    ) SELECT p.id,p.text,p.language,p.relation,p.method,m.label memory,m.book,p.canon_id canonId,p.ode,${edition("p")} edition,
         coalesce(g.service,c.service) service,coalesce(g.service_kind,c.service_kind) kind
         FROM pairs p LEFT JOIN groups g USING(group_id) LEFT JOIN canons c USING(canon_id)
         LEFT JOIN memories m ON m.memory_id=coalesce(g.memory_id,c.memory_id) ORDER BY p.id`,
@@ -157,7 +163,7 @@ export function chantHistory(id: number, dataset: string) {
     if (chant.unit === "stichera" && chant.book === "octoechos" && chant.groupId) {
         const legacy = db
             .prepare(
-                `SELECT i.item_id id,m.label memory,m.book,g.service,g.service_kind kind,i.language,null ode,null canonId,null edition,
+                `SELECT i.item_id id,i.text,m.label memory,m.book,g.service,g.service_kind kind,i.language,null ode,null canonId,null edition,
             'same-text' relation,'exact' method FROM content_items i JOIN groups g USING(group_id)
             JOIN memories m USING(memory_id) WHERE i.group_id!=? AND i.language=? AND i.content_unit='stichera'
             AND i.text=? AND m.book='octoechos' ORDER BY i.item_id`,

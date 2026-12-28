@@ -1,0 +1,326 @@
+@font-face {
+    font-family: ComparisonGe;
+    src: url(/resources/reading-fonts/dejavu-sans-georgian-db7b58e6ac980062.woff2);
+    font-display: swap;
+}
+@font-face {
+    font-family: ComparisonJa;
+    src: url(/resources/reading-fonts/noto-serif-japanese-4cdae342d738f76e.woff2);
+    font-display: swap;
+}
+.page {
+    --ink: #302821;
+    --red: #862f29;
+    --dim: #6c635a;
+    --line: #dbd3c7;
+    --paper: #fcfaf5;
+    --shade: #f2eee5;
+    --reading-base: 24px;
+    color: var(--ink);
+    background: var(--paper);
+    font:
+        16px/1.5 system-ui,
+        sans-serif;
+    max-width: 1100px;
+    width: 100%;
+    margin: auto;
+    padding: 20px 24px 36px;
+    overflow-wrap: anywhere;
+}
+@media (prefers-color-scheme: dark) {
+    .page {
+        --ink: #f4eee3;
+        --red: #ffa796;
+        --dim: #c8bfb4;
+        --line: #574c44;
+        --paper: #211e1a;
+        --shade: #302a23;
+    }
+}
+.page a,
+.page button,
+.page select {
+    color: var(--red);
+    cursor: pointer;
+    text-underline-offset: 4px;
+    text-decoration: none;
+}
+.page a:hover,
+.page button:hover {
+    text-decoration: underline;
+}
+.page button,
+.page select {
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 10px;
+    background: var(--paper);
+}
+.page button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.top button:first-child {
+    border-radius: 6px 0 0 6px;
+}
+.top button + button {
+    border-radius: 0 6px 6px 0;
+    border-left: none;
+}
+.page h1 {
+    font:
+        normal clamp(27px, 4vw, 41px) / 1.15 Georgia,
+        serif;
+    margin: 23px 0 0;
+    text-wrap: balance;
+}
+.meta {
+    color: var(--dim);
+    font-size: 15px;
+    margin-top: 8px;
+}
+.note {
+    margin-top: 24px;
+    background: var(--shade);
+    padding: 13px 18px;
+    font-size: 15px;
+    border-left: 3px solid #b2874e;
+}
+.note strong {
+    color: var(--red);
+    font-weight: 550;
+}
+.pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 28px;
+}
+.pair article {
+    display: flex;
+    flex-direction: column;
+    grid-row: 1;
+    min-width: 0;
+}
+.pair article:first-of-type {
+    grid-column: 1;
+    padding-right: 32px;
+}
+.pair article + article {
+    grid-column: 2;
+    padding-left: 32px;
+    border-left: 1px solid var(--line);
+}
+.picker {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    z-index: 1;
+    margin-left: 32px;
+}
+.picker select {
+    font-weight: 550;
+    font-size: 16px;
+    max-width: 100%;
+}
+.head {
+    font-size: 17px;
+    font-weight: 550;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+}
+.peerName {
+    display: none;
+}
+.page small,
+.page summary {
+    color: var(--dim);
+    font-size: 14px;
+}
+.page small {
+    min-height: 21px;
+}
+.page summary {
+    cursor: pointer;
+}
+.text {
+    font:
+        var(--reading-base) / 1.62 var(--font-old-standard),
+        Georgia,
+        serif;
+    margin: 21px 0 22px;
+    white-space: pre-wrap;
+}
+.text:lang(ka) {
+    font-family: ComparisonGe, serif;
+}
+.text:lang(ja) {
+    font-family: ComparisonJa, serif;
+}
+.text[data-script="church"] {
+    font-family: var(--cs-font, var(--font-monomakh)), serif;
+}
+.text::first-letter {
+    color: var(--red);
+}
+.links {
+    margin-top: auto;
+    font-size: 15px;
+    display: flex;
+    gap: 10px 24px;
+    flex-wrap: wrap;
+}
+.page details {
+    margin-top: 28px;
+    max-width: 760px;
+}
+.page details p {
+    font-size: 15px;
+    margin-top: 12px;
+}
+@media (max-width: 740px) {
+    .page {
+        --reading-base: 21px;
+        padding: 12px 10px 22px;
+    }
+    .page h1 {
+        margin-top: 14px;
+    }
+    .note {
+        padding: 10px 12px;
+        margin-top: 16px;
+    }
+    .pair {
+        display: block;
+        margin-top: 14px;
+    }
+    .picker {
+        margin-left: 0;
+    }
+    .peerName {
+        display: block;
+    }
+    .pair article:first-of-type {
+        padding: 0;
+    }
+    .pair article + article {
+        padding: 15px 0 0;
+        margin-top: 20px;
+        border: 0;
+        border-top: 1px solid var(--line);
+    }
+    .text {
+        margin: 10px 0 14px;
+    }
+    .head {
+        font-size: 16px;
+    }
+    .meta {
+        font-size: 14px;
+    }
+}
+.versions,
+.languages,
+.row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 40px;
+}
+.versions {
+    margin-top: 22px;
+    align-items: baseline;
+    font-weight: 550;
+}
+.versions select {
+    max-width: 100%;
+    font-size: 16px;
+}
+.versions small {
+    display: block;
+    font-weight: 400;
+    margin-top: 5px;
+}
+.songs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+    scroll-margin-top: 90px;
+}
+.songs a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
+.ode {
+    scroll-margin-top: 80px;
+    margin: 26px 0 42px;
+}
+.ode h2 {
+    color: var(--red);
+    font:
+        28px Georgia,
+        serif;
+}
+.languages {
+    margin: 18px 0 8px;
+    font-weight: 550;
+}
+.row {
+    border-top: 1px solid var(--line);
+    padding: 14px 0 0;
+}
+.unpaired {
+    grid-column: 1/-1;
+    margin-bottom: 12px;
+}
+.canon .text {
+    font-size: calc(var(--reading-base) + var(--canon-size));
+    margin: 0 0 16px;
+}
+.mobileLang {
+    display: none;
+}
+@media (max-width: 740px) {
+    .versions,
+    .row {
+        display: block;
+    }
+    .versions > div + div {
+        margin-top: 8px;
+    }
+    .languages {
+        display: none;
+    }
+    .mobileLang {
+        display: block;
+        font-weight: 550;
+        margin-bottom: 6px;
+    }
+    .row article {
+        margin-bottom: 16px;
+    }
+    .ode .top {
+        margin-bottom: 12px;
+    }
+    .songs a {
+        width: 39px;
+        height: 39px;
+    }
+}
+
+.versions small:empty {
+    display: none;
+}

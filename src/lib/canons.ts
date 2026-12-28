@@ -204,6 +204,7 @@ export const canonFacets = (): CanonFacets | null => {
 };
 
 export interface CanonLine {
+    itemId: number;
     unit: string;
     text: string;
     /** Текста своего нет — он взят по ссылке (Ирмологий или соседний канон). */
@@ -253,7 +254,7 @@ export const getCanon = (id: string): CanonDetail | null => {
     // соседнем каноне. Показать зачин вместо ирмоса значило бы показать
     // отсылку вместо песнопения.
     const lines = db.prepare(`
-        SELECT ci.ode, ci.content_unit, ci.marker, ci.repeat_count,
+        SELECT ci.item_id, ci.ode, ci.content_unit, ci.marker, ci.repeat_count,
                ci.text, f.text AS from_dictionary, o.text AS from_item, ci.ref_id
         FROM content_items ci
         LEFT JOIN fixed_texts f ON f.text_id = ci.ref_text_id
@@ -266,6 +267,7 @@ export const getCanon = (id: string): CanonDetail | null => {
         odes.set(l.ode, ode);
         const resolved = l.from_dictionary ?? l.from_item ?? null;
         const line: CanonLine = {
+            itemId: l.item_id,
             unit: l.content_unit,
             // Ничего не нашлось ни своим текстом, ни по ссылке — показываем
             // саму ссылку. Пустая строка читалась бы как «песнопения нет»,

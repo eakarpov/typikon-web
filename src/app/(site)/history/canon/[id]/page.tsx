@@ -1,3 +1,4 @@
+import { canonHref, canonOptions } from "@/lib/canonComparison";
 import HistoryArticle from "../../HistoryArticle";
 import { notFound } from "next/navigation";
 import { canonHistory } from "@/lib/hymnHistory";
@@ -18,6 +19,11 @@ export default function History({ params: { id }, searchParams }: Props) {
     const data = canonHistory(id);
     if (!data) notFound();
     const { canon, authors, others, irmoi } = data;
+    const first = canonOptions(id)[0];
+    const query = new URLSearchParams();
+    for (const [k,v] of Object.entries(searchParams)) {
+        if(typeof v==="string" && v) query.set("back."+k,v);
+    }
     return (
         <HistoryArticle>
             <HistoryBack kind="canon" id={id} params={searchParams}/>
@@ -27,6 +33,9 @@ export default function History({ params: { id }, searchParams }: Props) {
                 Канон · {context(canon)} · {bookLanguageShort(canon.language)}
             </p>
             <a href={`/canons/${id}`}>Читать канон →</a>
+            {first && <a className="ml-4 inline-block" id="compare" href={canonHref(id,first.id)+(query.size?"&"+query:"")}>
+                Сравнить на других языках →
+            </a>}
             <Authors items={authors} />
             {canon.creator && !authors.some((a) => a.evidence === canon.creator) && (
                 <>

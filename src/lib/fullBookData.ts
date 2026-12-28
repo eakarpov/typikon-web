@@ -27,7 +27,7 @@ async function bookRequest(alias: string, resource: string, query: string, signa
     if (!response.ok) throw new BookResponseError(response.status === 404 ? 404 : 503,
         response.status === 404 ? "Книга или раздел недоступны" : "Служба чтения недоступна");
     const result = await response.json();
-    if (result.alias !== alias || typeof result.title !== "string" || typeof result.version !== "string") {
+    if (result.alias !== alias || (resource !== "record.json" && typeof result.title !== "string") || typeof result.version !== "string") {
         throw new BookResponseError(502, "Получен неполный ответ читалки");
     }
     return result;
@@ -47,3 +47,6 @@ export const readBookFragment = cache(async (alias: string, query: string, view:
     }
     return result;
 });
+
+export const readBookRecord = cache(async (alias: string, query: string, signal?: AbortSignal): Promise<unknown> =>
+    bookRequest(alias, "record.json", query, signal));

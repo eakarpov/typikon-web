@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useTransition, type FormEvent, type MouseEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { addRecordComparisons } from "@/lib/comparisonLinks";
 import { fullBookQuery } from "@/lib/fullBooks";
 import type { BookFragment, BookView } from "@/lib/fullBookData";
 import { useWebQuery } from "@/lib/webQuery";
@@ -27,6 +28,12 @@ export default function FullBookClient({ alias, view, query, initial }: {
         if (result.data) last.current = result.data;
     }, [result.data]);
     const book = result.data ?? last.current;
+    const fragment = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (view !== "records" || !result.data || !fragment.current) return;
+        return addRecordComparisons(fragment.current, alias, result.data.version, result.data.script, current);
+    }, [alias, view, current, result.data]);
 
     useEffect(() => {
         if (!result.data) return;
@@ -77,6 +84,6 @@ export default function FullBookClient({ alias, view, query, initial }: {
                 <aside dangerouslySetInnerHTML={{ __html: book.aside }} />
                 <main aria-busy={result.pending} hidden={!result.data} dangerouslySetInnerHTML={{ __html: book.main }} />
             </div>
-            : book?.html && <div aria-busy={result.pending} dangerouslySetInnerHTML={{ __html: book.html ?? "" }} />}
+            : book?.html && <div ref={fragment} hidden={!result.data} aria-busy={result.pending} dangerouslySetInnerHTML={{ __html: book.html ?? "" }} />}
     </div>;
 }

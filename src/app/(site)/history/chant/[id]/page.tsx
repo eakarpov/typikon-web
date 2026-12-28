@@ -1,5 +1,6 @@
 import HistoryArticle from "../../HistoryArticle";
 import { notFound } from "next/navigation";
+import { historyComparison } from "@/lib/comparisonLinks";
 import { chantHistory } from "@/lib/hymnHistory";
 import { nativeChantHref } from "@/lib/reader/legacyLink";
 import { bookLanguageShort } from "@/utils/bookLanguages";
@@ -52,9 +53,14 @@ export default function History({ params: { id }, searchParams }: Props) {
                     )}
                     <ul>
                         {translations.map((t) => (
-                            <li key={t.id}>
+                            <li key={t.id} id={"translation-" + t.id} className="scroll-mt-24">
                                 <a href={nativeChantHref(t.id)}>
                                     {bookLanguageShort(t.language)} · {t.edition || context(t)} →
+                                </a>{" "}
+                                <a className="inline-block underline underline-offset-4"
+                                   href={historyComparison(id, searchParams.dataset!, t.id, searchParams)}
+                                   aria-label={`Сравнить · ${t.edition || bookLanguageShort(t.language)}`}>
+                                    Сравнить →
                                 </a>
                             </li>
                         ))}
