@@ -1,0 +1,39 @@
+.letters {
+    font-size: 1.35rem;
+    letter-spacing: 0.055em;
+    margin: 16px 0;
+    color: #852d26;
+    line-height: 1.65;
+}
+.song {
+    border-top: 1px solid #ded8ce;
+}
+.song summary {
+    padding: 14px 0;
+    cursor: pointer;
+    color: #852d26;
+    font-size: 1.15rem;
+}
+.song summary span {
+    display: inline-block;
+    min-width: 100px;
+}
+.song b {
+    font-weight: normal;
+    letter-spacing: 0.13em;
+}
+.line {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    margin: 0 0 16px;
+    gap: 8px;
+}
+.line p {
+    font-size: 1.12rem;
+    line-height: 1.55;
+}
+.letter {
+    font-size: 1.6rem;
+    color: #852d26;
+    padding-top: 1.2rem;
+}

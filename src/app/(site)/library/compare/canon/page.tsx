@@ -1,8 +1,8 @@
 import { canonOptions, compareCanons } from "@/lib/canonComparison";
-import type { CanonDetail, CanonLine } from "@/lib/canons";
+import Column from "./Column";
 import { historyHref } from "@/lib/textHistory";
 import { bookLanguageLabel } from "@/utils/bookLanguages";
-import { CANON_ROLE_LABELS, MARKER_LABELS, SERVICE_LABELS, UNIT_LABELS } from "@/utils/chantLabels";
+import { CANON_ROLE_LABELS, SERVICE_LABELS } from "@/utils/chantLabels";
 import { csFontVariables, myFont } from "@/utils/font";
 import styles from "../compare.module.css";
 import Controls, { Picker } from "./Controls";
@@ -20,46 +20,6 @@ function name(code: string) {
     const label = bookLanguageLabel(code);
     return names[code] || label.charAt(0).toUpperCase() + label.slice(1);
 }
-function Column({ canon, items, missing }: { canon: CanonDetail; items: CanonLine[]; missing: boolean }) {
-    return (
-        <article>
-            <span className={styles.mobileLang}>{name(canon.language)}</span>
-            {!items.length && <small>{missing ? "В этой записи песни нет" : "Без соответствия"}</small>}
-            {items.map((line) => (
-                <div key={line.itemId}>
-                    {(line.unit !== "troparion" || line.marker || line.repeat > 1 || line.borrowed) && (
-                        <small>
-                            {[
-                                line.unit !== "troparion" &&
-                                    (UNIT_LABELS[line.unit] ||
-                                        (line.unit === "katavasia" ? "катавасия" : "песнопение")),
-                                line.marker &&
-                                    (MARKER_LABELS[line.marker] || (line.marker === "pripev" ? "припев" : "")),
-                                line.repeat > 1 && "× " + line.repeat,
-                                line.borrowed && "по ссылке",
-                            ]
-                                .filter(Boolean)
-                                .join(" · ")}
-                        </small>
-                    )}
-                    {line.reference || !line.text.trim() ? (
-                        <p className={styles.meta}>Текст в корпусе недоступен</p>
-                    ) : (
-                        <p
-                            className={styles.text}
-                            dir="auto"
-                            lang={canon.language.split("_")[0]}
-                            data-script={canon.language === "cu" ? "church" : undefined}
-                        >
-                            {line.text}
-                        </p>
-                    )}
-                </div>
-            ))}
-        </article>
-    );
-}
-
 type Params = Record<string, string | undefined>;
 export default function Page({ searchParams: p }: { searchParams: Params }) {
     const { canon, to, dataset, pair } = p;
@@ -154,7 +114,7 @@ export default function Page({ searchParams: p }: { searchParams: Params }) {
                         {source.odesList.map((o) => (
                             <section key={o.ode} id={"ode-" + o.ode} className={styles.ode}>
                                 <h2>Песнь {o.ode}</h2>
-                                <Column canon={source} items={[...o.irmos, ...o.troparia]} missing={false} />
+                                <Column label={name(source.language)} canon={source} items={[...o.irmos, ...o.troparia]} missing={false} />
                             </section>
                         ))}
                     </>
@@ -205,8 +165,8 @@ export default function Page({ searchParams: p }: { searchParams: Params }) {
                                                     Без попарного сопоставления
                                                 </small>
                                             ) : null}
-                                            <Column canon={source} items={r.left} missing={noLeft} />
-                                            <Column canon={target} items={r.right} missing={noRight} />
+                                            <Column label={name(source.language)} canon={source} items={r.left} missing={noLeft} />
+                                            <Column label={name(target.language)} canon={target} items={r.right} missing={noRight} />
                                         </div>
                                     ))}
                                 </section>

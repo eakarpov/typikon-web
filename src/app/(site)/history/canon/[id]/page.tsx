@@ -1,3 +1,5 @@
+import { acrostics, acrosticsPath } from "@/lib/acrostics";
+import { relatedCanons, relatedHref } from "@/lib/relatedCanons";
 import { irmosLink } from "@/lib/irmoi";
 import { canonHref, canonOptions } from "@/lib/canonComparison";
 import HistoryArticle from "../../HistoryArticle";
@@ -20,10 +22,12 @@ export default function History({ params: { id }, searchParams }: Props) {
     const data = canonHistory(id);
     if (!data) notFound();
     const { canon, authors, others, irmoi } = data;
+    const acrostic = acrostics().get(id);
     const first = canonOptions(id)[0];
     const entries = canon.odesList.flatMap(o => o.irmos.flatMap((line, i) =>
         line.reference || !line.text.trim() ? [] : [{ ode: o.ode, line, position: i + 1 }]
     ));
+    const related = entries.length >= 5 ? relatedCanons(id) : [];
     const query = new URLSearchParams();
     for (const [k,v] of Object.entries(searchParams)) {
         if(typeof v==="string" && v) query.set("back."+k,v);
@@ -54,6 +58,13 @@ export default function History({ params: { id }, searchParams }: Props) {
                     </ul>
                 </details>
             )}
+            {related.length > 0 && (
+                <p id="related" className="mt-3 scroll-mt-24">
+                    <a href={relatedHref(id, related[0].id, query)}>
+                        Родственные каноны по ирмосам ({related.length}) →
+                    </a>
+                </p>
+            )}
             <Authors items={authors} />
             {canon.creator && !authors.some((a) => a.evidence === canon.creator) && (
                 <>
@@ -61,14 +72,14 @@ export default function History({ params: { id }, searchParams }: Props) {
                     <blockquote>{canon.creator}</blockquote>
                 </>
             )}
-            {canon.acrostic && (
+            {acrostic && (
                 <>
-                    <h2>Краегранесие</h2>
-                    <p>
-                        Фраза, которую образуют начальные буквы строф в оригинале. В переводе она может не
-                        сохраниться.
-                    </p>
-                    <blockquote>{canon.acrostic}</blockquote>
+                    <h2 id="acrostic" className="scroll-mt-24">Краегранесие</h2>
+                    {acrostic.phrase && <blockquote>{acrostic.phrase}</blockquote>}
+                    <a href={acrosticsPath + "/" + encodeURIComponent(id) + "?from=history" + (query.size ? "&" + query : "")}>
+                        {acrostic.kind === "parallel" ? "Посмотреть греческую параллель" :
+                            acrostic.letters ? "Разобрать по строфам" : "Открыть в указателе"} →
+                    </a>
                 </>
             )}
             {!!irmoi.length && (

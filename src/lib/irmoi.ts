@@ -39,7 +39,7 @@ export function languageLabel(code: string) {
     const name = bookLanguageLabel(code);
     return name.charAt(0).toUpperCase() + name.slice(1);
 }
-export function placeLabel(p: Place) {
+export function placeLabel(p: Pick<Place, "book" | "memory" | "day" | "month" | "canonKey" | "service" | "role" | "tone">) {
     const book = p.book && BOOK_LABELS[p.book];
     return [
         book && !p.memory?.startsWith(book) && book,

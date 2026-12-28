@@ -1,0 +1,56 @@
+.choices.choices {
+    margin-top: 16px;
+    max-width: 100%;
+}
+.choices.choices summary {
+    color: var(--red);
+    font-size: 16px;
+    padding: 8px 0;
+}
+.choices li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+.choices small {
+    display: block;
+}
+.matrix {
+    scroll-margin-top: 90px;
+    background: var(--shade);
+    padding: 16px;
+    margin: 16px 0 10px;
+    border-left: 3px solid #b2874e;
+}
+.group {
+    display: flex;
+    align-items: center;
+    gap: 6px 16px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+.group span {
+    width: 190px;
+    color: var(--dim);
+    font-size: 15px;
+}
+.group div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.group a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+}
+.group a:hover,
+.group a:focus-visible {
+    border-color: var(--red);
+}
+.help.help {
+    margin-top: 10px;
+}

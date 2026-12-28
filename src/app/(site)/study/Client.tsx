@@ -990,6 +990,7 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
         ))}
         <Link className={button} href="/library/hymnographers">Песнописцы</Link>
         <Link className={button} href="/library/irmoi">Ирмосы</Link>
+        <Link className={button} href="/library/acrostics">Краегранесия</Link>
       </nav>
       <p role="status">
         {busy ? "Загружаю… " : ""}
