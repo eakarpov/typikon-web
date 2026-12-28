@@ -1,3 +1,4 @@
+import { hasSticheraVariants } from "./textVariants";
 import { canonOptions } from "./canonComparison";
 import { chantHistorySql, inSeries, linkedHymns, supportedWitness, sameCommemoration } from "./chantHistorySql";
 import { rulesDb } from "./rulesDb";
@@ -56,6 +57,10 @@ export function canonHistoryFlags(ids: string[]) {
             `SELECT c.canon_id id, ${authors} people,
         (length(trim(c.creator))>0 OR length(trim(c.acrostic))>0 OR EXISTS (
             SELECT 1 FROM canons o WHERE o.memory_id=c.memory_id AND o.language=c.language AND o.canon_id!=c.canon_id
+        ) OR EXISTS (SELECT 1 FROM content_items i
+            LEFT JOIN fixed_texts f ON f.text_id=i.ref_text_id AND f.language=i.language
+            LEFT JOIN content_items t ON t.item_id=i.ref_item_id AND t.language=i.language AND t.ode=i.ode AND t.content_unit='irmos'
+            WHERE i.canon_id=c.canon_id AND i.content_unit='irmos' AND length(trim(coalesce(i.text,f.text,t.text)))>0
         ) OR EXISTS (SELECT 1 FROM content_items i JOIN content_items t ON t.item_id=i.ref_item_id
             WHERE i.canon_id=c.canon_id AND i.content_unit='irmos' AND t.content_unit='irmos' AND t.canon_id!=c.canon_id)) related
         FROM canons c WHERE c.canon_id IN (${ids.map(() => "?").join(",")})`,
@@ -131,13 +136,13 @@ export function chantHistory(id: number, dataset: string) {
             `SELECT ci.item_id id,ci.text,ci.content_unit unit,ci.canon_id canonId,ci.ode,
         g.group_id groupId,g.group_label label,g.source_url source,m.label memory,m.book,
         coalesce(g.service,c.service) service,coalesce(g.service_kind,c.service_kind) kind,
-        ci.language,g.podoben model,c.role,${edition("ci")} edition
+        ${chantHistorySql(db)} available,ci.language,g.podoben model,c.role,${edition("ci")} edition
         FROM content_items ci LEFT JOIN groups g USING(group_id) LEFT JOIN canons c USING(canon_id)
         LEFT JOIN memories m ON m.memory_id=coalesce(g.memory_id,c.memory_id)
-        WHERE ci.item_id=? AND ${chantHistorySql(db)}`,
+        WHERE ci.item_id=?`,
         )
-        .get(id) as Hymn | undefined;
-    if (!chant) return null;
+        .get(id) as (Hymn & { available: number }) | undefined;
+    if (!chant || (!chant.available && !(chant.unit === "stichera" && hasSticheraVariants(id)))) return null;
     const series = db
         .prepare(
             `SELECT o.item_id id,o.text,o.content_unit unit FROM content_items ci

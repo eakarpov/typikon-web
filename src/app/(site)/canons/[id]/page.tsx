@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { irmosId } from "@/lib/irmoi";
 import { getCanon, type CanonLine } from "@/lib/canons";
 import { myFont } from "@/utils/font";
 import {
@@ -60,10 +61,18 @@ const Line = ({ line }: { line: CanonLine }) => (
     </p>
 );
 
-const CanonPage = ({ params }: { params: { id: string } }) => {
+const CanonPage = ({ params, searchParams }: { params: { id: string }; searchParams: Record<string,string|string[]|undefined> }) => {
     const canon = getCanon(params.id);
     if (!canon) notFound();
 
+    const { fromIrmos, place, ...context } = searchParams;
+    const back = new URLSearchParams();
+    for (const [key, value] of Object.entries(context)) {
+        if (typeof value === "string") back.set(key, value);
+    }
+    const backToIrmos = typeof fromIrmos === "string" && typeof place === "string" &&
+        canon.odesList.some(ode => ode.irmos.some(line => String(line.itemId) === place &&
+            !line.reference && irmosId(canon.language, ode.ode, line.text, canon.id) === fromIrmos));
     const head = [
         labelOf(BOOK_LABELS, canon.book),
         memoryAddress(canon) || null,
@@ -74,7 +83,9 @@ const CanonPage = ({ params }: { params: { id: string } }) => {
 
     return (
         <div className={`${myFont.variable} pt-2`}>
-            <Link href="/canons" className="font-serif text-sm text-red-900">← к канонам</Link>
+            {backToIrmos ? <a href={"/library/irmoi/" + fromIrmos + (back.size ? "?" + back : "") + "#place-" + place}
+                className="font-serif text-sm text-red-900">← К ирмосу</a> :
+                <Link href="/canons" className="font-serif text-sm text-red-900">← к канонам</Link>}
             <h1 className="font-bold font-serif mt-2">{canon.memory || "Канон"}</h1>
             <p className="text-sm text-slate-500 font-serif">{head.join(" · ")}</p>
             {/* Лицо и надписание — разные вещи, и стоят они порознь. Сверху то,
@@ -110,7 +121,7 @@ const CanonPage = ({ params }: { params: { id: string } }) => {
                 <section key={ode.ode} className="mt-5">
                     <h2 className="font-serif font-bold">Песнь {ode.ode}</h2>
                     {ode.irmos.map((line, i) => (
-                        <div key={`i${i}`}>
+                        <div key={`i${i}`} id={`irmos-${ode.ode}-${i + 1}`} className="scroll-mt-24">
                             <div className="text-xs text-slate-500 font-serif mt-2">Ирмос</div>
                             <Line line={line} />
                         </div>

@@ -1,3 +1,4 @@
+import { irmosLink } from "@/lib/irmoi";
 import { canonHref, canonOptions } from "@/lib/canonComparison";
 import HistoryArticle from "../../HistoryArticle";
 import { notFound } from "next/navigation";
@@ -20,6 +21,9 @@ export default function History({ params: { id }, searchParams }: Props) {
     if (!data) notFound();
     const { canon, authors, others, irmoi } = data;
     const first = canonOptions(id)[0];
+    const entries = canon.odesList.flatMap(o => o.irmos.flatMap((line, i) =>
+        line.reference || !line.text.trim() ? [] : [{ ode: o.ode, line, position: i + 1 }]
+    ));
     const query = new URLSearchParams();
     for (const [k,v] of Object.entries(searchParams)) {
         if(typeof v==="string" && v) query.set("back."+k,v);
@@ -36,6 +40,20 @@ export default function History({ params: { id }, searchParams }: Props) {
             {first && <a className="ml-4 inline-block" id="compare" href={canonHref(id,first.id)+(query.size?"&"+query:"")}>
                 Сравнить на других языках →
             </a>}
+            {!!entries.length && (
+                <details id="irmoi" className="mt-4 scroll-mt-24" open={searchParams.showIrmoi === "1"}>
+                    <summary className="cursor-pointer">Ирмосы канона ({entries.length})</summary>
+                    <ul className="divide-y">
+                        {entries.map(({ ode, line, position }) => (
+                            <li key={line.itemId}>
+                                <a href={irmosLink(canon.language, ode, line.text, id, "canon", id, searchParams)}>
+                                    Песнь {ode}{position > 1 && " · Ирмос " + position} · {line.text.length > 78 ? line.text.slice(0, 78) + "…" : line.text} →
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </details>
+            )}
             <Authors items={authors} />
             {canon.creator && !authors.some((a) => a.evidence === canon.creator) && (
                 <>

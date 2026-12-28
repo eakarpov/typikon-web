@@ -1,3 +1,4 @@
+import { hasSticheraVariants } from "./textVariants";
 import { chantHistorySql } from "./chantHistorySql";
 import { rulesDb } from "@/lib/rulesDb";
 import { normalizeQuery } from "@/lib/search";
@@ -277,7 +278,7 @@ export const searchChants = (
         items: rows.map(r => ({
             id: r.item_id,
             snippet: splitSnippet(r.snippet),
-            hasHistory: !!r.has_history,
+            hasHistory: !!r.has_history || (r.content_unit === "stichera" && hasSticheraVariants(r.item_id)),
             unit: r.content_unit,
             ode: r.ode ?? null,
             marker: r.marker ?? null,

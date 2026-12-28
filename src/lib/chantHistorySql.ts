@@ -44,7 +44,7 @@ export function chantHistorySql(db: DB) {
             .pluck()
             .get() === 3;
     return `(ci.content_unit IN (${hymnUnits}) AND length(trim(ci.text))>0 AND
-        ((ci.group_id IS NOT NULL AND (
+        ((ci.content_unit='irmos' AND ci.canon_id IS NOT NULL) OR (ci.group_id IS NOT NULL AND (
           (m.book='octoechos' AND ci.content_unit='stichera' AND (length(trim(g.group_label))>0 OR g.source_url LIKE 'https://%'))
           OR length(trim(g.podoben))>0
           OR EXISTS(SELECT 1 FROM content_items o WHERE ${inSeries} AND o.item_id!=ci.item_id)

@@ -1,3 +1,5 @@
+import { sticheraVariants, variantHref } from "@/lib/textVariants";
+import { irmosLink } from "@/lib/irmoi";
 import HistoryArticle from "../../HistoryArticle";
 import { notFound } from "next/navigation";
 import { historyComparison } from "@/lib/comparisonLinks";
@@ -19,6 +21,8 @@ export default function History({ params: { id }, searchParams }: Props) {
     const data = chantHistory(Number(id), searchParams.dataset || "");
     if (!data) notFound();
     const { chant, authors, series, source, repeats, translations } = data;
+    const variants = chant.unit === "stichera" && sticheraVariants(Number(id), searchParams.dataset || "");
+    const comparison = variants && variantHref("stichera", variants, searchParams);
     const unit = UNIT_LABELS[chant.unit] || "песнопение";
     const context = (r: typeof chant | (typeof repeats)[number]) =>
         [
@@ -39,6 +43,18 @@ export default function History({ params: { id }, searchParams }: Props) {
                 {bookLanguageShort(chant.language)}
             </p>
             <a href={nativeChantHref(id)}>Открыть песнопение →</a>
+            {variants && comparison && (
+                <p id="variants" className="scroll-mt-24">
+                    <a href={comparison}>Сравнить варианты ({variants.choices.length}) →</a>
+                </p>
+            )}
+            {chant.unit === "irmos" && chant.ode && chant.canonId && (
+                <p id="irmoi" className="scroll-mt-24">
+                    <a href={irmosLink(chant.language, chant.ode, chant.text, chant.canonId, "chant", id, searchParams)}>
+                        Ирмос в указателе →
+                    </a>
+                </p>
+            )}
             {chant.canonId && (
                 <p>
                     <a href={`/canons/${chant.canonId}`}>Читать канон целиком →</a>

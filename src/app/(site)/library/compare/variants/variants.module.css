@@ -1,0 +1,28 @@
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin: 18px 0 6px;
+}
+.options legend {
+    color: var(--dim);
+    font-size: 14px;
+}
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    min-height: 40px;
+}
+.options input {
+    accent-color: var(--red);
+    width: 17px;
+    height: 17px;
+}
+.change {
+    color: inherit;
+    background: color-mix(in srgb, var(--red) 12%, transparent);
+    text-decoration: underline var(--red) 1px;
+    text-underline-offset: 0.16em;
+}

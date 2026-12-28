@@ -1,0 +1,125 @@
+@font-face {
+    font-family: IrmoiGe;
+    src: url(/resources/reading-fonts/dejavu-sans-georgian-db7b58e6ac980062.woff2);
+    font-display: swap;
+}
+@font-face {
+    font-family: IrmoiJa;
+    src: url(/resources/reading-fonts/noto-serif-japanese-4cdae342d738f76e.woff2);
+    font-display: swap;
+}
+.index {
+    overflow-wrap: anywhere;
+    min-width: 0;
+    width: 100%;
+}
+.index a {
+    color: #852d26;
+    text-underline-offset: 4px;
+}
+.index a:hover {
+    text-decoration: underline;
+}
+.index h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 16px 0 10px;
+}
+.index h2 {
+    font-size: 1.4rem;
+    margin: 28px 0 6px;
+}
+.index form {
+    margin: 20px 0;
+}
+.index select,
+.index input,
+.index button {
+    background: transparent;
+    min-width: 0;
+    border: 1px solid #c9c1b6;
+    border-radius: 6px;
+    min-height: 44px;
+    padding: 7px 10px;
+    font-size: 16px;
+}
+.index button {
+    background: #852d26;
+    color: white;
+    border-color: #852d26;
+    padding: 7px 18px;
+}
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+.filters label {
+    font-size: 14px;
+}
+.filters select {
+    display: block;
+    width: 100%;
+}
+.meta,
+.filters label {
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    color: #625b53;
+    line-height: 1.5;
+}
+.index li {
+    border-top: 1px solid #ded8ce;
+    padding: 16px 0;
+    scroll-margin-top: 6rem;
+}
+.index li:target {
+    background: rgba(193, 156, 98, 0.1);
+}
+.index .opening {
+    display: block;
+    font-size: 1.25rem;
+    line-height: 1.45;
+    margin: 4px 0;
+}
+.full {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    border-left: 3px solid #b2874e;
+    padding-left: 18px;
+    margin: 20px 0;
+    white-space: pre-wrap;
+}
+.full::first-letter {
+    color: #852d26;
+}
+.index [lang="cu"][data-church="true"] {
+    font-family: var(--cs-font, var(--font-monomakh)), serif;
+    font-size: 1.55rem;
+}
+.index [lang="ka"] {
+    font-family: IrmoiGe, serif;
+}
+.index [lang="ja"] {
+    font-family: IrmoiJa, serif;
+}
+@media (max-width: 640px) {
+    .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .index h1 {
+        font-size: 1.75rem;
+    }
+    .full {
+        font-size: 1.3rem;
+        padding-left: 12px;
+    }
+}
+
+.index input[type="checkbox"] {
+    min-height: 0;
+    width: 17px;
+    height: 17px;
+    accent-color: #852d26;
+}

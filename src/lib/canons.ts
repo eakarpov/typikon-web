@@ -259,7 +259,7 @@ export const getCanon = (id: string): CanonDetail | null => {
         FROM content_items ci
         LEFT JOIN fixed_texts f ON f.text_id = ci.ref_text_id
         LEFT JOIN content_items o ON o.item_id = ci.ref_item_id
-        WHERE ci.canon_id = ? ORDER BY ci.ode, ci.item_index`).all(id) as any[];
+        WHERE ci.canon_id = ? ORDER BY ci.ode, ci.item_index, ci.item_id`).all(id) as any[];
 
     const odes = new Map<number, CanonOde>();
     for (const l of lines) {
