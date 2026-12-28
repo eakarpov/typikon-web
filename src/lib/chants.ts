@@ -1,3 +1,4 @@
+import { chantHistorySql } from "./chantHistorySql";
 import { rulesDb } from "@/lib/rulesDb";
 import { normalizeQuery } from "@/lib/search";
 
@@ -115,6 +116,7 @@ export interface ChantFilters {
 }
 
 export interface ChantHit {
+    hasHistory?: boolean;
     id: number;
     snippet: SnippetPart[];
     unit: string;
@@ -257,7 +259,8 @@ export const searchChants = (
                p.label AS position_label,
                s.default_sign AS sign,
                a.title AS akathist_title, ci.stanza, ci.stanza_kind,
-               ci.language, g.source_book
+               ci.language, g.source_book,
+               ${chantHistorySql(db)} has_history
         FROM hits h
         JOIN content_items ci ON ci.item_id = h.item_id
         LEFT JOIN groups g ON g.group_id = ci.group_id
@@ -274,6 +277,7 @@ export const searchChants = (
         items: rows.map(r => ({
             id: r.item_id,
             snippet: splitSnippet(r.snippet),
+            hasHistory: !!r.has_history,
             unit: r.content_unit,
             ode: r.ode ?? null,
             marker: r.marker ?? null,

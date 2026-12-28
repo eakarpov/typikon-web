@@ -1,3 +1,4 @@
+import { hasBookHistory } from "@/app/history/book/api";
 import Link from "next/link";
 import CountMeta from "@/app/meta/CountMeta";
 import DneslovRoundImage from "@/lib/common/DneslovRoundImage";
@@ -34,7 +35,10 @@ const Content = async ({ itemPromise }: { itemPromise: Promise<any> }) => {
     }
 
     const info = bookPresentation(item.language);
-    const [books] = item.workKey ? await getItems() : [null];
+    const [[books], [history]] = await Promise.all([
+        item.workKey ? getItems() : [null],
+        item.public !== false && item.texts?.length ? hasBookHistory(item.id) : [false],
+    ]);
     const editions = (books || []).filter((book: any) => book.workKey === item.workKey && book._id.toString() !== item.id);
 
     return (
@@ -69,6 +73,9 @@ const Content = async ({ itemPromise }: { itemPromise: Promise<any> }) => {
                         ))}
                     </ul>
                 </nav>
+            )}
+            {history && (
+                <a href={`/history/book/${encodeURIComponent(item.alias || item.id)}`} className="font-serif text-red-900 hover:underline self-start my-3">История и связи →</a>
             )}
             <h2 className="font-serif">Содержание:</h2>
             <div className="pt-2">

@@ -1,3 +1,5 @@
+import { canonHistoryFlags } from "@/lib/hymnHistory";
+import { historyHref } from "@/lib/textHistory";
 import React from "react";
 import Link from "next/link";
 import type { CanonRow } from "@/lib/canons";
@@ -53,6 +55,7 @@ const Content = ({ data, params }: {
         );
     }
 
+    const history = canonHistoryFlags(data.items.map(c => c.id));
     return (
         <div>
             <p className="font-serif mb-3">
@@ -75,7 +78,7 @@ const Content = ({ data, params }: {
 
             <div className="flex flex-col gap-3">
                 {data.items.map(canon => (
-                    <div key={canon.id} className="flex flex-col">
+                    <div key={canon.id} id={`canon-${canon.id}`} className="flex flex-col scroll-mt-24">
                         <Link href={`/canons/${canon.id}`} className="font-serif text-red-900">
                             {canon.memory || "Без метки памяти"}
                         </Link>
@@ -89,9 +92,11 @@ const Content = ({ data, params }: {
                                 «Иосиф Песнописец» проще, чем «Творе́ние
                                 Ио́сифово.] Гла́с 3.». Напечатанное надписание
                                 целиком стоит на странице самого канона. */}
-                            {canon.author ? ` · ${canon.author}` : canon.creator ? ` · ${canon.creator}` : ""}
+                            {(history.get(canon.id) ?? 0) > 1 ? " · Авторство требует сверки" : canon.author ? ` · ${canon.author}` : canon.creator ? ` · ${canon.creator}` : ""}
                             {canon.acrostic ? ` · краегранесие: ${canon.acrostic}` : ""}
                         </div>
+                        {history.has(canon.id) && <a className="self-start font-serif text-xs text-red-900 hover:underline mt-1"
+                            href={historyHref("canon",canon.id,params)}>История и связи →</a>}
                     </div>
                 ))}
             </div>

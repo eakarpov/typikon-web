@@ -61,7 +61,7 @@ const Content = ({ data, params }: { data: ChantsPageData; params: Record<string
                             : "Ничего не нашлось. Попробуйте другое слово или снимите фильтры."}
                     </p>
                     <div className="flex flex-col gap-4">
-                        {data.items.map(hit => <ChantCard key={hit.id} hit={hit} />)}
+                        {data.items.map(hit => <ChantCard key={hit.id} hit={hit} params={params} />)}
                     </div>
                     <Pager page={page} total={data.total} params={params} />
                 </>

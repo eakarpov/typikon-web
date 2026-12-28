@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>История и связи · Typikon</title>
+<style>
+:root{color-scheme:light dark;--paper:#fbfaf6;--ink:#302a23;--wine:#873728;--dim:#726954;--rule:#dad4c8;--panel:#f0ede5}
+@media(prefers-color-scheme:dark){:root{--paper:#1e1d1b;--ink:#e7dfd1;--wine:#efaa8e;--dim:#c5b9a2;--rule:#504a40;--panel:#2b2924}}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:19px/1.58 Georgia,serif}
+main,header{width:min(100% - 40px,670px);margin:auto}header{font:14px/1.5 system-ui;color:var(--dim);padding:24px 0;border-bottom:1px solid var(--rule)}
+
+body{overflow-wrap:anywhere}header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header b{font:24px Georgia,serif;color:var(--wine)}main{padding-bottom:64px}
+nav,.actions{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center}
+nav{margin:18px 0 34px;border-bottom:1px solid var(--rule)}
+nav a{font:15px system-ui;color:var(--dim);text-decoration:none;padding:12px 0;border-bottom:2px solid transparent}
+nav [aria-current]{color:var(--wine);border-color:currentColor}
+a{color:var(--wine);text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+h1,h2,h3{font-weight:normal;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,39px);margin:8px 0 20px}h2{font-size:25px;margin:29px 0 12px}
+h3{font-size:20px;margin:4px 0 10px}p{margin:0 0 14px}
+small,.meta,label,.back,.actions{font:14px/1.55 system-ui;color:var(--dim)}
+input,select{display:block;width:100%;margin:7px 0 26px;padding:12px;border:1px solid var(--rule);border-radius:5px;font:16px system-ui;background:var(--panel);color:var(--ink)}
+section,.result{padding:18px 0;border-top:1px solid var(--rule);font-size:17px}
+.actions a,.back{display:inline-flex;align-items:center;min-height:44px}
+.back{margin:14px 0 30px}.meta{margin-bottom:6px}
+blockquote{margin:16px 0;padding-left:16px;border-left:2px solid var(--wine)}
+.context{margin-top:16px}
+.sources{padding:0;list-style:none;font:16px/1.5 system-ui}
+.sources li{display:flex;align-items:baseline;gap:12px;padding:9px 0}
+.sources li:after{content:"";flex:1;border-bottom:1px dotted var(--rule)}
+.sources span{order:1;font-variant-numeric:tabular-nums;color:var(--dim)}
+[hidden]{display:none!important}
+@media print{header,nav,.back{display:none}}
+</style></head>
+<body><header><b>Типикон</b><span>Интерактивный прототип</span></header>
+<main tabindex="-1">
+<div id="catalog">
+<nav aria-label="Разделы"><a href="#books">Библиотека</a><a href="#chants">Песнопения</a><a href="#canons">Каноны</a></nav>
+<div id="area-books">
+<label>Книга для примера<select id="pick"></select></label>
+<div data-book="parenesis" hidden><h1>Паренесис</h1><p class="meta">114 чтений</p>
+<div class="actions"><a href="#history/parenesis">История и связи →</a></div>
+<h2>Содержание</h2><p class="meta">Фрагмент оглавления</p>
+<p><a href="https://www.typikon.info/reading/parenesis-1">Слово 1</a></p><p><a href="https://www.typikon.info/reading/parenesis-2">Слово 2</a></p></div><div data-book="ladder" hidden><h1>Лествица</h1><p class="meta">Иоанн Лествичник · 55 чтений</p>
+<div class="actions"><a href="#history/ladder">История и связи →</a></div>
+<h2>Содержание</h2><p class="meta">Фрагмент оглавления</p>
+<p><a href="https://www.typikon.info/reading/lestvica-paisie-19">О безгневии и кротости</a></p></div><div data-book="john" hidden><h1>Беседы на Евангелие от Иоанна</h1><p class="meta">Иоанн Златоуст</p>
+<div class="actions"><a href="#history/john">История и связи →</a></div>
+<h2>Содержание</h2><p class="meta">Фрагмент оглавления</p>
+<p><a href="https://www.typikon.info/reading/zlatoust-besedy-ioann-2">Слово второе</a></p><p><a href="https://www.typikon.info/reading/zlatoust-besedy-ioann-44">Слово 44</a></p></div><div data-book="margarit" hidden><h1>Маргарит</h1><p class="meta">Сборник · 84 чтения</p>
+<div class="actions"><a href="#history/margarit">История и связи →</a></div>
+<h2>Содержание</h2><p class="meta">Фрагмент оглавления</p>
+<p><a href="https://www.typikon.info/reading/margarit-1">Беседа первая о непостижимем</a></p><p><a href="https://www.typikon.info/reading/margarit-2">Беседа о непостижимем вторая</a></p></div><div data-book="prolog" hidden><h1>Пролог · Март</h1><p class="meta">Календарный сборник</p>
+<div class="actions"><a href="#history/prolog">История и связи →</a></div>
+<h2>Содержание</h2><p class="meta">Фрагмент оглавления</p>
+<p><a href="https://www.typikon.info/reading/prolog-30-03-ioann">Память преподобного Иоанна Лествичника</a></p></div></div><div id="area-chants" hidden><h1>Песнопения</h1><label>Поиск по примерам<input type="search" placeholder="Название или часть текста"></label><div class="result"><p class="meta">Стихира · Октоих · Малая вечерня · Глас 1</p><h3>Вече́рния на́ша моли́твы…</h3>
+<div class="actions"><a href="https://www.typikon.info/chants?q=Вечерния%20наша%20молитвы">Найти на сайте</a><a href="#history/evening">История и связи →</a></div></div><p hidden class="empty">Среди примеров совпадений нет.</p></div><div id="area-canons" hidden><h1>Каноны</h1><label>Поиск по примерам<input type="search" placeholder="Название или часть текста"></label><div class="result"><p class="meta">Октоих · Воскресная утреня · Глас 1</p><h3>Крестовоскресный канон</h3>
+<div class="actions"><a href="https://www.typikon.info/canons/oktoih-t1-krestovoskresny-utrenya">Читать канон</a><a href="#history/cross">История и связи →</a></div></div><div class="result"><p class="meta">Минея · 13 января по церковному календарю</p><h3>Канон в службе мучеников Ермила и Стратоника</h3>
+<div class="actions"><a href="https://www.typikon.info/canons/mineya-01-13-1-zri06">Читать канон</a><a href="#history/menaion">История и связи →</a></div></div><p hidden class="empty">Среди примеров совпадений нет.</p></div></div><article data-page="parenesis" hidden><a class="back" href="#books/parenesis">← К книге</a>
+<p class="meta">Библиотека · История и связи</p><h1>Паренесис</h1><p>В библиотеке собрано 114 чтений. У 90 из них есть ссылки на четыре рукописи из собраний РГБ. Источник можно уточнить для каждого слова.</p><h2>Рукописи</h2><ul class="sources"><li>Ф.299 №582<span>36 чтений</span></li><li>Ф.7 №13<span>28 чтений</span></li><li>Ф.98 №5<span>17 чтений</span></li><li>Ф.299 №433<span>9 чтений</span></li></ul><p class="meta">По первой ссылке на рукопись в записи каждого чтения. Ещё у 24 чтений такой ссылки нет.</p>
+<h2>Пример из книги</h2><section><h3><a href="https://www.typikon.info/reading/parenesis-1">Слово 1</a></h3>
+<p class="meta">Источник этого слова</p>
+<p>«Паренесис преподобного Ефрема Сирина». РГБ, Ф.299 №582. Ссылка ведёт к изображению 18.</p>
+<div class="actions"><a href="https://lib-fond.ru/lib-rgb/299/f-299-582/#image-18">Открыть скан</a><a href="https://azbyka.ru/otechnik/Efrem_Sirin/tvorenia/1">Русский текст</a></div>
+<p class="context">К той же рукописи отсылают ещё 35 чтений «Паренесиса». Ссылка у следующего слова ведёт к тому же изображению.</p>
+<div class="actions"><a href="https://www.typikon.info/reading/parenesis-2">Слово 2 →</a></div>
+</section></article><article data-page="ladder" hidden><a class="back" href="#books/ladder">← К книге</a>
+<p class="meta">Библиотека · История и связи</p><h1>Лествица</h1><p>В библиотеке представлена «Лествица» в церковнославянском переводе преподобного Паисия Величковского. У 48 чтений есть ссылки на русский материал.</p>
+<h2>Пример из книги</h2><section><h3><a href="https://www.typikon.info/reading/lestvica-paisie-19">О безгневии и кротости</a></h3>
+<p class="meta">По описанию книги в библиотеке Typikon</p>
+<div class="actions"><a href="https://azbyka.ru/otechnik/Ioann_Lestvichnik/lestvitsa-ili-skrizhali-dukhovnye/13">Открыть русский текст</a></div>
+</section></article><article data-page="john" hidden><a class="back" href="#books/john">← К книге</a>
+<p class="meta">Библиотека · История и связи</p><h1>Беседы на Евангелие от Иоанна</h1><p>В описании книги названы два переводчика, Максим Грек и Андрей Курбский. Для шести бесед в каталоге указан конкретный переводчик.</p><h2>Переводчики</h2><ul class="sources"><li>Максим Грек<span>слова 2 и 3</span></li><li>Андрей Курбский<span>слова 44–47</span></li></ul>
+<h2>Пример из книги</h2><section><h3><a href="https://www.typikon.info/reading/zlatoust-besedy-ioann-2">Слово второе</a></h3>
+<p class="meta">Кто перевёл эту беседу</p>
+<p>Для второго слова в каталоге указан преподобный Максим Грек. В этой книге есть и беседы в переводе Андрея Курбского.</p>
+<p class="meta">РГБ · Ф.98 №114 · изображение 22</p>
+<div class="actions"><a href="https://lib-fond.ru/lib-rgb/98/f-98-114/#image-22">Открыть скан</a><a href="https://azbyka.ru/otechnik/Ioann_Zlatoust/besedy-na-evangelie-ot-ioanna/2">Русский текст</a></div>
+<p class="context">У слова 44 указан переводчик Андрей Курбский и другой источник, Ф.98 №224.</p>
+<div class="actions"><a href="https://www.typikon.info/reading/zlatoust-besedy-ioann-44">Перейти к слову 44 →</a></div>
+</section></article><article data-page="margarit" hidden><a class="back" href="#books/margarit">← К книге</a>
+<p class="meta">Библиотека · История и связи</p><h1>Маргарит</h1><p>Все 84 чтения отсылают к рукописи РГБ, Ф.304/I №147. Для 83 из них указано конкретное изображение. В названии описи есть уточнение «с прибавлениями».</p>
+<h2>Пример из книги</h2><section><h3><a href="https://www.typikon.info/reading/margarit-1">Беседа первая о непостижимем</a></h3>
+<p class="meta">Что известно об авторстве</p>
+<p>В описи сборник назван «Маргарит свт. Иоанна Златоустаго, с прибавлениями». Авторство именно этой беседы ещё требует проверки.</p>
+<p class="meta">РГБ · Ф.304/I №147</p><p>Для первой беседы указан том целиком.</p>
+<div class="actions"><a href="https://lib-fond.ru/lib-rgb/304-i/f-304i-147/">Открыть опись</a><a href="https://www.typikon.info/reading/margarit-2">Вторая беседа →</a></div>
+</section></article><article data-page="prolog" hidden><a class="back" href="#books/prolog">← К книге</a>
+<p class="meta">Библиотека · История и связи</p><h1>Пролог · Март</h1><p>Происхождение и параллельные жития здесь лучше смотреть по отдельным памятям. Выбран пример за 30 марта.</p>
+<h2>Пример из книги</h2><section><h3><a href="https://www.typikon.info/reading/prolog-30-03-ioann">Память преподобного Иоанна Лествичника</a></h3>
+<p class="meta">Источник чтения</p>
+<p>В каталоге указана страница 164 цифровой копии Российской государственной библиотеки.</p>
+<div class="actions"><a href="https://viewer.rsl.ru/ru/rsl01003400546?page=164&amp;rotate=0&amp;theme=white">Открыть страницу 164</a></div>
+<p class="context">О том же святом можно прочитать в «Житиях святых» Димитрия Ростовского.</p>
+<div class="actions"><a href="https://azbyka.ru/otechnik/Dmitrij_Rostovskij/zhitija-svjatykh/288">Житие на русском языке</a></div>
+</section></article><article data-page="evening" hidden><a class="back" href="#chants">← К результатам поиска</a>
+<p class="meta">Песнопения · История и связи</p><h1>Вече́рния на́ша моли́твы…</h1><p class="meta">Стихира · Октоих · Малая вечерня · Глас 1</p>
+<section><p>Первая из трёх воскресных стихир на «Господи, воззвах». В книге указано повторить первую стихиру.</p>
+<h2>Об авторстве</h2><p>Имя Иоанна Дамаскина стоит в общем надписании перед тремя стихирами.</p>
+<blockquote>Творе́ние преподо́бнаго отца́ на́шего Иоа́нна Дамаски́на</blockquote>
+<div class="actions"><a href="https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/oktoih/2">Открыть источник</a></div>
+<h2>В той же группе</h2><p>2. Обыди́те, лю́дие, Сио́н…</p><p>3. Прииди́те лю́дие, воспои́м…</p></section><div class="actions"><a href="https://www.typikon.info/chants?q=Вечерния%20наша%20молитвы">Найти на сайте ↗</a></div></article><article data-page="cross" hidden><a class="back" href="#canons">← К результатам поиска</a>
+<p class="meta">Каноны · История и связи</p><h1>Крестовоскресный канон</h1><p class="meta">Октоих · Воскресная утреня · Глас 1</p>
+<section>
+<p class="meta">На чём основано указание автора</p>
+<p>В греческом Октоихе над каноном стоит имя Космы. В каталоге Typikon оно соотнесено с Космой Маюмским, поэтом VIII века.</p>
+<blockquote lang="grc">Ποίημα Κοσμᾶ.</blockquote>
+<p class="meta">Греческий Октоих AGES · ocMA.C2 · строка 421</p>
+</section><div class="actions"><a href="https://www.typikon.info/canons/oktoih-t1-krestovoskresny-utrenya">Читать канон ↗</a></div></article><article data-page="menaion" hidden><a class="back" href="#canons">← К результатам поиска</a>
+<p class="meta">Каноны · История и связи</p><h1>Канон в службе мучеников Ермила и Стратоника</h1><p class="meta">Минея · 13 января по церковному календарю</p>
+<section>
+<p class="meta">Почему авторство требует проверки</p>
+<p>Славянская Минея называет Иоанна Дамаскина.</p>
+<blockquote>творе́ние Иоа́нна Дамаскина</blockquote>
+<p>В румынской Минее у второго канона указано имя «Iosif». Нужно сверить состав и порядок песней, чтобы установить, относятся ли оба надписания к одному произведению.</p>
+<p class="meta">Редакторский пример · до сверки в публичной карточке показывать только славянское надписание.</p>
+</section><div class="actions"><a href="https://www.typikon.info/canons/mineya-01-13-1-zri06">Читать канон ↗</a></div></article></main>
+<script>
+const books=[...document.querySelectorAll('[data-book]')], pages=[...document.querySelectorAll('[data-page]')];
+const pick=document.getElementById('pick');
+for(const b of books)pick.add(new Option(b.querySelector('h1').textContent,b.dataset.book));
+pick.onchange=()=>location.hash='books/'+pick.value;
+const simplify=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+for(const el of document.querySelectorAll('input')){
+ const area=el.closest('div'),results=[...area.querySelectorAll('.result')];
+ el.oninput=()=>{
+  for(const row of results)row.hidden=!simplify(row.querySelector('h3').textContent+' '+row.querySelector('p').textContent).includes(simplify(el.value));
+  area.querySelector('.empty').hidden=results.some(r=>!r.hidden);
+ };
+}
+for(const a of document.querySelectorAll('a[href^="https:"]')){a.target='_blank';a.rel='noopener noreferrer'}
+function render(){
+ const [tab,id]=location.hash.slice(1).split('/');
+ const page=tab==='history'&&pages.find(p=>p.dataset.page===id);
+ const section=['canons','chants'].includes(tab)?tab:'books';
+ document.getElementById('catalog').hidden=!!page;
+ pages.forEach(p=>p.hidden=p!==page);
+ for(const a of document.querySelectorAll('nav a')){
+  const name=a.hash.slice(1);
+  document.getElementById("area-"+name).hidden=name!==section;
+  if(name===section)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+ if(tab==='books'&&books.some(b=>b.dataset.book===id))pick.value=id;
+ books.forEach(b=>b.hidden=b.dataset.book!==pick.value);
+ document.title=(page||(section==='books'?books[pick.selectedIndex]:document.getElementById("area-"+section))).querySelector('h1').textContent+' · Типикон';
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);render();
+</script></body></html>

@@ -1,3 +1,5 @@
+import { historyHref } from "@/lib/textHistory";
+import { rules } from "@/lib/reader/native";
 import { nativeChantHref } from '@/lib/reader/legacyLink';
 import React from "react";
 import Link from "next/link";
@@ -89,8 +91,8 @@ export const Badges = ({ hit }: { hit: ChantHit }) => {
 };
 
 /** Карточка целиком — то, чем строка показана в списке. */
-export const ChantCard = ({ hit, children }: { hit: ChantHit; children?: React.ReactNode }) => (
-    <div className="border-l-2 border-slate-200 pl-3">
+export const ChantCard = ({ hit, children, params }: { hit: ChantHit; params?: Record<string, string | undefined>; children?: React.ReactNode }) => (
+    <div id={params ? `chant-${hit.id}` : undefined} className="scroll-mt-24 border-l-2 border-slate-200 pl-3">
         <Origin hit={hit} />
         <div className="font-serif text-sm text-slate-700 mb-1">{hit.memory}</div>
         <Snippet parts={hit.snippet} />
@@ -104,5 +106,9 @@ export const ChantCard = ({ hit, children }: { hit: ChantHit; children?: React.R
         >
             целиком и с напевом →
         </Link>
+        {params && hit.hasHistory && (
+            <a className="ml-3 font-serif text-xs text-red-900 hover:underline inline-block"
+               href={historyHref("chant",hit.id,params,rules().datasetRevision)}>История и связи →</a>
+        )}
     </div>
 );
