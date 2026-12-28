@@ -117,11 +117,13 @@ function Place({ hit, preview }: { hit: Hit; preview: boolean }) {
 export default function Index({
   data,
   initial,
+  routes = [],
   expanded = false,
   preview = false,
 }: {
   data: Catalog;
   initial?: string;
+  routes?: { id: string; title: string; topics: string[]; count: number }[];
   expanded?: boolean;
   preview?: boolean;
 }) {
@@ -212,6 +214,13 @@ export default function Index({
             active.kind === "topic" ? "Шире" : "Темы",
             list.filter((t) => active.parents.includes(t.id)),
           )}
+          {routes.filter(r => r.topics.includes(active.id)).map(r => (
+            <p key={r.id} className={styles.row}>
+              <Link href={"/study?tab=topics&route=" + r.id}>
+                {r.title} · маршрут из {r.count} чтений →
+              </Link>
+            </p>
+          ))}
           {links("Подтемы", children)}
           {links(
             "См. также",

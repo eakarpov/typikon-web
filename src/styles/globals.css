@@ -203,6 +203,7 @@ body {
 }
 
 /* Сосредоточенное чтение: выход и переходы остаются в самом тексте. */
+html[data-reading-focus="true"] [data-continue-study],
 html[data-reading-focus="true"] [data-site-nav] { display: none; }
 html[data-reading-focus="true"] #text-reading-container > :not([data-reading-surface]) { display: none; }
 html[data-reading-focus="true"] #text-reading-container ~ * { display: none; }

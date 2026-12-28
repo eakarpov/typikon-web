@@ -1,5 +1,7 @@
 "use client";
 import {Margin,TopicsAt,useTopicMargins} from "./TopicMargins";
+import { addPair } from "@/lib/study/recommendations";
+import ContinueStudy from "@/app/components/ContinueStudy";
 import ReaderPassport from "./ReaderPassport";
 import FootnoteScope, { useFootnoteNumbers } from "@/app/components/FootnoteScope";
 import { footnoteNumbers, orderedFootnotes } from "@/lib/markup/footnoteNumbers";
@@ -101,7 +103,8 @@ function PlainSource({
 }
 export default function Client({readerPilotTarget}: {readerPilotTarget?: Target} = {}) {
   const query = useSearchParams(),
-    [tab, setTab] = useState(query?.get("tab") ?? "catalog"),
+    [routeId, setRouteId] = useState(query?.get("route")),
+    [tab, setTab] = useState(routeId ? "topics" : query?.get("tab") ?? "catalog"),
     [catalog, setCatalog] = useState<any>(null),
     [book, setBook] = useState<any>(null),
     [routes, setRoutes] = useState<any[]>([]),
@@ -172,15 +175,14 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
   function commit(s: Personal) {
     working.current = s;
     setState(s);
-    void writeCache(active.current, "personal", {
+    return writeCache(active.current, "personal", {
       state: s,
       queue: queue.current,
       conflicts: conflictsRef.current,
-    }).catch(() =>
-      setError(
-        "Не удалось сохранить данные на устройстве. Выгрузите свои записи.",
-      ),
-    );
+    }).then(() => true, () => {
+      setError("Не удалось сохранить данные на устройстве. Выгрузите свои записи.");
+      return false;
+    });
   }
   function updateEntity(
     s: Personal,
@@ -282,6 +284,14 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
     if (!ready || didOpen.current) return;
     didOpen.current = true;
     const raw = query?.get("target") ?? (readerPilotTarget ? JSON.stringify(readerPilotTarget) : null);
+    if (query?.get("tab") === "mine" && query.get("collection")) {
+      setNotebook(working.current.collections.find(c => c.id === query.get("collection")) ?? null);
+    }
+    const route = query?.get("route"), step = query?.get("step");
+    if (!raw && route && step) {
+      openRouteStep(route, step);
+      return;
+    }
     if (raw)
       try {
         void open(JSON.parse(raw));
@@ -357,14 +367,16 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
       };
       if (active.current !== "guest")
         queue.current = queueOperation(queue.current, op);
-      commit(
-        updateEntity(
-          working.current,
-          entity,
-          { ...value, revision: op.revision },
-          deleted,
-        ),
-      );
+      const before = working.current;
+      const next = updateEntity(before, entity, { ...value, revision: op.revision }, deleted);
+      const persisted = commit(next);
+      if (entity === "collections" && active.current === "guest" && !await persisted) {
+        if (working.current === next) {
+          working.current = before;
+          setState(before);
+        }
+        return false;
+      }
       if (notebook && entity === "collections" && notebook.id === value.id)
         setNotebook(deleted ? null : { ...value, revision: op.revision });
       if (
@@ -498,6 +510,37 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
     }
   }
   const opening = useRef(0);
+  // Only an explicit opening moves the viewport. Changing the selection or
+  // saving a position while reading must never scroll the text back.
+  const destination = useRef<{ material: Material; blockId: string }>();
+  useEffect(() => {
+    const pending = destination.current;
+    if (!pending || pending.material !== material) return;
+    let cancelled = false;
+    const frame = requestAnimationFrame(() => {
+      const node = document.getElementById("study-" + pending.blockId);
+      if (!node) return;
+      node.scrollIntoView({ block: "start" });
+      const y = window.scrollY;
+      // Web fonts can change line wrapping above a deep link. Realign once,
+      // but leave the reader alone if they already moved to another place.
+      void document.fonts.ready.then(() => {
+        if (!cancelled && window.scrollY === y && node.isConnected)
+          node.scrollIntoView({ block: "start" });
+      });
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+  }, [material]);
+
+  const notebookSection = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (notebook?.id) notebookSection.current?.scrollIntoView({ block: "start" });
+  }, [notebook?.id]);
+
+
   async function open(target: Target, remember = true) {
     setBusy(true);
     setError("");
@@ -516,13 +559,14 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
       const key = "material:" + targetKey(target);
       const m = (await publicData("material", { target }, key)) as Material;
       if (gen !== generation.current || requestId !== opening.current) return;
-      setMaterial(m);
       const exact = locate(m, target),
         position = working.current.positions.find(
           (p) => !p.collectionId && targetKey(p.target) === targetKey(m.target),
         );
       const restored = exact ?? (position ? locate(m, position.target) : null);
       const focus = restored?.block ?? m.blocks[0];
+      destination.current = focus ? { material: m, blockId: focus.id } : undefined;
+      setMaterial(m);
       setSelected(
         focus
           ? target.kind === "bible" &&
@@ -551,13 +595,6 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
         );
       setBook(null);
       setRelated(null);
-      setTimeout(
-        () =>
-          document
-            .getElementById("study-" + focus?.id)
-            ?.scrollIntoView({ block: "center" }),
-        0,
-      );
       void publicData(
         "related",
         { target: { ...m.target, ...target } },
@@ -623,6 +660,22 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
         kind: "source",
       })),
     };
+  }
+  function openRouteStep(routeId: string, itemId: string) {
+    const route = routes.find(r => r.id === routeId);
+    const collection = route ? routeNotebook(route) : undefined;
+    const item = collection?.items.find(i => i.id === itemId);
+    if (!collection || !item?.target) {
+      setMessage("Этот шаг недоступен. Обновите маршруты.");
+      return;
+    }
+    const key = targetKey(item.target);
+    const resume = working.current.positions.find(p =>
+      p.collectionId === collection.id && p.itemId === item.id && targetKey(p.target) === key
+    ) ?? working.current.positions.find(p =>
+      !p.collectionId && p.status === "reading" && targetKey(p.target) === key
+    );
+    void openItem(collection, item, resume?.target);
   }
   function bookNotebook(b: any): Notebook {
     return {
@@ -925,6 +978,7 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
             className={button + (tab === key ? " bg-amber-100 text-black" : "")}
             onClick={() => {
               setTab(key);
+              setRouteId(null);
               setMaterial(null);
               setBook(null);
               setNotebook(null);
@@ -980,6 +1034,11 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
                   className="border p-3 flex gap-2 flex-wrap"
                 >
                   <strong>{readingContext.collection.title}</strong>
+                  {readingContext.collection.id.startsWith("route-") && (
+                    <span className="basis-full">
+                      {readingContext.collection.items.find(i => i.id === readingContext.itemId)?.comment}
+                    </span>
+                  )}
                   {[-1, 1].map((d) => {
                     const items = readingContext.collection.items.filter(
                         (i) => i.kind === "source" || i.kind === "record",
@@ -1101,7 +1160,7 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
                         key={b.id}
                         id={"study-" + b.id}
                         className={
-                          "p-2 rounded " + (margins.show && margins.marks.has(b.id) ? "flow-root " : "") +
+                          "scroll-mt-28 p-2 rounded " + (margins.show && margins.marks.has(b.id) ? "flow-root " : "") +
                           (selected?.blockId === b.id
                             ? "border-l-4 border-amber-700"
                             : "")
@@ -1136,6 +1195,18 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
                       </section>
                     ))}
                   </article>
+                  {material.continuation && <ContinueStudy key={material.target.id}
+                    value={material.continuation} study={{
+                      owner, history: state,
+                      open: async target => {
+                        if (await open(target)) setReadingContext(null);
+                      },
+                      step: openRouteStep,
+                      save: async () => {
+                        const book = addPair(working.current, material.continuation!);
+                        return save("collections", book, false, true);
+                      },
+                    }} />}
                 </ReadingFocus>
                 <aside
                   id="study-materials"
@@ -1824,65 +1895,92 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
                     Подготовленные маршруты с источниками. Личные записи в
                     редакционный оригинал не попадают.
                   </p>
-                  {routes.map((r) => (
-                    <section key={r.id} className="border p-3 space-y-2">
-                      <h3>{r.title}</h3>
-                      <p>{r.summary}</p>
-                      <p>
-                        {r.author} · {r.locator}
-                      </p>
-                      <button
-                        className={button}
-                        onClick={() =>
-                          void save("collections", {
-                            id: id(),
-                            revision: 0,
-                            title: r.title,
-                            description: r.summary,
-                            routeId: r.id,
-                            items: r.items.map((i: any) => ({
-                              ...i,
-                              id: id(),
-                              kind: "source",
-                            })),
-                          })
-                        }
-                      >
-                        Скопировать в мои подборки
-                      </button>
-                      <button
-                        className={button}
-                        onClick={() =>
-                          void download(r.items.map((i: any) => i.target))
-                        }
-                      >
-                        Скачать маршрут
-                      </button>
-                      <ol>
-                        {r.items.map((i: any, n: number) => (
-                          <li key={n}>
-                            <button
-                              className="underline py-2 text-left"
-                              onClick={() =>
-                                void openItem(
-                                  routeNotebook(r),
-                                  routeNotebook(r).items[n],
-                                )
-                              }
-                            >
-                              {n + 1}. {i.title}
-                            </button>
-                            <p>{i.comment}</p>
-                            <p>{i.source}</p>
-                          </li>
-                        ))}
-                      </ol>
-                    </section>
-                  ))}
-                  <BibleEntry
+                  {routeId && (
+                    <a className={button} href="/study?tab=topics">
+                      ← Все маршруты
+                    </a>
+                  )}
+                  {routeId && !routes.some(r => r.id === routeId) && (
+                    <p role="status">Этот маршрут недоступен. Выберите другой маршрут.</p>
+                  )}
+                  {routes.filter(r => !routeId || r.id === routeId).map((r) => {
+                    const notebook = routeNotebook(r);
+                    const position = state.positions.find(p => p.collectionId === notebook.id);
+                    const step = notebook.items.findIndex(i =>
+                      i.id === position?.itemId && i.target && position &&
+                      targetKey(i.target) === targetKey(position.target),
+                    );
+                    return (
+                      <section key={r.id} className="border p-3 space-y-2">
+                        <h3>
+                          <a className="underline underline-offset-4" href={"/study?tab=topics&route=" + r.id}>
+                            {r.title}
+                          </a>
+                        </h3>
+                        <p>{r.summary}</p>
+                        <button className={button} disabled={busy}
+                          onClick={() => void openItem(notebook, notebook.items[Math.max(step, 0)],
+                            step >= 0 ? position?.target : undefined)}>
+                          {step >= 0 ? "Продолжить · " + (step + 1) + " из " + notebook.items.length : "Начать чтение"}
+                        </button>
+                        <details open={!!routeId}>
+                          <summary className="min-h-11 cursor-pointer py-2">
+                            Оглавление и сохранение · {notebook.items.length}
+                          </summary>
+                          <p>
+                            {r.author} · {r.locator}
+                          </p>
+                          <button
+                            className={button}
+                            onClick={() =>
+                              void save("collections", {
+                                id: id(),
+                                revision: 0,
+                                title: r.title,
+                                description: r.summary,
+                                routeId: r.id,
+                                items: r.items.map((i: any) => ({
+                                  ...i,
+                                  id: id(),
+                                  kind: "source",
+                                })),
+                              })
+                            }
+                          >
+                            Скопировать в мои подборки
+                          </button>
+                          <button
+                            className={button}
+                            onClick={() =>
+                              void download(r.items.map((i: any) => i.target))
+                            }
+                          >
+                            Скачать маршрут
+                          </button>
+                          <ol>
+                            {r.items.map((i: any, n: number) => (
+                              <li key={n}>
+                                <button
+                                  className="underline py-2 text-left"
+                                  onClick={() =>
+                                    void openItem(notebook, notebook.items[n])
+                                  }
+                                >
+                                  {n + 1}. {i.title}
+                                </button>
+                                <p>{i.comment}</p>
+                                <p>{i.source}</p>
+                              </li>
+                            ))}
+                          </ol>
+                        </details>
+                      </section>
+                    );
+                  })}
+                  {!routeId && <BibleEntry
                     editions={catalog?.editions ?? []}
                     onOpen={(t) => void open(t)}
-                  />
+                  />}
                 </>
               )}
               {tab === "mine" && (
@@ -2085,7 +2183,7 @@ export default function Client({readerPilotTarget}: {readerPilotTarget?: Target}
                     </section>
                   ))}
                   {notebook && (
-                    <section className="border p-3 space-y-3">
+                    <section ref={notebookSection} className="scroll-mt-28 border p-3 space-y-3">
                       <h3>{notebook.title}</h3>
                       <button
                         className={button}

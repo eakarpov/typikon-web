@@ -10,3 +10,10 @@ export function routes() {
     ),
   };
 }
+
+/** Send only the table of contents to the topic index, without the quotations. */
+export function topicRoutes() {
+  return routes().routes.flatMap(({ id, title, topics, items }) =>
+    topics?.length ? [{ id, title, topics, count: items.length }] : [],
+  );
+}

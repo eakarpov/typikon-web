@@ -18,6 +18,7 @@ async function cacheKey(key: string) {
 export async function readCache<T>(
   owner: string,
   key: string,
+  strict = false,
 ): Promise<T | null> {
   try {
     await writers.get(owner);
@@ -25,7 +26,8 @@ export async function readCache<T>(
       await caches.open(bucket(owner))
     ).match(await cacheKey(key));
     return r ? await r.json() : null;
-  } catch {
+  } catch (error) {
+    if (strict) throw error;
     return null;
   }
 }

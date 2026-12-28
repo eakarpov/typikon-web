@@ -2,10 +2,20 @@ import { ReaderError } from "@/lib/reader/core";
 import { authorize } from "@/lib/api/v2/access";
 import { authorizeUser } from "@/lib/api/v2/user";
 import { respondPrivate, fail, preflight } from "@/lib/api/v2/http";
-import { targetKey, validateTarget } from "./core";
-import { catalog, material, related } from "./material";
+import { targetKey, validateTarget, type Target } from "./core";
+import { continuationFor } from "./continuations";
+import { catalog, corpus, material, related } from "./material";
 import { personal, mutate, publish, shared, notebookPlan } from "./personal";
 import { routes } from "./routes";
+async function readingMaterial(target: Target) {
+  const m = await material(target);
+  if (m.target.kind === "text") {
+    const continuation = await continuationFor(corpus, m.target, m);
+    if (continuation) m.continuation = continuation;
+  }
+  return m;
+}
+
 export function options() {
   const r = preflight();
   r.headers.set("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
@@ -43,7 +53,7 @@ export async function handle(req: Request, action: string) {
         const requested=b.reader??url.searchParams.get("reader")??undefined;
         if(url.searchParams.getAll("reader").length>1||(requested!==undefined&&requested!=="pilot"))return fail("bad_request","Неизвестный режим reader.");
         readerPilot=requested==="pilot";
-        result=await material(target(),{reader:readerPilot?"pilot":undefined});
+        result = readerPilot ? await material(target(), { reader: "pilot" }) : await readingMaterial(target());
         break;
       }
       case "related":
@@ -53,7 +63,7 @@ export async function handle(req: Request, action: string) {
         result = routes();
         break;
       case "personal":
-        result = { userId, state: await personal(userId) };
+        result = { userId, state: await personal(userId, url.searchParams.get("view") === "reading") };
         break;
       case "change":
         if (b.expectedUserId !== userId)
@@ -91,7 +101,7 @@ export async function handle(req: Request, action: string) {
             const t = validateTarget(raw);
             if (seen.has(targetKey(t))) continue;
             seen.add(targetKey(t));
-            const m = await material(t);
+            const m = await readingMaterial(t);
             const bytes = Buffer.byteLength(JSON.stringify(m), "utf8");
             size += bytes;
             if (size > 20000000)

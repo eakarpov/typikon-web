@@ -132,11 +132,15 @@ export function studyPaths(personal: any) {
         },
       };
   }
+  paths["/api/v2/study/personal"].get.parameters.push({
+    name: "view", in: "query", required: false, schema: { type: "string", enum: ["reading"] },
+    description: "Для подсказок в читалке. Возвращает позиции и состав подборок без личных заметок. Полные отрывки доступны в подборке связанных чтений.",
+  });
   const material=paths["/api/v2/study/material"];
-  material.get.parameters.push({name:"reader",in:"query",required:false,schema:{type:"string",enum:["pilot"]},description:"Совместимое расширение только для выбранной главы Маргарита. Без параметра прежний ответ не меняется."});
+  material.get.parameters.push({name:"reader",in:"query",required:false,schema:{type:"string",enum:["pilot"]},description:"Совместимое расширение только для выбранной главы Маргарита. Без параметра для связанных чтений доступно необязательное поле continuation."});
   material.post.requestBody.content["application/json"].schema.properties.reader={type:"string",enum:["pilot"]};
   for(const operation of [material.get,material.post]){
-    operation.description+=" reader=pilot добавляет reader: паспорт, pinned адрес и ссылку на фрагмент главы без копирования тела. Старый маршрут остаётся deprecated.";
+    operation.description+=" Поле continuation содержит вопрос, адрес связанного места, два отрывка и шаги маршрута без персональной истории. reader=pilot добавляет reader: паспорт, pinned адрес и ссылку на фрагмент главы без копирования тела. Старый маршрут остаётся deprecated.";
     operation.responses={...operation.responses,"200":{...reply,content:{"application/json":{schema:{oneOf:[{type:"object",not:{required:["reader"]}},{$ref:"#/components/schemas/StudyMaterialWithReader"}]}}}},"404":{description:"Пилотный источник закрыт или не найден"},"410":{description:"Тело изменилось после публикации"},"422":{description:"Этот источник не подключён к опыту"},"503":{description:"Публикация или привязка недоступна"}};
   }
   return paths;

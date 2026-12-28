@@ -26,8 +26,19 @@ export interface Block {
   editionChapter?: number;
   editionVerse?: number;
 }
+export type Continuation = {
+  // Older offline copies contain only the original link.
+  fragments?: { label: string; target: Target }[];
+  route?: { id: string; steps: { id: string; title: string; text: string }[] };
+  topic: string;
+  question: string;
+  label: string;
+  target: Target;
+};
+
 export interface Material {
   reader?: StudyReaderAttachment;
+  continuation?: Continuation;
   target: Target;
   title: string;
   author?: string;
@@ -325,7 +336,12 @@ export function targetKey(t: Target) {
   );
 }
 export function href(t: Target) {
-  return "/study?target=" + encodeURIComponent(JSON.stringify(t));
+  // A complete, versioned paragraph is addressable by its block ID alone.
+  // Keep the quote in the stored target for reading plans and verification.
+  const compact = t.kind === "text" && t.sourceHash && t.quote && !t.endBlockId &&
+    t.blockId?.startsWith("b-" + fingerprint(t.quote) + "-");
+  const address = compact ? { ...t, quote: undefined, prefix: undefined, suffix: undefined } : t;
+  return "/study?target=" + encodeURIComponent(JSON.stringify(address));
 }
 export const bounded = (s: unknown, max = 10000) => {
   if (typeof s !== "string" || s.length > max)

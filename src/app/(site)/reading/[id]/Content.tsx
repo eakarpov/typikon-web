@@ -1,4 +1,7 @@
 import {getItem as getBook} from "@/app/library/[id]/api";
+import ContinueStudy from "@/app/components/ContinueStudy";
+import {continuationFor} from "@/lib/study/continuations";
+import clientPromise from "@/lib/mongodb";
 import {canonicalPath} from "@/lib/contentAliases";
 import FootnoteScope, { FootnoteList } from "@/app/components/FootnoteScope";
 import Poems from "@/app/components/Poems";
@@ -192,6 +195,11 @@ const Content = async ({ itemPromise, showAccents = false, statia }: { itemPromi
                 </div>
             )}
             <FootnoteList footnotes={item.footnotes} />
+            {!statia && item.content && <ContinueStudy value={await continuationFor(
+                async () => (await clientPromise).db("typikon"),
+                {kind: "text", id: String(item.id), edition: String(item.bookId)},
+                {content: item.content},
+            )} />}
             <TextLinks item={item} />
         </div>
         {!!item.images?.length && (

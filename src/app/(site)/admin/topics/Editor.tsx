@@ -1,4 +1,5 @@
 "use client";
+import relatedQuestions from "@/data/topics/related-questions.json";
 import { useCallback, useEffect, useState } from "react";
 import {
   matches,
@@ -483,6 +484,9 @@ export default function Editor() {
               <div className={styles.row}>
                 <button onClick={() => run("pilot")}>
                   Добавить стартовые предложения из пяти книг
+                </button>
+                <button disabled={busy} onClick={() => run("import", relatedQuestions)}>
+                  Добавить к трём вопросам вторые источники
                 </button>
               </div>
               <input

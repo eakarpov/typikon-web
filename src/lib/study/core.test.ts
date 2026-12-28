@@ -130,7 +130,7 @@ test("reading completion is a separate explicit state", () => {
   );
 });
 test("editorial routes contain checked, source-addressed fragments and no empty placeholder", () => {
-  assert.equal(routes.routes.length, 3);
+  assert.equal(routes.routes.length, 6);
   for (const r of routes.routes) {
     assert.equal(r.status, "checked");
     assert.ok(r.items.length >= 5 && r.items.length <= 8);

@@ -83,7 +83,7 @@ export function resolve(a: ReviewAddress, s?: Source) {
   };
   return { reading, seal, body };
 }
-export async function sources(db: Db, rows: Fragment[]) {
+export async function sources(db: Db, rows: Pick<Fragment, "addresses">[]) {
   const addresses = rows.flatMap((r) => r.addresses);
   const ids = (field: "book" | "text") =>
     Array.from(

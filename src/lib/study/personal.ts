@@ -10,6 +10,8 @@ import {
   type Target,
 } from "./core";
 import { material } from "./material";
+import { positionKey } from "./positionKey";
+import { pairPrefix } from "./recommendations";
 const db = async () => (await clientPromise).db("typikon-users");
 const stores = {
   records: "userNotes",
@@ -78,10 +80,14 @@ function external(kind: string, d: any): any {
   const { _id, userId, opReceipts, deleted, ...body } = d;
   return { ...body, id, revision };
 }
-export async function personal(userId: string): Promise<Personal> {
+export async function personal(userId: string, readingOnly = false): Promise<Personal> {
   const d = await db(),
     out: any = {};
   for (const [kind, col] of Object.entries(stores)) {
+    if (readingOnly && (kind === "records" || kind === "links")) {
+      out[kind] = [];
+      continue;
+    }
     const rows = await d
       .collection(col)
       .find({ userId, deleted: { $ne: true }, ...(kind === "records" ? {companion: {$exists: false}} : {}) })
@@ -101,6 +107,20 @@ export async function personal(userId: string): Promise<Personal> {
     total: p.total,
     href: "/reading/" + p.textId,
   }));
+  if (readingOnly) {
+    // The reader needs source IDs for ranking, never private note bodies or
+    // other notebooks' labels, selections and comments.
+    out.collections = out.collections.map((book: Notebook) =>
+      book.id.startsWith(pairPrefix) ? book : {
+        id: book.id, items: book.items.filter(i => i.target?.kind === "text" && !i.target.statia)
+          .map(i => ({target: {kind: "text", id: i.target!.id}})),
+      });
+    out.positions = out.positions.filter((p: any) => p.target?.kind === "text" && !p.target.statia)
+      .map(({ collectionId, itemId, status, target }: any) => ({
+        collectionId, itemId, status, target: {kind: "text", id: target.id},
+      }));
+    return out;
+  }
   const ids = out.records
     .filter((r: any) => ObjectId.isValid(r.target.id))
     .map((r: any) => new ObjectId(r.target.id));
@@ -235,8 +255,12 @@ export async function mutate(userId: string, b: any) {
     const r = await col.replaceOne({ _id: old._id, userId, ...version, ...publicationVersion }, next);
     if (!r.matchedCount) throw Error("conflict");
   } else {
+    // Route and book position IDs are shared across readers. Keep their wire
+    // IDs stable, but scope new Mongo keys to the owner. Updates retain _id.
     next._id =
-      kind === "records" && /^[a-f0-9]{24}$/i.test(value.id)
+      kind === "positions"
+        ? positionKey(userId, value.id)
+        : kind === "records" && /^[a-f0-9]{24}$/i.test(value.id)
         ? new ObjectId(value.id)
         : value.id;
     try {
