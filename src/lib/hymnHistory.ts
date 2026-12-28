@@ -1,4 +1,4 @@
-import { chantHistorySql, inSeries, linkedHymns } from "./chantHistorySql";
+import { chantHistorySql, inSeries, linkedHymns, supportedWitness, sameCommemoration } from "./chantHistorySql";
 import { rulesDb } from "./rulesDb";
 import { getCanon } from "./canons";
 import { rules } from "./reader/native";
@@ -32,7 +32,10 @@ function witnesses(db: DB, canon: string | null, group: number | null, item: num
             `SELECT CASE WHEN w.group_id IS NOT NULL AND w.item_id IS NULL THEN 'series' ELSE 'text' END scope,
         a.method, a.person_id person, p.label name, p.century, a.raw_name raw, a.evidence, a.source_url source
         FROM works w JOIN work_attributions a USING(work_id) LEFT JOIN persons p USING(person_id)
-        WHERE a.role='author' AND (w.canon_id=? OR (w.group_id=? AND w.item_id IS NULL) OR w.item_id=?)
+        LEFT JOIN canons wc ON wc.canon_id=w.canon_id
+        LEFT JOIN content_items ci ON ci.item_id=w.item_id
+        LEFT JOIN groups g ON g.group_id=ci.group_id
+        WHERE a.role='author' AND ${supportedWitness} AND ${sameCommemoration("wc.memory_id")} AND (w.canon_id=? OR (w.group_id=? AND w.item_id IS NULL) OR w.item_id=?)
         ORDER BY scope, a.method`,
         )
         .all(canon, group, item) as Witness[];
@@ -45,7 +48,7 @@ export function canonHistoryFlags(ids: string[]) {
     if (!db || !ids.length) return flags;
     const authors = hasEvidence(db)
         ? `(SELECT CASE WHEN count(*)>0 THEN max(1,count(DISTINCT a.person_id)) ELSE 0 END FROM works w
-        JOIN work_attributions a USING(work_id) WHERE w.canon_id=c.canon_id AND a.role='author')`
+        JOIN work_attributions a USING(work_id) WHERE w.canon_id=c.canon_id AND a.role='author' AND ${sameCommemoration("c.memory_id")})`
         : "0";
     const rows = db
         .prepare(

@@ -4,6 +4,20 @@ type DB = NonNullable<ReturnType<typeof rulesDb>>;
 export const hymnUnits =
     "'stichera','troparion','irmos','kontakion','ikos','ipakoi','prokimen','sedalen','svetilen','velichanie'";
 
+// A shared date/position does not identify a hymn in a supplemental Russian service.
+// Local commemorations whose order does not carry over to the foreign Menaia.
+// Keep the book's own headings. Use memory keys, never dataset-specific item numbers.
+export function sameCommemoration(memory: string) {
+    return `(a.method NOT IN ('greek','romanian') OR coalesce(${memory},'') NOT IN (
+        'mineya-01-02-2','mineya-01-09-2','mineya-01-17-2','mineya-01-21-3','mineya-01-23-2',
+        'mineya-01-29-2','mineya-01-31-2','mineya-03-17-2','mineya-04-04-3','mineya-04-17-1',
+        'mineya-07-02-2','mineya-07-04-2','mineya-07-20-2','mineya-07-28-4','mineya-08-01-2',
+        'mineya-08-15-2','mineya-09-02-2','mineya-09-05-3','mineya-10-22-1','mineya-11-04-2',
+        'mineya-11-23-1','mineya-11-24-3','mineya-12-12-2','mineya-12-13-2'))`;
+}
+export const supportedWitness = `${sameCommemoration("g.memory_id")} AND NOT (w.item_id IS NOT NULL AND coalesce(g.source_book,'') IN ('menaion-dop','patriarchia')
+    AND a.method IN ('greek','romanian'))`;
+
 // text_links stores both directions in one row. Restrict both the search flag
 // and the page to the same set of supported, verifiable relationships.
 export function linkedHymns(db: DB) {
@@ -37,7 +51,7 @@ export function chantHistorySql(db: DB) {
           ${
               authors
                   ? `OR EXISTS(SELECT 1 FROM works w JOIN work_attributions a USING(work_id)
-              WHERE (w.item_id=ci.item_id OR (w.group_id=ci.group_id AND w.item_id IS NULL)) AND a.role='author')`
+              WHERE (w.item_id=ci.item_id OR (w.group_id=ci.group_id AND w.item_id IS NULL)) AND a.role='author' AND ${supportedWitness})`
                   : ""
           }
         )) OR ${links ? `EXISTS(SELECT 1 FROM ${links})` : "0"}))`;

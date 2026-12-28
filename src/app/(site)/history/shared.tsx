@@ -1,5 +1,6 @@
+import { isUncertain, personPath } from "@/lib/hymnographers";
 import type { canonHistory } from "@/lib/hymnHistory";
-import { webLink } from "@/lib/textHistory";
+import { webLink, backHref } from "@/lib/textHistory";
 import { SERVICE_LABELS, labelOf } from "@/utils/chantLabels";
 
 export type Props = { params: { id: string }; searchParams: Record<string, string | undefined> };
@@ -28,6 +29,9 @@ export function Authors({ items }: { items: NonNullable<ReturnType<typeof canonH
                     требует сверки.
                 </p>
             )}
+            {!conflict && !items.some((i) => i.method === "nadpisanie" && i.person) && (
+                <p>Имя приведено по другому изданию. Совпадение текста и места в службе требует сверки.</p>
+            )}
             {items.map((i, n) => {
                 const url = webLink(i.source);
                 return (
@@ -39,8 +43,17 @@ export function Authors({ items }: { items: NonNullable<ReturnType<typeof canonH
                         <blockquote>{i.method === "nadpisanie" ? i.evidence || i.raw : i.raw}</blockquote>
                         {i.name && (
                             <p>
-                                По каталогу — {i.name}
-                                {i.century && `, ${i.century} в.`}
+                                По каталогу —{" "}
+                                {i.person ? (
+                                    <a href={personPath(i.person)} className="underline underline-offset-4">
+                                        {i.name}
+                                    </a>
+                                ) : (
+                                    i.name
+                                )}
+                                {i.person && isUncertain(i.person)
+                                    ? " · личность не установлена"
+                                    : i.century && `, ${i.century} в.`}
                             </p>
                         )}
                         {i.method !== "nadpisanie" && i.evidence && (
@@ -56,4 +69,38 @@ export function Authors({ items }: { items: NonNullable<ReturnType<typeof canonH
             })}
         </section>
     );
+}
+
+export function HistoryBack({
+    kind,
+    id,
+    params,
+}: {
+    kind: "chant" | "canon";
+    id: string;
+    params: Props["searchParams"];
+}) {
+    const author = params.fromAuthor;
+    if (typeof author === "string" && /^[a-z0-9-]+$/.test(author)) {
+        const filters = new URLSearchParams();
+        for (const key of ["book", "tone", "unit", "q", "page", "names", "source"]) {
+            const value = params[key];
+            if (typeof value === "string" && value) filters.set(key, value);
+        }
+        return (
+            <a
+                href={
+                    personPath(author) +
+                    (filters.size ? "?" + filters : "") +
+                    "#" +
+                    kind +
+                    "-" +
+                    encodeURIComponent(id)
+                }
+            >
+                ← К песнописцу
+            </a>
+        );
+    }
+    return <a href={backHref(kind, id, params)}>← К результатам поиска</a>;
 }

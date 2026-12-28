@@ -1,10 +1,9 @@
 import HistoryArticle from "../../HistoryArticle";
 import { notFound } from "next/navigation";
 import { canonHistory } from "@/lib/hymnHistory";
-import { backHref } from "@/lib/textHistory";
 import { bookLanguageShort } from "@/utils/bookLanguages";
 import { CANON_ROLE_LABELS } from "@/utils/chantLabels";
-import { Authors, service, type Props } from "../../shared";
+import { Authors, HistoryBack, service, type Props } from "../../shared";
 
 function context(c: { service: string; role: string | null; tone: number | null }) {
     return [service(c.service), c.role && CANON_ROLE_LABELS[c.role], c.tone && `глас ${c.tone}`]
@@ -21,7 +20,7 @@ export default function History({ params: { id }, searchParams }: Props) {
     const { canon, authors, others, irmoi } = data;
     return (
         <HistoryArticle>
-            <a href={backHref("canon", id, searchParams)}>← К результатам поиска</a>
+            <HistoryBack kind="canon" id={id} params={searchParams}/>
             <p className="mt-5 text-sm tracking-wide text-slate-500">История и связи</p>
             <h1>{canon.memory || "Канон"}</h1>
             <p>

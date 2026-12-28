@@ -2,10 +2,9 @@ import HistoryArticle from "../../HistoryArticle";
 import { notFound } from "next/navigation";
 import { chantHistory } from "@/lib/hymnHistory";
 import { nativeChantHref } from "@/lib/reader/legacyLink";
-import { backHref } from "@/lib/textHistory";
 import { bookLanguageShort } from "@/utils/bookLanguages";
 import { BOOK_LABELS, UNIT_LABELS } from "@/utils/chantLabels";
-import { Authors, service, type Props } from "../../shared";
+import { Authors, HistoryBack, service, type Props } from "../../shared";
 
 function opening(text: string) {
     return text.length > 85 ? text.slice(0, 85).replace(/\s+\S*$/, "") + "…" : text;
@@ -31,7 +30,7 @@ export default function History({ params: { id }, searchParams }: Props) {
             .join(" · ");
     return (
         <HistoryArticle>
-            <a href={backHref("chant", id, searchParams)}>← К результатам поиска</a>
+            <HistoryBack kind="chant" id={id} params={searchParams}/>
             <p className="mt-5 text-sm tracking-wide text-slate-500">История и связи</p>
             <h1>{opening(chant.text)}</h1>
             <p>
