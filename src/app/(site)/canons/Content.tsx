@@ -1,4 +1,4 @@
-import { canonHistoryFlags } from "@/lib/hymnHistory";
+import { historyFlagsWithScripture } from "@/lib/canonScripture";
 import { historyHref } from "@/lib/textHistory";
 import React from "react";
 import Link from "next/link";
@@ -42,7 +42,7 @@ const Pager = ({ page, total, params }: {
     );
 };
 
-const Content = ({ data, params }: {
+const Content = async ({ data, params }: {
     data: CanonsPageData; params: Record<string, string | undefined>;
 }) => {
     const page = Math.max(1, Number(params.page) || 1);
@@ -55,7 +55,7 @@ const Content = ({ data, params }: {
         );
     }
 
-    const history = canonHistoryFlags(data.items.map(c => c.id));
+    const history = await historyFlagsWithScripture(data.items.map(c => c.id));
     return (
         <div>
             <p className="font-serif mb-3">

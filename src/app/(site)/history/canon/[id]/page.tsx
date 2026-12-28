@@ -1,10 +1,10 @@
+import { historyWithScripture } from "@/lib/canonScripture";
 import { acrostics, acrosticsPath } from "@/lib/acrostics";
 import { relatedCanons, relatedHref } from "@/lib/relatedCanons";
 import { irmosLink } from "@/lib/irmoi";
 import { canonHref, canonOptions } from "@/lib/canonComparison";
 import HistoryArticle from "../../HistoryArticle";
 import { notFound } from "next/navigation";
-import { canonHistory } from "@/lib/hymnHistory";
 import { bookLanguageShort } from "@/utils/bookLanguages";
 import { CANON_ROLE_LABELS } from "@/utils/chantLabels";
 import { Authors, HistoryBack, service, type Props } from "../../shared";
@@ -18,10 +18,10 @@ function context(c: { service: string; role: string | null; tone: number | null 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "История и связи канона", robots: { index: false } };
 
-export default function History({ params: { id }, searchParams }: Props) {
-    const data = canonHistory(id);
+export default async function History({ params: { id }, searchParams }: Props) {
+    const data = await historyWithScripture(id);
     if (!data) notFound();
-    const { canon, authors, others, irmoi } = data;
+    const { canon, authors, others, irmoi, scripture } = data;
     const acrostic = acrostics().get(id);
     const first = canonOptions(id)[0];
     const entries = canon.odesList.flatMap(o => o.irmos.flatMap((line, i) =>
@@ -29,8 +29,12 @@ export default function History({ params: { id }, searchParams }: Props) {
     ));
     const related = entries.length >= 5 ? relatedCanons(id) : [];
     const query = new URLSearchParams();
+    const contextParams = new URLSearchParams();
     for (const [k,v] of Object.entries(searchParams)) {
-        if(typeof v==="string" && v) query.set("back."+k,v);
+        if (typeof v === "string" && v) {
+            query.set("back." + k, v);
+            contextParams.set(k, v);
+        }
     }
     return (
         <HistoryArticle>
@@ -44,6 +48,13 @@ export default function History({ params: { id }, searchParams }: Props) {
             {first && <a className="ml-4 inline-block" id="compare" href={canonHref(id,first.id)+(query.size?"&"+query:"")}>
                 Сравнить на других языках →
             </a>}
+            {scripture && (
+                <p id="scripture" className="mt-3 scroll-mt-24">
+                    <a href={`/history/canon/${encodeURIComponent(id)}/scripture` + (contextParams.size ? "?" + contextParams : "")}>
+                        Писание в каноне →
+                    </a>
+                </p>
+            )}
             {!!entries.length && (
                 <details id="irmoi" className="mt-4 scroll-mt-24" open={searchParams.showIrmoi === "1"}>
                     <summary className="cursor-pointer">Ирмосы канона ({entries.length})</summary>
