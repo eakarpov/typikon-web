@@ -1,3 +1,5 @@
+import ServiceEchoes from "./ServiceEchoes";
+import type { ServiceEcho } from "@/lib/ordoWeb";
 import React from "react";
 import type { OrdoStep } from "@/lib/ordo";
 import { csFontVariables, myFont } from "@/utils/font";
@@ -381,11 +383,12 @@ const StepBody = ({ step }: { step: OrdoStep }) => {
     );
 };
 
-const Steps = ({ steps }: { steps: OrdoStep[] }) => (
+const Steps = ({ steps, echoes }: { steps: OrdoStep[]; echoes?: ServiceEcho[] }) => (
     // Переменные обоих шрифтов нужны здесь разом: гражданский текст и
     // уставная кириллица стоят в одной выдаче через строку.
     <div className={`${myFont.variable} ${csFontVariables} flex flex-col`}>
         {steps.map((step, i) => <Step key={i} step={step} />)}
+        <ServiceEchoes steps={steps} echoes={echoes} />
     </div>
 );
 

@@ -70,7 +70,7 @@ export default function ServicesBlock({ variant, query, rules, defaultView, razd
         </nav>
         {activeService && <section id="service-text" className="mt-4" aria-label={activeService.label} aria-busy={result.pending}>
             <QueryStatus {...result} label={`Загрузка службы «${activeService.label}»…`} />
-            {result.data && rules && <ServiceLoader data={result.data.service} rules={rules} defaultView={defaultView} />}
+            {result.data && rules && <ServiceLoader echoes={result.data.echoes} data={result.data.service} rules={rules} defaultView={defaultView} />}
             {showMatinsReadings && (
                 <section className="my-4 space-y-2 border-l pl-3 font-serif text-sm">
                     <h2 className="font-bold">Положенные чтения утрени</h2>

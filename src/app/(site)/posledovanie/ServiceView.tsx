@@ -1,4 +1,5 @@
 'use client';
+import type { ServiceEcho } from "@/lib/ordoWeb";
 import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import type { OrdoRule, OrdoStep, OrdoUkazParagraph, OrdoViewRules } from "@/lib/ordo";
@@ -12,6 +13,7 @@ import { VIEW_PARAM } from "./params";
 // плюс таблицы подач), здесь — только выбор подачи. Подача читается из адреса
 // и меняется без запроса к серверу: шаги уже здесь, нейтральные.
 export interface Served {
+    echoes?: ServiceEcho[];
     label: string;
     feastLabel: string | null;
     placementWhy: string | null;
@@ -52,7 +54,7 @@ const ServiceView = ({ service, rules, view: viewProp, defaultView }: {
                     ? <p className="font-serif text-xs text-slate-500">«Богослужебных указаний» в пакете нет — они не часть формата (spec/package.md).</p>
                     : view === UKAZANIYA
                         ? <Ukazaniya paragraphs={service.ukazaniya} />
-                        : <Steps steps={steps} />}
+                        : <Steps steps={steps} echoes={service.echoes} />}
                 <details className="mt-3 mb-2">
                     <summary className="cursor-pointer text-xs text-slate-500 font-serif">
                         Правила, сложившие эту службу

@@ -1,3 +1,4 @@
+import { serviceEchoes } from "@/lib/otzvuki/service";
 import { NextResponse } from "next/server";
 import { cached, CacheTag } from "@/lib/cache";
 import { ordoDayDetailed, ordoOptions, ordoServices, parseTransfer } from "@/lib/ordo";
@@ -99,5 +100,5 @@ function packageResult(result: Awaited<ReturnType<typeof ordoDayPackage>>, expec
         : result.data.services[0];
     if (!service) return fail("Служба отсутствует в запрошенном стоянии", 404);
     if (service.error) return fail(service.error);
-    return json({ service, ustav: result.data.manifest?.use?.ustav }, 200, result.data.timing);
+    return json({ service, echoes: serviceEchoes(service.steps), ustav: result.data.manifest?.use?.ustav }, 200, result.data.timing);
 }

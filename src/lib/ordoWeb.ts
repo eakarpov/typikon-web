@@ -3,7 +3,8 @@ import type { ParsedService } from "./ordoPackageReader";
 
 export type OrdoReference = { options: OrdoOptions; services: OrdoService[]; rules: OrdoViewRules };
 export type OrdoDayResult = { day: OrdoDay };
-export type OrdoTextResult = { service: ParsedService; ustav?: string };
+export type ServiceEcho = { step: number; quote: string; href: string; label: string };
+export type OrdoTextResult = { service: ParsedService; echoes?: ServiceEcho[]; ustav?: string };
 
 export const DAY_KEYS = ["date", "ustav", "perenos", "memories", "prestoly", "service_sign"];
 export const TEXT_KEYS = [...DAY_KEYS, "variant", "lang", "rubric_lang", "parallel", "psalms"];

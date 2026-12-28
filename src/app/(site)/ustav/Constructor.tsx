@@ -46,7 +46,7 @@ export default function Constructor() {
                         собрано «{nameOf(service.ordo ?? "")}»{service.feastLabel && ` — ${service.feastLabel}`}.</p>}
                 </div>
                 <div className="flex flex-col gap-6 lg:flex-row">
-                    <div className="lg:w-2/3"><Steps steps={rules ? applyView(service.steps, view, rules) : service.steps} /></div>
+                    <div className="lg:w-2/3"><Steps echoes={result.data?.echoes} steps={rules ? applyView(service.steps, view, rules) : service.steps} /></div>
                     <aside className="lg:w-1/3 lg:border-l lg:pl-4"><Ladder rules={service.rules} /></aside>
                 </div>
             </>}
