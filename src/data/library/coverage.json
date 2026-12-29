@@ -30733,7 +30733,7 @@
       ],
       "quality": {
         "percent": null,
-        "label": "В БД 6 набранных слов, все шесть назначены в шаблонах Триоди. 20 пустых карточек составляют тематический план. Единая ссылка на Сол. 1053/1162 не подтверждает происхождение всех слов."
+        "label": "В БД 27 карточек, 7 слов с текстом назначены в шаблонах Триоди, 20 относятся к плану. Мучение Феодора по Егорову добавлено после № 10. У шести прежних текстов общая ссылка на Сол. 1053/1162 не подтверждает происхождение всех слов."
       },
       "evidence": [
         "https://www.typikon.info/library/torzhestvennik-triodnyy-postnyy",
@@ -30742,7 +30742,9 @@
         "../typikon-web/contents/torzhestvennik-triodnyy-postnyy.json",
         "../typikon-web/scripts/lent-ready.cjs",
         "https://www.typikon.info/weeks/subbota-miasopusta",
-        "https://www.typikon.info/reading/torzestvennik-lention"
+        "https://www.typikon.info/reading/torzestvennik-lention",
+        "https://www.typikon.info/reading/torzhestvennik-egorov-feodor-tiron",
+        "https://www.typikon.info/weeks/post-1-sb"
       ],
       "updated_at": "2026-12-30"
     },
@@ -30805,14 +30807,14 @@
         "done",
         "partial",
         "partial",
-        "pending",
-        "pending",
-        "pending",
+        "partial",
+        "partial",
+        "partial",
         "pending"
       ],
       "quality": {
         "percent": null,
-        "label": "По описи постная часть занимает гл. 1–30, л. 8–344. Выборочно просмотрены 11 разворотов. Для мучения Феодора Тирона сохранены оригиналы кадров 114–121. Первые 59 строк, последняя частично, л. 110 об.19–111 об.17, в трёх локальных версиях. Шесть фрагментов для вычитки. Продолжение до л. 117 об. ещё не набрано."
+        "label": "По описи постная часть занимает гл. 1–30, л. 8–344. Выборочно просмотрены 11 разворотов. Мучение Феодора Тирона из гл. 12 собрано полностью до начала сказания Нектария (л. 110 об.19–117 об.11, кадры 114–121). 413 строк на 15 сторонах, 58 абзацев связного текста. Разобраны 69 фрагментов, включая последние 22 решения. Сохранены «раздрѣшивъ» и «съзади». Греческие параллели по Делэ (1909), BHG 1761 и 1763. Восемь новых примечаний и примечание к № 69. Проверены обе читательские версии, разметка typikon-web и место после второй кафизмы первой субботы поста. Опубликовано мучение, проверены 58 абзацев, оглавление и назначение post-1-sb.kathisma2. Сказание Нектария сохранено после 3-й песни. Со вторым славянским списком не сверено. Остальной сборник целиком не выверен."
       },
       "evidence": [
         "https://www.lib-fond.ru/lib-rgb/98/f-98-192/",
@@ -30821,7 +30823,21 @@
         "raw/torzhestvennik-postnyy/rgb-98-192/manifest.json",
         "raw/torzhestvennik-postnyy/rgb-98-192/originals/manifest.json",
         "../typikon-su/Торжественник триодный/12/Сверка.md",
-        "../typikon-su/Торжественник триодный/12/12-result.md"
+        "../typikon-su/Торжественник триодный/12/Предложения.md",
+        "../typikon-su/Торжественник триодный/12/12-result.md",
+        "../typikon-su/Торжественник триодный/12/12-diplomatic.md",
+        "../typikon-su/Торжественник триодный/12/12-normalized.md",
+        "../typikon-web/data/library/feodor-tiron.json",
+        "../typikon-web/scripts/publish-feodor-tiron.cjs",
+        "https://archive.org/details/leslgendesgrec00dele/page/128/mode/2up",
+        "https://archive.org/details/leslgendesgrec00dele/page/130/mode/2up",
+        "https://archive.org/details/leslgendesgrec00dele/page/132/mode/2up",
+        "https://archive.org/details/leslgendesgrec00dele/page/134/mode/2up",
+        "https://archive.org/details/leslgendesgrec00dele/page/146/mode/2up",
+        "https://archive.org/details/leslgendesgrec00dele/page/148/mode/2up",
+        "https://archive.org/details/leslgendesgrec00dele/page/150/mode/2up",
+        "https://www.typikon.info/reading/torzhestvennik-egorov-feodor-tiron",
+        "https://www.typikon.info/weeks/post-1-sb"
       ],
       "updated_at": "2026-12-30"
     },
