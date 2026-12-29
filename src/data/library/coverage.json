@@ -730,6 +730,14 @@
     {
       "id": "lavsaik",
       "label": "Лавсаик (Сводный патерик)"
+    },
+    {
+      "id": "torzhestvennik-triodnyy-postnyy",
+      "label": "Торжественник триодный (постный)"
+    },
+    {
+      "id": "zlatoustnik",
+      "label": "Златоустник"
     }
   ],
   "cells": [
@@ -30708,6 +30716,172 @@
         "https://www.promacedonia.org/snpr/svoden_paterik.htm"
       ],
       "updated_at": "2026-12-28"
+    },
+    {
+      "book": "torzhestvennik-triodnyy-postnyy",
+      "language": "cu",
+      "edition": "Сборная книга портала",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "partial",
+        "partial",
+        "partial",
+        "partial",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "В БД 6 набранных слов, все шесть назначены в шаблонах Триоди. 20 пустых карточек составляют тематический план. Единая ссылка на Сол. 1053/1162 не подтверждает происхождение всех слов."
+      },
+      "evidence": [
+        "https://www.typikon.info/library/torzhestvennik-triodnyy-postnyy",
+        "spec/torzhestvennik-postnyy-readings.md",
+        "https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/tipikon/49",
+        "../typikon-web/contents/torzhestvennik-triodnyy-postnyy.json",
+        "../typikon-web/scripts/lent-ready.cjs",
+        "https://www.typikon.info/weeks/subbota-miasopusta",
+        "https://www.typikon.info/reading/torzestvennik-lention"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "torzhestvennik-triodnyy-postnyy",
+      "language": "cu",
+      "edition": "РНБ, Сол. 1054/1163",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Первая часть, около 1600 г. От Недели о мытаре и фарисее до Недели 4-й поста. Сверена каталожная запись, полистная сверка не проводилась."
+      },
+      "evidence": [
+        "https://kp.rusneb.ru/item/material/torzhestvennik-postnyj",
+        "spec/torzhestvennik-postnyy-readings.md",
+        "https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/tipikon/49"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "torzhestvennik-triodnyy-postnyy",
+      "language": "cu",
+      "edition": "РНБ, Сол. 1053/1162",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Вторая часть, 1600 г., 391 л. По описанию от субботы Акафиста до Великой субботы. Нужна полистная сверка."
+      },
+      "evidence": [
+        "https://kp.rusneb.ru/item/material/torzhestvennik-triodnyy-1",
+        "spec/torzhestvennik-postnyy-readings.md",
+        "https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/tipikon/49"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "torzhestvennik-triodnyy-postnyy",
+      "language": "cu",
+      "edition": "РГБ, ф. 98, № 192, Е. Е. Егоров",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "partial",
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "По описи постная часть занимает гл. 1–30, л. 8–344. Выборочно просмотрены 11 разворотов. Для мучения Феодора Тирона сохранены оригиналы кадров 114–121. Первые 59 строк, последняя частично, л. 110 об.19–111 об.17, в трёх локальных версиях. Шесть фрагментов для вычитки. Продолжение до л. 117 об. ещё не набрано."
+      },
+      "evidence": [
+        "https://www.lib-fond.ru/lib-rgb/98/f-98-192/",
+        "spec/torzhestvennik-postnyy-readings.md",
+        "https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/tipikon/49",
+        "raw/torzhestvennik-postnyy/rgb-98-192/manifest.json",
+        "raw/torzhestvennik-postnyy/rgb-98-192/originals/manifest.json",
+        "../typikon-su/Торжественник триодный/12/Сверка.md",
+        "../typikon-su/Торжественник триодный/12/12-result.md"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "zhitiya-svyatyh",
+      "language": "cu",
+      "edition": "Житие Марии Египетской, издание 1875 г.",
+      "status": "published",
+      "alias": "zhitiya-svyatyh",
+      "stages": [
+        "done",
+        "partial",
+        "done",
+        "partial",
+        "done",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Сохранён полный текст. Две календарные статии разделены по рубрике источника. Проверены обе части в четверг Великого канона, после 8-й кафизмы и после 3-й песни. Сплошная вычитка не проводилась."
+      },
+      "evidence": [
+        "https://www.typikon.info/reading/zitie-maria-egipetska",
+        "https://www.typikon.info/reading/zitie-maria-egipetska-statia-1",
+        "https://www.typikon.info/reading/zitie-maria-egipetska-statia-2",
+        "https://www.typikon.info/weeks/post-5-ct",
+        "../typikon-web/scripts/lent-ready.cjs",
+        "spec/torzhestvennik-postnyy-readings.md"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "zlatoustnik",
+      "language": "cu",
+      "edition": "Златоустник, собрание портала",
+      "status": "published",
+      "alias": "zlatoustnik",
+      "stages": [
+        "done",
+        "partial",
+        "done",
+        "partial",
+        "done",
+        "done",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Ранее по БД все 79 карточек имели текст. Для этой сверки проверены два опубликованных поучения и ссылки на них. № 58 назначено на Лазареву субботу после 3-й песни, № 65 на 1-й час Великого пятка после Евангелия. Выбор редакторский."
+      },
+      "evidence": [
+        "https://www.typikon.info/reading/zlatoustnik-58",
+        "https://www.typikon.info/reading/zlatoustnik-65",
+        "https://www.typikon.info/weeks/post-6-sb",
+        "https://www.typikon.info/weeks/strastnaja-pt",
+        "../typikon-web/scripts/lent-ready.cjs",
+        "spec/torzhestvennik-postnyy-readings.md"
+      ],
+      "updated_at": "2026-12-30"
     }
   ],
   "references": [
