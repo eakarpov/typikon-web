@@ -1,0 +1,34 @@
+const assert = require('node:assert/strict');
+const hash = s => require('node:crypto').createHash('sha256').update(s).digest('hex');
+const root = process.cwd();
+require('node:module').createRequire(root+'/package.json')('tsx/cjs');
+const { buildSearchFields } = require(root+'/src/lib/search.ts');
+const { readingParts } = require(root+'/src/lib/readingParts.ts');
+const { BSON } = require(root+'/node_modules/mongodb');
+const rows = require(root+'/data/library/feofilakt-mark.json');
+const book = 'tolkovoe-evangelie-ot-marka';
+assert.equal(rows.length,17);
+let notes=0, size=0;
+for (const [i,{number,book:alias,text:t}] of rows.entries()) {
+  assert.equal(alias,book);
+  assert.equal(number,i);
+  assert.equal(t.alias,book+(i ? '-glava-'+i : '-predislovie'));
+  assert.equal(t.sha256,hash(t.content));
+  assert.ok(t.content.length>1000 && !/[⟨⟩〔〕�]/.test(t.content));
+  assert.equal(t.content.split('[').length,t.content.split(']').length);
+  assert.deepEqual(readingParts(t.content),[t.content]);
+  assert.deepEqual([...t.content.matchAll(/\{(\d+)\}/g)].map(m=>+m[1]),t.footnotes.map((n,k)=>k+1));
+  assert.ok(t.footnotes.every(n=>n.trim().length));
+  const fields = buildSearchFields(t);
+  assert.ok(fields.searchName && fields.searchContent);
+  const bytes=BSON.serialize({...t,...fields,csSource:true,readiness:'correcting'});
+  assert(bytes.length<16*1024*1024);
+  assert.equal(BSON.deserialize(bytes).content,t.content);
+  size+=t.content.length;
+  notes+=t.footnotes.length;
+}
+assert.equal(notes,25);
+for(const [i,v] of [[1,'въстугъвы'],[5,'Разумѣй же, яко ни'],[9,'Едины поимъ три връховнаа'],[13,'храмное благолѣпіе'],[13,'Елій Адріанъ'],[15,'и несластнымъ'],[16,'таже Божіе'],[16,'Намъ бо дѣйствующимъ']])assert(rows[i].text.content.includes(v));
+assert(rows[16].text.footnotes.some(n=>n.includes('таже Богу')));
+assert(rows[16].text.content.endsWith('аминъ.'));
+console.log({texts:rows.length,notes,size});

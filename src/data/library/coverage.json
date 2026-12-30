@@ -750,6 +750,10 @@
     {
       "id": "zlatoustnik",
       "label": "Златоустник"
+    },
+    {
+      "id": "tolkovoe-evangelie-ot-marka",
+      "label": "Толковое Евангелие от Марка"
     }
   ],
   "cells": [
@@ -31275,6 +31279,210 @@
         "https://www.typikon.info/weeks/strastnaja-pt",
         "../typikon-web/scripts/lent-ready.cjs",
         "spec/torzhestvennik-postnyy-readings.md"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "tolkovoe-evangelie-ot-marka",
+      "language": "cu",
+      "edition": "Благовестник, Феофилакт Болгарский",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "В рабочей БД ожидают набора предисловие и 16 глав. У всех 17 карточек есть ссылка на НЭБ. Соответствие части и полноту скана нужно сверить. При проверке 30.12.2026 открыть скан НЭБ не удалось. Шифр и год печати остаются предварительными."
+      },
+      "evidence": [
+        "https://www.typikon.info/library/tolkovoe-evangelie-ot-marka",
+        "../typikon-web/contents/feofilakt-marka.json",
+        "https://rusneb.ru/catalog/000200_000018_RU_NLR_DIGIT_68140/"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "tolkovoe-evangelie-ot-marka",
+      "language": "cu",
+      "edition": "РГБ, ф. 304.I, № 108, XVI век",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "done",
+        "done",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Опубликованы предисловие и 16 глав с 25 сносками. Все 17 прежних карточек заполнены. 13 утреней сентября 2026 года и две статии на Усекновение. Проверены оглавление, тексты и календарные переходы. По 140 участкам проведена первичная сверка с Егоровым № 9, PG 123 и русским переводом. Приняты № 1–15. Восемь чтений предварительны, снимки и поля проверены выборочно, возможны ошибки распознавания."
+      },
+      "evidence": [
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-108/",
+        "raw/feofilakt-mark/sources.json",
+        "spec/feofilakt-mark.md",
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-108/#image-258",
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-108/#image-259",
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-108/#image-260",
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-108/#image-261",
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-108/#image-262",
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-108/#image-362",
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-108/#image-363",
+        "../typikon-su/Толкование на Марка/0/Сверка.md",
+        "../typikon-su/Толкование на Марка/1/Сверка.md",
+        "raw/feofilakt-mark/rgb-304i-108/manifest.json",
+        "../typikon-su/Толкование на Марка/Сопоставление.html",
+        "../typikon-su/Толкование на Марка/Построчно.md",
+        "raw/feofilakt-mark/parallels/manifest.json",
+        "../typikon-su/Толкование на Марка/Вычитка/Сверка.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Примечания.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Правки.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Проверка.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Марк.html",
+        "../typikon-web/data/library/feofilakt-mark.json",
+        "../typikon-web/scripts/check-feofilakt-mark.cjs",
+        "../typikon-web/data/library/feofilakt-mark.md",
+        "../typikon-web/scripts/publish-feofilakt-mark.cjs",
+        "https://www.typikon.info/library/tolkovoe-evangelie-ot-marka",
+        "https://www.typikon.info/calendar/august-29",
+        "https://www.typikon.info/calculator/2026-09-07",
+        "https://www.typikon.info/calculator/2026-09-26"
+      ],
+      "updated_at": "2026-12-30",
+      "alias": "tolkovoe-evangelie-ot-marka"
+    },
+    {
+      "book": "tolkovoe-evangelie-ot-marka",
+      "language": "cu",
+      "edition": "РГБ, ф. 304.I, № 109, XVI век",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "partial",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Вспомогательный список. На кадре 218 переход с Мф. 28 к середине толкования Мк. 1. В конце текст обрывается на л. 327 в Мк. 16, следующий разворот пуст."
+      },
+      "evidence": [
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-109/",
+        "raw/feofilakt-mark/sources.json",
+        "spec/feofilakt-mark.md",
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-109/#image-218",
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-109/#image-219",
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-109/#image-332",
+        "https://www.lib-fond.ru/lib-rgb/304-i/f-304i-109/#image-333"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "tolkovoe-evangelie-ot-marka",
+      "language": "cu",
+      "edition": "РГБ, ф. 98, № 9, вторая четверть XVII века",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "partial",
+        "partial",
+        "pending",
+        "pending",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Кадры 267–375. Предисловие и первое зачало сверялись выборочно, далее вспомогательная транскрипция. При сопоставлении учтён повтор разворота 314/315. Собственная редакция Е не готова. Приняты № 1–15. При восстановлении № 12–15 использован Е."
+      },
+      "evidence": [
+        "https://www.lib-fond.ru/lib-rgb/98/f-98-9/",
+        "raw/feofilakt-mark/sources.json",
+        "spec/feofilakt-mark.md",
+        "https://www.lib-fond.ru/lib-rgb/98/f-98-9/#image-267",
+        "https://www.lib-fond.ru/lib-rgb/98/f-98-9/#image-268",
+        "https://www.lib-fond.ru/lib-rgb/98/f-98-9/#image-269",
+        "https://www.lib-fond.ru/lib-rgb/98/f-98-9/#image-270",
+        "https://www.lib-fond.ru/lib-rgb/98/f-98-9/#image-271",
+        "https://www.lib-fond.ru/lib-rgb/98/f-98-9/#image-375",
+        "https://www.lib-fond.ru/lib-rgb/98/f-98-9/#image-376",
+        "../typikon-su/Толкование на Марка/0/Сверка.md",
+        "../typikon-su/Толкование на Марка/1/Сверка.md",
+        "raw/feofilakt-mark/rgb-98-9/manifest.json",
+        "../typikon-su/Толкование на Марка/Сопоставление.html",
+        "../typikon-su/Толкование на Марка/Егоров.md",
+        "raw/feofilakt-mark/parallels/manifest.json",
+        "../typikon-su/Толкование на Марка/Вычитка/Сверка.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Примечания.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Правки.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Проверка.md"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "tolkovoe-evangelie-ot-marka",
+      "language": "grc",
+      "edition": "Феофилакт Охридский. PG 123, стб. 487–682 (Migne Reading Room)",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "not_required",
+        "pending",
+        "pending",
+        "pending",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Электронный греческий текст, предисловие со стб. 491 и 16 глав. Использован для сверки № 108. В электронной передаче есть перестановки фрагментов соседних столбцов, печатный том построчно не проверен. Проверены параллели к № 1–15. Учтено в редакторских примечаниях к сборке Л."
+      },
+      "evidence": [
+        "https://www.mignereadingroom.org/PG/123/mt/migne_487/",
+        "raw/feofilakt-mark/parallels/manifest.json",
+        "spec/feofilakt-mark.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Сверка.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Примечания.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Проверка.md"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "tolkovoe-evangelie-ot-marka",
+      "language": "ru",
+      "edition": "Феофилакт Болгарский. Толкование на Евангелие от Марка («Азбука веры»)",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "not_required",
+        "pending",
+        "pending",
+        "pending",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Предисловие и 16 глав. Текст использован для смысловой сверки № 108. Атрибуция перевода требует уточнения. Отдельной вычитки перевода нет. Проверены параллели к № 1–15. Учтено в редакторских примечаниях к сборке Л."
+      },
+      "evidence": [
+        "https://azbyka.ru/otechnik/Feofilakt_Bolgarskij/tolkovanie-na-evangelie-ot-marka/",
+        "raw/feofilakt-mark/parallels/manifest.json",
+        "spec/feofilakt-mark.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Сверка.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Примечания.md",
+        "../typikon-su/Толкование на Марка/Вычитка/Проверка.md"
       ],
       "updated_at": "2026-12-30"
     }
