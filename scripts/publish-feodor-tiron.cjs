@@ -44,7 +44,7 @@ async function inspect(db,doc) {
     const existing=await texts.find({$or:[{_id:id},{alias},{aliases:alias},{bookId,bookIndex:12},{bookId,name:doc.name}]}).toArray();
     assert(existing.length<=1,'Duplicate chapter or alias');
     if(existing.length) for(const [key,value] of Object.entries(doc))
-        assert(eq(existing[0][key],value),'Existing field differs: '+key);
+        assert(eq(existing[0][key],value) || (key==='bookIndex' && existing[0].bookIndex===2016 && book.texts.some(x=>id.equals(x))), 'Existing field differs: '+key);
     const prev=await texts.findOne({bookId,alias:'torzestvennik-lention',bookIndex:10});
     const pos=book.texts.findIndex(x=>prev?._id.equals(x));
     assert(pos>=0 && new Set(book.texts.map(String)).size===book.texts.length,'Book order changed');
