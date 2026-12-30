@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "scope_note": "Рабочий расширяемый перечень языков православных общин, исторических переводов и направлений поиска. Наличие колонки не утверждает существования перевода каждой книги. Включены также языки древневосточных традиций для учёта источников; традиция и издание уточняются в ячейке. Изводы и графики учитываются внутри языка.",
   "stages": [
     {
@@ -31665,6 +31665,467 @@
         "../typikon-web/data/library/andrew-apokalipsis.md"
       ],
       "updated_at": "2026-12-30"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "cu",
+      "edition": "Иоанн Златоуст, две части",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "partial",
+        "partial",
+        "partial",
+        "partial",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "В БД 67 карточек. Опубликованы № 1–2 по Авраамию и № 5 по Риле. Остальные 64 карточки пусты. Вторая беседа отредактирована относительно печати. Перевод Авраамия (Флоринского), смешанная языковая норма. Датировку второго тома по выходному листу нужно проверить. Сопоставлен отрывок № 2 с ранними версиями по научной публикации. Уставная гипотеза о первой книге относится к беседам 1–32. Назначения не менялись. В пространном Златоструе установлены параллели к № 13, 31 (без начала) и 35. Полнота не проверена. Проверены порядок и состав. В заготовках первого тома, № 1–2 временно по Авраамию, № 5 по Риле, 29 заготовок. Распределение по утреням отложено."
+      },
+      "evidence": [
+        "https://www.typikon.info/library/besedy-na-bytie",
+        "../typikon-web/contents/besedy-na-bytie.json",
+        "https://lib-fond.ru/lib-rgb/mk-rgb/svyatitel-ioann-zlatoust-besedy-na-bytie-ch-1/",
+        "https://lib-fond.ru/lib-rgb/mk-rgb/svyatitel-ioann-zlatoust-besedy-na-bytie-ch-2/",
+        "https://www.typikon.info/reading/shestodnev-zlatoust-1",
+        "https://www.typikon.info/reading/besedy-na-bytie-2",
+        "../typikon-web/docs/content/release-6.9/chrysostom-genesis-2.md",
+        "spec/chrysostom-genesis-sources.md",
+        "https://img.lib-fond.ru/РГБ/Описи%20разные/Кислова%20Е.И.%2C%20Матвеев%20Е.М.%20Хронологический%20каталог%20слов%20и%20речей%20XVIII%20века.%20СПб.%2C%202011.pdf#page=109",
+        "https://inslav.ru/sites/default/files/palaeoslavistica-6_05_barankova.pdf#page=22",
+        "spec/zlatostruy/index.html",
+        "https://www.academia.edu/4218933/",
+        "https://www.academia.edu/170286785/",
+        "https://www.typikon.info/reading/besedy-na-bytie-5"
+      ],
+      "updated_at": "2026-12-31"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "cu",
+      "edition": "ГИМ, Синодальное собрание, № 36 и 37, 1425/26",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Син. 36 содержит беседы 1–32, Син. 37 содержит 33–67. Проверено по описаниям № 61–62, с. 45 и 48. Каталог полных копий не ответил. Наличие снимков не установлено. Уточнить шифры и стоимость у codexdep@mail.ru."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-sources.md",
+        "https://inslav.ru/sites/default/files/2021.21.4_spasova.pdf#page=3",
+        "https://inslav.ru/sites/default/files/palaeoslavistica-6_05_barankova.pdf#page=20",
+        "https://shm.ru/issledovatelyam/nauchnaya-rabota-v-otdelakh/otdel-rukopisey-i-staropechatnih-knig/",
+        "https://shm.ru/zakaz-izobrazheniy/",
+        "https://catalog.shm.ru/entity/OBJECT?fund_ier=647760263&yes_pdf=true",
+        "https://shm.ru/upload/iblock/827/_-_-_-_-_.pdf",
+        "https://shm.ru/upload/iblock/6a9/_-_-_-_-_-_.pdf#page=3",
+        "raw/chrysostom-genesis/catalogues/gorsky-45.png",
+        "raw/chrysostom-genesis/catalogues/gorsky-48.png"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "cu",
+      "edition": "Зографский монастырь, № 19, XIV век",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "partial",
+        "partial",
+        "pending",
+        "pending",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Опись проверена. Беседы 1–16 на л. 1–103 об., у № 16 отсутствует конец. Беседа 2 на л. 6–11 об. Доступ в Софии очный. Запрос хранителю через zograf.nasledstvo@gmail.com. У Спасовой опубликованы полные тексты № 2 и 5, словоуказатель № 11. Сохранены публикации, без факсимиле. Для № 5 подготовлена отдельная рабочая транскрипция по Спасовой, 39 параллельных фрагментов с греческим. Фотографии списка не сверены. Варианты беседы 5 учтены в читательской редакции по Риле. По беседе 5 согласованы все 17 решений и опубликована читательская редакция по Риле."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-sources.md",
+        "https://inslav.ru/sites/default/files/2021.21.4_spasova.pdf#page=3",
+        "https://ruslang.ru/doc/krysko60/Spasova.pdf",
+        "https://inslav.ru/sites/default/files/palaeoslavistica-6_05_barankova.pdf#page=20",
+        "https://zograflib.slav.uni-sofia.bg/pages/show.html?document=Zogr_0019.xml&directory=editions",
+        "https://zograflib.slav.uni-sofia.bg/pages/zograf-room.html",
+        "https://libsu.uni-sofia.bg/UB/?p=7880",
+        "https://zografnasledstvo.com/контакти/",
+        "spec/chrysostom-genesis-zograf-rila.md",
+        "spec/chrysostom-genesis/05/index.html",
+        "spec/chrysostom-genesis/05/lines.tsv",
+        "spec/chrysostom-genesis/05/synodal.html",
+        "spec/chrysostom-genesis/05/review.html",
+        "https://www.typikon.info/reading/besedy-na-bytie-5"
+      ],
+      "updated_at": "2026-12-31"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "cu",
+      "edition": "Хиландарский монастырь, № 402 и 403, 1447",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Полный комплект по описанию. Копии известны по статье Спасовой. Запрос в Hilandar Research Library, SPEC.HM.SMS, hilandar@osu.edu. Нужна User Declaration, условия для этих томов уточнить."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-sources.md",
+        "https://inslav.ru/sites/default/files/2021.21.4_spasova.pdf#page=3",
+        "https://ruslang.ru/doc/krysko60/Spasova.pdf",
+        "https://library.osu.edu/hrl/research-support",
+        "https://library.osu.edu/hrl/manuscripts-microform",
+        "https://library.osu.edu/sites/default/files/2024-08/userdeclaration_english_2023_2.pdf"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "cu",
+      "edition": "Патриаршая библиотека, Белград, № 120, 1451",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Список полной версии по М. Спасовой со ссылкой на А. Турилова. В открытой цифровой библиотеке карточка № 120 не найдена. Запрос шифра и копирования на kontakt@bibliotekasp.rs."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-sources.md",
+        "https://inslav.ru/sites/default/files/2021.21.4_spasova.pdf#page=3",
+        "https://bibliotekasp.rs/digitalna-biblioteka/",
+        "https://bibliotekasp.rs/kontakt/"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "cu",
+      "edition": "Рильский монастырь, № 4/2 (39), 1481",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "partial",
+        "partial",
+        "pending",
+        "pending",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Список полной версии. Копия в Софийском университете известна по статье Спасовой. Запрос в библиотеку монастыря на library@rilskimanastir.org. Наличие именно 4/2 в SPEC.RILA не подтверждено. Архив «Българска ръкописна книга». Получена публикация № 5 целиком и отдельных цитат, включая начало № 31. Снимки не получены. Для № 5 подготовлена отдельная рабочая транскрипция по Спасовой, 39 параллельных фрагментов с греческим. Фотографии списка не сверены. Основа читательской редакции беседы 5. По беседе 5 согласованы все 17 решений и опубликована читательская редакция по Риле."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-sources.md",
+        "https://inslav.ru/sites/default/files/2021.21.4_spasova.pdf#page=3",
+        "https://ruslang.ru/doc/krysko60/Spasova.pdf",
+        "https://rilskimanastir.org/bg/za-kontakt/",
+        "https://ruslang.ru/doc/krysko60/Spasova.pdf#page=2",
+        "https://library.osu.edu/hrl/manuscripts-microform",
+        "spec/chrysostom-genesis-zograf-rila.md",
+        "spec/chrysostom-genesis/05/index.html",
+        "spec/chrysostom-genesis/05/lines.tsv",
+        "spec/chrysostom-genesis/05/synodal.html",
+        "spec/chrysostom-genesis/05/review.html",
+        "https://www.typikon.info/reading/besedy-na-bytie-5"
+      ],
+      "updated_at": "2026-12-31"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "cu",
+      "edition": "Санкт-Петербург, Синодальная типография, 1766",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Первое издание перевода Авраамия (Флоринского), две части. Найдена карточка ч. 1 в НЭБ. Язык смешанный, учтено как печатный источник для церковнославянской редакции."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-sources.md",
+        "https://img.lib-fond.ru/РГБ/Описи%20разные/Кислова%20Е.И.%2C%20Матвеев%20Е.М.%20Хронологический%20каталог%20слов%20и%20речей%20XVIII%20века.%20СПб.%2C%202011.pdf#page=109",
+        "https://kp.rusneb.ru/item/material/besedy-na-knigu-bytiya-chasti-1-i-2-ch1-besedy-1-32"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "cu",
+      "edition": "Москва, Синодальная типография, 1769",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Третье издание того же перевода, обе части. Языковая установка переводчика проверена по цитате из предисловия у Г. С. Баранковой."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-sources.md",
+        "https://img.lib-fond.ru/РГБ/Описи%20разные/Кислова%20Е.И.%2C%20Матвеев%20Е.М.%20Хронологический%20каталог%20слов%20и%20речей%20XVIII%20века.%20СПб.%2C%202011.pdf#page=109",
+        "https://inslav.ru/sites/default/files/palaeoslavistica-6_05_barankova.pdf#page=22"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "edition": "М. Спасова, Преславска книжовна школа 20, 2020",
+      "language": "cu",
+      "status": "in_progress",
+      "quality": {
+        "percent": null,
+        "label": "Беседа 2 по Зографу, греческий текст, три рильских параллели. С. 134–146, текстовый слой дефектен."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-zograf-rila.md",
+        "https://drive.google.com/file/d/1JhrnwkXL9H0iZSdcB2vRdrQBD5tSpq3_/view",
+        "raw/chrysostom-genesis/spasova/zogr-02.pdf"
+      ],
+      "stages": [
+        "done",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "edition": "М. Спасова, Преславска книжовна школа 21, 2021",
+      "language": "cu",
+      "status": "in_progress",
+      "quality": {
+        "percent": null,
+        "label": "Беседа 5 по Зографу и Риле с греческим, с. 78–96. Нужна ручная сверка набора. Обе славянские колонки отекстованы и сопоставлены с греческим, 39 фрагментов. Рабочая вычитка, без публикации. По изданию подготовлена читательская редакция беседы 5. По беседе 5 согласованы все 17 решений и опубликована читательская редакция по Риле."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-zograf-rila.md",
+        "https://drive.google.com/file/d/1yqU0rlbznEaDEdsco-Hq2sMISWp7KnNq/view",
+        "raw/chrysostom-genesis/spasova/zogr-rila-05.pdf",
+        "spec/chrysostom-genesis/05/index.html",
+        "spec/chrysostom-genesis/05/lines.tsv",
+        "spec/chrysostom-genesis/05/synodal.html",
+        "spec/chrysostom-genesis/05/review.html",
+        "spec/chrysostom-genesis-sources.md",
+        "https://www.typikon.info/reading/besedy-na-bytie-5"
+      ],
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "pending",
+        "done"
+      ],
+      "updated_at": "2026-12-31"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "edition": "М. Спасова, Български език, 2020, № 2",
+      "language": "cu",
+      "status": "in_progress",
+      "quality": {
+        "percent": null,
+        "label": "Беседа 11, выборочные чтения и словоуказатель."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-zograf-rila.md",
+        "https://www.balgarskiezik.eu/2-2020/6_MARIA%20SPASOVA_str.%2079-118_FULL.pdf",
+        "raw/chrysostom-genesis/spasova/zogr-11-lexicon.pdf"
+      ],
+      "stages": [
+        "done",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "edition": "М. Спасова, Славянские соответствия ἐφόδιον, 2021",
+      "language": "cu",
+      "status": "in_progress",
+      "quality": {
+        "percent": null,
+        "label": "Параллели к беседе 5."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-zograf-rila.md",
+        "https://inslav.ru/sites/default/files/2021.21.4_spasova.pdf",
+        "raw/chrysostom-genesis/spasova/ephodion-05.pdf"
+      ],
+      "stages": [
+        "done",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "edition": "М. Спасова, Studia Balcanica 37, 2024",
+      "language": "cu",
+      "status": "in_progress",
+      "quality": {
+        "percent": null,
+        "label": "Выборочные параллели, включая л. 225 об. Рильского списка, с. 89."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-zograf-rila.md",
+        "https://www.balkanstudies.bg/images/Studia_Balcanica_37-UE-digit-15.05.2024.pdf",
+        "raw/chrysostom-genesis/spasova/studia-balcanica-37.pdf"
+      ],
+      "stages": [
+        "done",
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "edition": "М. Спасова, Шестоднев на Йоан Златоуст, 2026",
+      "language": "cu",
+      "status": "in_progress",
+      "quality": {
+        "percent": null,
+        "label": "Сборник исследований. Проверена карточка, получить файл не удалось."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis-zograf-rila.md",
+        "https://www.ceeol.com/search/book-detail?id=1485694"
+      ],
+      "stages": [
+        "done",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "cu",
+      "edition": "Беседа 5, читательская редакция по Риле 4/2",
+      "status": "published",
+      "stages": [
+        "done",
+        "not_required",
+        "done",
+        "done",
+        "done",
+        "done",
+        "done"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Опубликована только беседа 5. Проверены 39 фрагментов, 33 сноски и переход из оглавления. 17 решений согласованы. Рила и Зограф по публикации Спасовой, греческий текст PG 53. Снимки рукописей не сверялись. Назначений нет."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis/05/synodal.html",
+        "spec/chrysostom-genesis/05/synodal.md",
+        "spec/chrysostom-genesis/05/synodal.txt",
+        "spec/chrysostom-genesis/05/parallel.tsv",
+        "spec/chrysostom-genesis/05/review.html",
+        "spec/chrysostom-genesis/05/proofreading.tsv",
+        "raw/bible-cs.json",
+        "raw/menaion-cu",
+        "spec/chrysostom-genesis-sources.md",
+        "../typikon-web/data/library/chrysostom-genesis-5.json",
+        "https://www.typikon.info/reading/besedy-na-bytie-5"
+      ],
+      "updated_at": "2026-12-31",
+      "alias": "besedy-na-bytie"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "grc",
+      "edition": "Иоанн Златоуст, PG 53, стб. 48–54, беседа 5",
+      "status": "in_progress",
+      "quality": {
+        "percent": null,
+        "label": "Греческие страницы PDF 51–52, 55–56. Текст по Спасовой сопоставлен с OCR Миня по всей беседе, скан проверен выборочно. 12 исправлений, 39 параллельных фрагментов по двум славянским спискам и греческому оригиналу. По греческому тексту проверены чтения и восполнения в редакции беседы 5 по Риле. По беседе 5 согласованы все 17 решений и опубликована читательская редакция по Риле."
+      },
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:Patrologia_Graeca_Vol._053.pdf",
+        "raw/chrysostom-genesis/pg53-hom05.pdf",
+        "spec/chrysostom-genesis/05/index.html",
+        "spec/chrysostom-genesis/05/greek-changes.tsv",
+        "spec/chrysostom-genesis/05/synodal.html",
+        "spec/chrysostom-genesis/05/review.html",
+        "spec/chrysostom-genesis-sources.md",
+        "https://www.typikon.info/reading/besedy-na-bytie-5"
+      ],
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "pending",
+        "done"
+      ],
+      "updated_at": "2026-12-31"
     }
   ],
   "references": [
