@@ -754,6 +754,10 @@
     {
       "id": "tolkovoe-evangelie-ot-marka",
       "label": "Толковое Евангелие от Марка"
+    },
+    {
+      "id": "tolkovanie-na-apokalipsis",
+      "label": "Толкование на Апокалипсис"
     }
   ],
   "cells": [
@@ -31483,6 +31487,182 @@
         "../typikon-su/Толкование на Марка/Вычитка/Сверка.md",
         "../typikon-su/Толкование на Марка/Вычитка/Примечания.md",
         "../typikon-su/Толкование на Марка/Вычитка/Проверка.md"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "tolkovanie-na-apokalipsis",
+      "language": "cu",
+      "edition": "Андрей Кесарийский, РГБ, ф. 7, № 12",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "partial",
+        "partial",
+        "partial",
+        "pending",
+        "pending",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Проверен 301 JPEG, развороты 5–305 из 306 позиций. Сверены фрагменты 72 статей. Рукопись отдельно не набрана. Чтение А 190л дано в сноске к Откр. 13. Восполнение принято по PG. Повторная сверка № 6–18 по Откр. 12–14 и 16–22."
+      },
+      "evidence": [
+        "https://www.typikon.info/library/tolkovanie-na-apokalipsis",
+        "../typikon-web/contents/apokalipsis.json",
+        "https://lib-fond.ru/lib-rgb/7/f-7-12/",
+        "spec/apokalipsis-sources.md",
+        "raw/apokalipsis/f7-12/index.tsv",
+        "../typikon-su/Толкование на Апокалипсис/Сверка.md",
+        "raw/apokalipsis/work/Сопоставление.md",
+        "raw/apokalipsis/f7-12/frames.sha256",
+        "raw/apokalipsis/work/Указатель.md",
+        "raw/apokalipsis/work/Второй проход.md",
+        "raw/apokalipsis/work/Вычитка.md",
+        "raw/apokalipsis/work/Проверка.html",
+        "raw/apokalipsis/work/Прочти.md",
+        "../typikon-web/data/library/andrew-apokalipsis.md"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "tolkovanie-na-apokalipsis",
+      "language": "cu",
+      "edition": "Андрей Кесарийский, Киев, типография Лавры, 1625, Пермь, 09К",
+      "status": "published",
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "done",
+        "done",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "188 JPEG. Весь набор К 21–142 с предисловием, 24 словами, 72 зачалами и заключением. Все 18 решений внесены в сводный текст и комментарии. Помета К 134 читается предположительно. Сверка по фрагментам. Без издательского аппарата и приложений. Заполнены и проверены на сайте все 22 карточки с 25 сносками. На 8 мая дано пояснение к Откровению, на 26 сентября чтение выбрано редакцией."
+      },
+      "evidence": [
+        "spec/apokalipsis-sources.md",
+        "https://kp.rusneb.ru/item/material/tolkovanie-na-apokalipsis-4",
+        "raw/apokalipsis/kyiv-1625/frames.sha256",
+        "../typikon-su/Толкование на Апокалипсис/Сверка.md",
+        "../typikon-su/Толкование на Апокалипсис/По кадрам.md",
+        "raw/apokalipsis/work/02.md",
+        "raw/apokalipsis/work/Сопоставление.md",
+        "raw/apokalipsis/work/Прочти.md",
+        "raw/apokalipsis/work/Указатель.md",
+        "raw/apokalipsis/work/Второй проход.md",
+        "raw/apokalipsis/work/Вычитка.md",
+        "raw/apokalipsis/work/Сводный текст.md",
+        "raw/apokalipsis/work/Стихи.tsv",
+        "raw/apokalipsis/work/Проверка.html",
+        "../typikon-web/data/library/andrew-apokalipsis.json",
+        "../typikon-web/scripts/publish-apokalipsis.cjs",
+        "https://www.typikon.info/calendar/may-08",
+        "https://www.typikon.info/calendar/september-26",
+        "../typikon-web/data/library/andrew-apokalipsis.md"
+      ],
+      "updated_at": "2026-12-30",
+      "alias": "tolkovanie-na-apokalipsis"
+    },
+    {
+      "book": "tolkovanie-na-apokalipsis",
+      "language": "cu",
+      "edition": "Андрей Кесарийский, РГБ, ф. 247, № 4",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "partial",
+        "partial",
+        "pending",
+        "pending",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Проверены 520 JPEG. Построчное распознавание для поиска по кадрам 7–11, 13–20, 23–518. Сверены фрагменты 72 статей, отмечены обрывы и добавочные толкования. Отдельного полного набора нет. Повторная сверка № 6–18 по Откр. 12–14 и 16–22."
+      },
+      "evidence": [
+        "spec/apokalipsis-sources.md",
+        "https://kp.rusneb.ru/item/material/apokalipsis-tolkovyy-1",
+        "raw/apokalipsis/f247-4/frames.sha256",
+        "../typikon-su/Толкование на Апокалипсис/Сверка.md",
+        "raw/apokalipsis/work/Сопоставление.md",
+        "raw/apokalipsis/work/Указатель.md",
+        "raw/apokalipsis/work/Второй проход.md",
+        "raw/apokalipsis/work/Вычитка.md",
+        "raw/apokalipsis/work/Проверка.html",
+        "raw/apokalipsis/work/Прочти.md",
+        "../typikon-web/data/library/andrew-apokalipsis.md"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "tolkovanie-na-apokalipsis",
+      "language": "grc",
+      "edition": "Андрей Кесарийский, PG 106, стб. 215–457",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "done",
+        "partial",
+        "partial",
+        "pending",
+        "pending",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Сохранён том. Предисловие и 72 статьи на с. 9–130 PDF сверены по фрагментам, в том числе спорные числа и заключение. Сплошной пословной выверки греческого набора нет. Повторная сверка № 6–18 по Откр. 12–14 и 16–22."
+      },
+      "evidence": [
+        "spec/apokalipsis-sources.md",
+        "https://www.documentacatholicaomnia.eu/20vs/103_migne_gm/0450-0550%2C_Andreas_Caesariensis%2C_In_Apocalypsin_Commentarius%2C_GM.pdf#page=9",
+        "raw/apokalipsis/work/sources.tsv",
+        "raw/apokalipsis/work/Сопоставление.md",
+        "raw/apokalipsis/work/Указатель.md",
+        "raw/apokalipsis/work/Второй проход.md",
+        "raw/apokalipsis/work/Вычитка.md",
+        "raw/apokalipsis/work/Проверка.html",
+        "raw/apokalipsis/work/Прочти.md",
+        "../typikon-web/data/library/andrew-apokalipsis.md"
+      ],
+      "updated_at": "2026-12-30"
+    },
+    {
+      "book": "tolkovanie-na-apokalipsis",
+      "language": "ru",
+      "edition": "Андрей Кесарийский, Толкование на Апокалипсис, Азбука веры",
+      "status": "in_progress",
+      "stages": [
+        "done",
+        "partial",
+        "partial",
+        "partial",
+        "pending",
+        "pending",
+        "partial"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Разобраны 22 главы и 72 статьи. Выполнено сопоставление фрагментов и поиск соответствий 404 стихов в киевском наборе. Авторского предисловия в подборке нет. Повторная сверка № 6–18 по Откр. 12–14 и 16–22."
+      },
+      "evidence": [
+        "spec/apokalipsis-sources.md",
+        "https://azbyka.ru/otechnik/Andrej_Kesarijskij/tolkovanie_na_apokalipsis/1",
+        "raw/apokalipsis/work/sources.tsv",
+        "raw/apokalipsis/work/Сопоставление.md",
+        "raw/apokalipsis/work/Указатель.md",
+        "raw/apokalipsis/work/Второй проход.md",
+        "raw/apokalipsis/work/Вычитка.md",
+        "raw/apokalipsis/work/Абзацы.tsv",
+        "raw/apokalipsis/work/Проверка.html",
+        "raw/apokalipsis/work/Прочти.md",
+        "../typikon-web/data/library/andrew-apokalipsis.md"
       ],
       "updated_at": "2026-12-30"
     }
