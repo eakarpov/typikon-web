@@ -31682,7 +31682,7 @@
       ],
       "quality": {
         "percent": null,
-        "label": "В БД 67 карточек. Опубликованы № 1–2 по Авраамию и № 5 по Риле. Остальные 64 карточки пусты. Вторая беседа отредактирована относительно печати. Перевод Авраамия (Флоринского), смешанная языковая норма. Датировку второго тома по выходному листу нужно проверить. Сопоставлен отрывок № 2 с ранними версиями по научной публикации. Уставная гипотеза о первой книге относится к беседам 1–32. Назначения не менялись. В пространном Златоструе установлены параллели к № 13, 31 (без начала) и 35. Полнота не проверена. Проверены порядок и состав. В заготовках первого тома, № 1–2 временно по Авраамию, № 5 по Риле, 29 заготовок. Распределение по утреням отложено."
+        "label": "В БД 67 карточек. Опубликованы № 1 по Авраамию, № 2 по Зографу и № 5 по Риле. Остальные 64 карточки пусты. Предыдущая редакция второй беседы сохранена в карточке. Перевод Авраамия (Флоринского), смешанная языковая норма. Датировку второго тома по выходному листу нужно проверить. Сопоставлен отрывок № 2 с ранними версиями по научной публикации. Уставная гипотеза о первой книге относится к беседам 1–32. Назначения не менялись. В пространном Златоструе установлены параллели к № 13, 31 (без начала) и 35. Полнота не проверена. Проверены порядок и состав. В локальном комплекте первого тома № 1 по Авраамию, № 2 по Зографу, № 5 по Риле и 29 заготовок. Для № 2 проверены публикация и переход из оглавления. Распределение по утреням отложено."
       },
       "evidence": [
         "https://www.typikon.info/library/besedy-na-bytie",
@@ -31698,7 +31698,9 @@
         "spec/zlatostruy/index.html",
         "https://www.academia.edu/4218933/",
         "https://www.academia.edu/170286785/",
-        "https://www.typikon.info/reading/besedy-na-bytie-5"
+        "https://www.typikon.info/reading/besedy-na-bytie-5",
+        "spec/chrysostom-genesis/02/README.md",
+        "spec/chrysostom-genesis/02/synodal.md"
       ],
       "updated_at": "2026-12-31"
     },
@@ -31750,7 +31752,7 @@
       ],
       "quality": {
         "percent": null,
-        "label": "Опись проверена. Беседы 1–16 на л. 1–103 об., у № 16 отсутствует конец. Беседа 2 на л. 6–11 об. Доступ в Софии очный. Запрос хранителю через zograf.nasledstvo@gmail.com. У Спасовой опубликованы полные тексты № 2 и 5, словоуказатель № 11. Сохранены публикации, без факсимиле. Для № 5 подготовлена отдельная рабочая транскрипция по Спасовой, 39 параллельных фрагментов с греческим. Фотографии списка не сверены. Варианты беседы 5 учтены в читательской редакции по Риле. По беседе 5 согласованы все 17 решений и опубликована читательская редакция по Риле."
+        "label": "Опись проверена. Беседы 1–16 на л. 1–103 об., у № 16 отсутствует конец. Беседа 2 на л. 6–11 об. Доступ в Софии очный. Запрос хранителю через zograf.nasledstvo@gmail.com. У Спасовой опубликованы полные тексты № 2 и 5, словоуказатель № 11. Сохранены публикации, без факсимиле. Для № 5 подготовлена отдельная рабочая транскрипция по Спасовой, 39 параллельных фрагментов с греческим. Фотографии списка не сверены. Варианты беседы 5 учтены в читательской редакции по Риле. По беседе 5 согласованы все 17 решений и опубликована читательская редакция по Риле. Беседа 2 полностью набрана по изданию, 38 соответствий с греческим. Учтено в опубликованной читательской редакции беседы 2. Согласованы все 22 решения."
       },
       "evidence": [
         "spec/chrysostom-genesis-sources.md",
@@ -31766,7 +31768,12 @@
         "spec/chrysostom-genesis/05/lines.tsv",
         "spec/chrysostom-genesis/05/synodal.html",
         "spec/chrysostom-genesis/05/review.html",
-        "https://www.typikon.info/reading/besedy-na-bytie-5"
+        "https://www.typikon.info/reading/besedy-na-bytie-5",
+        "spec/chrysostom-genesis/02/index.html",
+        "spec/chrysostom-genesis/02/synodal.md",
+        "spec/chrysostom-genesis/02/review.html",
+        "spec/chrysostom-genesis/02/README.md",
+        "https://www.typikon.info/reading/besedy-na-bytie-2"
       ],
       "updated_at": "2026-12-31"
     },
@@ -31840,7 +31847,7 @@
       ],
       "quality": {
         "percent": null,
-        "label": "Список полной версии. Копия в Софийском университете известна по статье Спасовой. Запрос в библиотеку монастыря на library@rilskimanastir.org. Наличие именно 4/2 в SPEC.RILA не подтверждено. Архив «Българска ръкописна книга». Получена публикация № 5 целиком и отдельных цитат, включая начало № 31. Снимки не получены. Для № 5 подготовлена отдельная рабочая транскрипция по Спасовой, 39 параллельных фрагментов с греческим. Фотографии списка не сверены. Основа читательской редакции беседы 5. По беседе 5 согласованы все 17 решений и опубликована читательская редакция по Риле."
+        "label": "Список полной версии. Копия в Софийском университете известна по статье Спасовой. Запрос в библиотеку монастыря на library@rilskimanastir.org. Наличие именно 4/2 в SPEC.RILA не подтверждено. Архив «Българска ръкописна книга». Получена публикация № 5 целиком и отдельных цитат, включая начало № 31. Снимки не получены. Для № 5 подготовлена отдельная рабочая транскрипция по Спасовой, 39 параллельных фрагментов с греческим. Фотографии списка не сверены. Основа читательской редакции беседы 5. По беседе 5 согласованы все 17 решений и опубликована читательская редакция по Риле. По беседе 2 доступны четыре извлечения у Спасовой, сопоставлены 12 фрагментов. Учтено в опубликованной читательской редакции беседы 2. Согласованы все 22 решения."
       },
       "evidence": [
         "spec/chrysostom-genesis-sources.md",
@@ -31854,7 +31861,12 @@
         "spec/chrysostom-genesis/05/lines.tsv",
         "spec/chrysostom-genesis/05/synodal.html",
         "spec/chrysostom-genesis/05/review.html",
-        "https://www.typikon.info/reading/besedy-na-bytie-5"
+        "https://www.typikon.info/reading/besedy-na-bytie-5",
+        "spec/chrysostom-genesis/02/index.html",
+        "spec/chrysostom-genesis/02/synodal.md",
+        "spec/chrysostom-genesis/02/review.html",
+        "spec/chrysostom-genesis/02/README.md",
+        "https://www.typikon.info/reading/besedy-na-bytie-2"
       ],
       "updated_at": "2026-12-31"
     },
@@ -31915,23 +31927,28 @@
       "status": "in_progress",
       "quality": {
         "percent": null,
-        "label": "Беседа 2 по Зографу, греческий текст, три рильских параллели. С. 134–146, текстовый слой дефектен."
+        "label": "Беседа 2 по Зографу и греческий текст, с. 134–146, три фрагмента Рилы, с. 117–122. Текст набран, восстановлены графические вставки. Учтено в опубликованной читательской редакции беседы 2. Согласованы все 22 решения."
       },
       "evidence": [
         "spec/chrysostom-genesis-zograf-rila.md",
         "https://drive.google.com/file/d/1JhrnwkXL9H0iZSdcB2vRdrQBD5tSpq3_/view",
-        "raw/chrysostom-genesis/spasova/zogr-02.pdf"
+        "raw/chrysostom-genesis/spasova/zogr-02.pdf",
+        "spec/chrysostom-genesis/02/index.html",
+        "spec/chrysostom-genesis/02/synodal.md",
+        "spec/chrysostom-genesis/02/review.html",
+        "spec/chrysostom-genesis/02/README.md",
+        "https://www.typikon.info/reading/besedy-na-bytie-2"
       ],
       "stages": [
         "done",
         "done",
+        "done",
+        "partial",
         "pending",
         "pending",
-        "pending",
-        "pending",
-        "pending"
+        "done"
       ],
-      "updated_at": "2026-12-30"
+      "updated_at": "2026-12-31"
     },
     {
       "book": "chrysostom-genesis",
@@ -32021,23 +32038,28 @@
       "status": "in_progress",
       "quality": {
         "percent": null,
-        "label": "Выборочные параллели, включая л. 225 об. Рильского списка, с. 89."
+        "label": "Выборочные параллели, включая л. 225 об. Рильского списка, с. 89. С. 84–85, беседа 2. Сверено начало и добавлен фрагмент Рилы о двух трапезах. Учтено в опубликованной читательской редакции беседы 2. Согласованы все 22 решения."
       },
       "evidence": [
         "spec/chrysostom-genesis-zograf-rila.md",
         "https://www.balkanstudies.bg/images/Studia_Balcanica_37-UE-digit-15.05.2024.pdf",
-        "raw/chrysostom-genesis/spasova/studia-balcanica-37.pdf"
+        "raw/chrysostom-genesis/spasova/studia-balcanica-37.pdf",
+        "spec/chrysostom-genesis/02/index.html",
+        "spec/chrysostom-genesis/02/synodal.md",
+        "spec/chrysostom-genesis/02/review.html",
+        "spec/chrysostom-genesis/02/README.md",
+        "https://www.typikon.info/reading/besedy-na-bytie-2"
       ],
       "stages": [
         "done",
         "done",
+        "partial",
+        "partial",
         "pending",
         "pending",
-        "pending",
-        "pending",
-        "pending"
+        "partial"
       ],
-      "updated_at": "2026-12-30"
+      "updated_at": "2026-12-31"
     },
     {
       "book": "chrysostom-genesis",
@@ -32124,6 +32146,95 @@
         "pending",
         "pending",
         "done"
+      ],
+      "updated_at": "2026-12-31"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "cu",
+      "edition": "Беседа 2, транскрипция по Зографу № 19",
+      "status": "in_progress",
+      "quality": {
+        "percent": null,
+        "label": "Набрана по изданию Спасовой, л. 6а–11б. С греческим сопоставлены 38 фрагментов, по Риле 12. Рабочий текст без сверки с фотографиями. Учтено в опубликованной читательской редакции беседы 2. Согласованы все 22 решения."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis/02/zogr.txt",
+        "spec/chrysostom-genesis/02/parallel.tsv",
+        "spec/chrysostom-genesis/02/index.html",
+        "spec/chrysostom-genesis/02/synodal.md",
+        "spec/chrysostom-genesis/02/review.html",
+        "spec/chrysostom-genesis/02/README.md",
+        "https://www.typikon.info/reading/besedy-na-bytie-2"
+      ],
+      "stages": [
+        "done",
+        "not_required",
+        "done",
+        "partial",
+        "pending",
+        "pending",
+        "done"
+      ],
+      "updated_at": "2026-12-31"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "grc",
+      "edition": "Иоанн Златоуст, PG 53, стб. 26–32, беседа 2",
+      "status": "in_progress",
+      "quality": {
+        "percent": null,
+        "label": "Все пять частей по Спасовой сверены с OCR Миня, скан проверен выборочно. 38 параллельных фрагментов. Учтено в опубликованной читательской редакции беседы 2. Согласованы все 22 решения."
+      },
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:Patrologia_Graeca_Vol._053.pdf",
+        "raw/chrysostom-genesis/pg53-hom02.pdf",
+        "spec/chrysostom-genesis/02/pg-check.tsv",
+        "spec/chrysostom-genesis/02/index.html",
+        "spec/chrysostom-genesis/02/synodal.md",
+        "spec/chrysostom-genesis/02/review.html",
+        "spec/chrysostom-genesis/02/README.md",
+        "https://www.typikon.info/reading/besedy-na-bytie-2"
+      ],
+      "stages": [
+        "done",
+        "done",
+        "done",
+        "partial",
+        "pending",
+        "pending",
+        "done"
+      ],
+      "updated_at": "2026-12-31"
+    },
+    {
+      "book": "chrysostom-genesis",
+      "language": "cu",
+      "edition": "Беседа 2, читательская редакция по Зографу № 19",
+      "alias": "besedy-na-bytie",
+      "status": "published",
+      "stages": [
+        "done",
+        "not_required",
+        "done",
+        "done",
+        "done",
+        "done",
+        "done"
+      ],
+      "quality": {
+        "percent": null,
+        "label": "Опубликованы все пять частей в карточке № 2 вместо Авраамия. Сверены 38 фрагментов с греческим, 12 также с Рилой. Согласованы все 22 решения. Публично проверены текст, 38 сносок и переход из оглавления. Предыдущий текст сохранён. Уставные назначения не менялись."
+      },
+      "evidence": [
+        "spec/chrysostom-genesis/02/synodal.md",
+        "spec/chrysostom-genesis/02/synodal.html",
+        "spec/chrysostom-genesis/02/parallel.tsv",
+        "spec/chrysostom-genesis/02/review.html",
+        "spec/chrysostom-genesis/02/proofreading.tsv",
+        "spec/chrysostom-genesis/02/README.md",
+        "https://www.typikon.info/reading/besedy-na-bytie-2"
       ],
       "updated_at": "2026-12-31"
     }
